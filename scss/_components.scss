@@ -3,7 +3,7 @@
 // ==========================================================================
 
 // Cards & Superfícies usando Mixin Sonora Surface
-.card-sonora {
+.cartao {
   @include sonora-surface($sf-surface, $sf-radius-lg);
   padding: sf-space(2.5);
   transition: all 0.2s ease-in-out;
@@ -14,7 +14,7 @@
     box-shadow: 0 0.375rem 1.25rem sf-alpha($sf-primary, 0.25);
   }
 
-  &.active-track {
+  &.faixa-ativa {
     border: 0.125rem solid $sf-primary;
     background-color: $sf-surface-high;
     box-shadow: 0 0.25rem 1.125rem sf-alpha($sf-primary, 0.4);
@@ -22,13 +22,13 @@
 }
 
 // Painel Glassmorphism reutilizando o mesmo Mixin
-.glass-panel {
+.painel-vidro {
   @include sonora-surface(sf-alpha($sf-surface, 0.85), $sf-radius-lg);
   backdrop-filter: blur(0.75rem);
 }
 
 // Insígnias e Badges
-.badge-synth {
+.selo {
   background-color: $sf-surface-highest;
   color: $sf-secondary-light;
   border: 0.0625rem solid $sf-outline-variant;
@@ -41,7 +41,7 @@
   text-transform: uppercase;
 }
 
-.badge-yellow-accent {
+.selo-destaque {
   @include flex-center(0.4rem);
   background-color: sf-alpha($sf-tertiary, 0.15);
   color: $sf-tertiary;
@@ -54,14 +54,14 @@
   border-radius: $sf-radius-pill;
 }
 
-.rating-star-yellow {
+.nota-estrela {
   @include flex-center(0.25rem);
   color: $sf-tertiary;
   font-weight: 700;
 }
 
 // Botões Customizados
-.btn-sonora-primary {
+.botao-principal {
   background-color: $sf-primary;
   color: $sf-on-primary;
   border: 0.0625rem solid $sf-primary;
@@ -80,7 +80,7 @@
   }
 }
 
-.btn-sonora-pill {
+.botao-filtro {
   @include flex-center(0.35rem);
   background-color: $sf-surface-high;
   color: $sf-on-surface-variant;
@@ -105,7 +105,7 @@
   }
 }
 
-.btn-play-circle {
+.botao-play {
   @include flex-center();
   width: 2.5rem;
   height: 2.5rem;
@@ -129,7 +129,7 @@
   }
 }
 
-.track-art-box {
+.caixa-capa {
   @include flex-center();
   width: 3.125rem;
   height: 3.125rem;
@@ -138,7 +138,7 @@
 }
 
 // Visualizador de Espectro de Áudio
-.spectrum-bar {
+.barra-som {
   width: 0.1875rem;
   border-radius: 0.125rem;
   background-color: $sf-primary-light;
@@ -158,7 +158,7 @@
 }
 
 // Campos de Formulário
-.form-control-sonora {
+.campo-texto {
   background-color: $sf-surface-low;
   border: 0.0625rem solid $sf-outline-variant;
   color: $sf-on-surface;

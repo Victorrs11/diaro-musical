@@ -12,9 +12,9 @@ import {
 
 document.addEventListener('DOMContentLoaded', () => {
   const $ = window.jQuery;
-  const listaAvaliados = document.getElementById('listaFaixasAvaliadas');
-  const areaAvisos = document.getElementById('avisoFaixasAvaliadas');
-  const seloTotal = document.getElementById('contadorAvaliadas');
+  const listaAvaliados = document.getElementById('lista-avaliadas');
+  const areaAvisos = document.getElementById('aviso-avaliadas');
+  const seloTotal = document.getElementById('total-avaliadas');
 
   let itensAvaliados = [];
   let filtroAtual = carregarPreferencias().filtroAtivo || 'all';
@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!mensagem) return;
 
     const alerta = document.createElement('div');
-    alerta.className = `alert alert-${tipo} font-mono small mb-4`;
+    alerta.className = `alert alert-${tipo} fonte-mono small mb-4`;
     alerta.textContent = mensagem;
     areaAvisos.appendChild(alerta);
   }
@@ -51,9 +51,11 @@ document.addEventListener('DOMContentLoaded', () => {
         .addClass('col-12')
         .append(
           $('<article>')
-            .addClass('card-sonora text-center py-5 font-mono')
+            .addClass('cartao text-center py-5 fonte-mono')
             .append(
-              $('<h3>').addClass('font-title text-white mb-2').text('Nenhuma música avaliada ainda')
+              $('<h3>')
+                .addClass('fonte-titulo text-white mb-2')
+                .text('Nenhuma música avaliada ainda')
             )
             .append(
               $('<p>')
@@ -64,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
             )
             .append(
               $('<a>')
-                .addClass('btn btn-sm btn-sonora-primary')
+                .addClass('btn btn-sm botao-principal')
                 .attr('href', 'descoberta.html')
                 .text('Ir para Descoberta')
             )
@@ -76,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
     filtrados.forEach((item) => {
       const coluna = $('<div>').addClass('col-12 col-md-6 col-lg-4');
       const cartao = $('<article>').addClass(
-        'card-sonora h-100 d-flex flex-column justify-content-between'
+        'cartao h-100 d-flex flex-column justify-content-between'
       );
 
       const cabecalho = $('<header>').addClass(
@@ -85,17 +87,17 @@ document.addEventListener('DOMContentLoaded', () => {
       const blocoInfo = $('<div>').addClass('d-flex align-items-center gap-3 min-w-0');
 
       const capa = $('<img>')
-        .addClass('spotify-track-cover')
+        .addClass('capa-faixa')
         .attr('src', item.capaUrl || 'assets/img/album-neon-horizons-400w.webp')
         .attr('alt', `Capa de ${item.titulo}`);
 
       const textos = $('<div>').addClass('min-w-0');
       const titulo = $('<h3>')
-        .addClass('font-title fs-5 text-white mb-0 text-truncate')
+        .addClass('fonte-titulo fs-5 text-white mb-0 text-truncate')
         .text(item.titulo)
         .attr('title', item.titulo);
       const artista = $('<p>')
-        .addClass('font-mono text-secondary small mb-0 text-truncate')
+        .addClass('fonte-mono text-secondary small mb-0 text-truncate')
         .text(`${item.artista} // ${item.duracao || '--:--'}`);
 
       textos.append(titulo, artista);
@@ -120,7 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (item.comentario) {
         cartao.append(
-          $('<p>').addClass('font-mono text-secondary small mb-3').text(`"${item.comentario}"`)
+          $('<p>').addClass('fonte-mono text-secondary small mb-3').text(`"${item.comentario}"`)
         );
       }
 
@@ -130,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const esquerda = $('<div>').addClass('d-flex align-items-center gap-2');
       esquerda.append(
         $('<span>')
-          .addClass('badge-synth')
+          .addClass('selo')
           .text(item.dataEscuta || (item.tipo === 'album' ? 'ÁLBUM' : 'MÚSICA'))
       );
 
@@ -143,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const direita = $('<div>').addClass('d-flex align-items-center gap-2');
       direita.append(
         $('<span>')
-          .addClass('rating-star-yellow')
+          .addClass('nota-estrela')
           .append($('<span>').addClass('material-symbols-outlined fill fs-6').text('star'))
           .append($('<span>').text(Number(item.nota).toFixed(1)))
       );
@@ -151,7 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (item.spotifyUrl) {
         direita.append(
           $('<a>')
-            .addClass('spotify-attribution-pill')
+            .addClass('link-spotify')
             .attr('href', item.spotifyUrl)
             .attr('target', '_blank')
             .attr('rel', 'noopener noreferrer')

@@ -9,15 +9,15 @@ import { carregarPerfilLocal, limparPerfilLocal } from './service/storage.servic
 export function exibirAvisoGlobal(mensagem, tipo = 'info', idDestino = null) {
   const destino =
     (idDestino && document.getElementById(idDestino)) ||
-    document.getElementById('avisoAutenticacao') ||
-    document.getElementById('areaFeedbackSpotify') ||
+    document.getElementById('aviso-auth') ||
+    document.getElementById('aviso-spotify') ||
     garantirCaixaAvisoGlobal();
 
   if (!destino) return;
 
   destino.textContent = '';
   const alerta = document.createElement('div');
-  alerta.className = `alert alert-${tipo} alert-dismissible fade show font-mono small mb-3`;
+  alerta.className = `alert alert-${tipo} alert-dismissible fade show fonte-mono small mb-3`;
   alerta.setAttribute('role', 'alert');
 
   const texto = document.createElement('span');
@@ -34,13 +34,13 @@ export function exibirAvisoGlobal(mensagem, tipo = 'info', idDestino = null) {
 }
 
 function garantirCaixaAvisoGlobal() {
-  let caixa = document.getElementById('avisoGlobalSonora');
+  let caixa = document.getElementById('aviso-global');
   if (!caixa) {
     const principal =
       document.querySelector('main .container-fluid') || document.querySelector('main');
     if (!principal) return null;
     caixa = document.createElement('section');
-    caixa.id = 'avisoGlobalSonora';
+    caixa.id = 'aviso-global';
     principal.prepend(caixa);
   }
   return caixa;
@@ -81,9 +81,9 @@ function iniciarBotoesMostrarSenha() {
 
 function atualizarBarraLateralUsuario() {
   const usuario = carregarPerfilLocal();
-  const nomeEl = document.getElementById('barraNomeUsuario');
-  const subtituloEl = document.getElementById('barraEmailUsuario');
-  const acaoConta = document.getElementById('barraAcaoConta');
+  const nomeEl = document.getElementById('menu-nome');
+  const subtituloEl = document.getElementById('menu-email');
+  const acaoConta = document.getElementById('menu-sair');
 
   if (usuario) {
     if (nomeEl) nomeEl.textContent = usuario.nome;
@@ -108,11 +108,11 @@ function atualizarBarraLateralUsuario() {
 }
 
 function mostrarSpotifyConectado(perfilSpotify) {
-  const btnConectar = document.getElementById('btnConectarSpotify');
-  const btnDesconectar = document.getElementById('btnDesconectarSpotify');
-  const fotoEl = document.getElementById('barraFotoUsuario');
-  const nomeEl = document.getElementById('barraNomeUsuario');
-  const subtituloEl = document.getElementById('barraEmailUsuario');
+  const btnConectar = document.getElementById('btn-spotify');
+  const btnDesconectar = document.getElementById('btn-sair-spotify');
+  const fotoEl = document.getElementById('menu-foto');
+  const nomeEl = document.getElementById('menu-nome');
+  const subtituloEl = document.getElementById('menu-email');
 
   if (btnConectar) {
     btnConectar.classList.add('d-none');
@@ -146,8 +146,8 @@ function mostrarSpotifyConectado(perfilSpotify) {
 
 function mostrarSpotifyDesconectado() {
   const usuarioLocal = carregarPerfilLocal();
-  const btnConectar = document.getElementById('btnConectarSpotify');
-  const btnDesconectar = document.getElementById('btnDesconectarSpotify');
+  const btnConectar = document.getElementById('btn-spotify');
+  const btnDesconectar = document.getElementById('btn-sair-spotify');
 
   // Só permite conectar o Spotify se o usuário já estiver logado na conta Sonora FM
   if (btnConectar) {
@@ -224,8 +224,8 @@ async function iniciarAplicacao() {
         mostrarSpotifyDesconectado();
       } else {
         // Mesmo em erro 403/rede, mantém o botão Desconectar visível para trocar de conta
-        const btnConectar = document.getElementById('btnConectarSpotify');
-        const btnDesconectar = document.getElementById('btnDesconectarSpotify');
+        const btnConectar = document.getElementById('btn-spotify');
+        const btnDesconectar = document.getElementById('btn-sair-spotify');
         if (btnConectar) {
           btnConectar.classList.add('d-none');
           btnConectar.classList.remove('d-flex');
@@ -246,7 +246,7 @@ async function iniciarAplicacao() {
 }
 
 window.addEventListener('sonora:api-offline', (evento) => {
-  if (document.getElementById('formLogin')) return;
+  if (document.getElementById('form-login')) return;
   if (evento.detail && evento.detail.mensagem) {
     exibirAvisoGlobal(evento.detail.mensagem, 'info');
   }

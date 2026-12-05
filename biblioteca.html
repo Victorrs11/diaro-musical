@@ -14,13 +14,13 @@
   <!-- CSS compilado via Sass -->
   <link rel="stylesheet" href="css/main.css">
 </head>
-<body class="grid-bg">
+<body class="fundo-grade">
 
   <!-- Barra Superior Mobile -->
   <header class="d-lg-none d-flex justify-content-between align-items-center px-3 py-3 border-bottom border-secondary-subtle bg-dark fixed-top z-3">
     <section class="d-flex align-items-center gap-2">
-      <span class="status-dot-primary"></span>
-      <span class="font-title fs-5 text-white fw-bold">Sonora FM</span>
+      <span class="ponto-roxo"></span>
+      <span class="fonte-titulo fs-5 text-white fw-bold">Sonora FM</span>
     </section>
     <nav class="d-flex align-items-center gap-3 text-secondary" aria-label="Acesso rápido mobile">
       <span class="material-symbols-outlined text-primary fill">signal_cellular_4_bar</span>
@@ -31,33 +31,33 @@
   </header>
 
   <!-- Barra Lateral Desktop -->
-  <aside class="sidebar-sonora">
+  <aside class="barra-lateral">
     <header class="px-3 mb-4">
-      <h1 class="font-title fs-4 text-white fw-bold tracking-tight mb-1 d-flex align-items-center gap-2">
-        <span class="brand-logo-dot"></span>
+      <h1 class="fonte-titulo fs-4 text-white fw-bold tracking-tight mb-1 d-flex align-items-center gap-2">
+        <span class="ponto-logo"></span>
         Sonora FM
       </h1>
-      <p class="d-flex align-items-center gap-2 text-secondary font-mono small mb-0">
+      <p class="d-flex align-items-center gap-2 text-secondary fonte-mono small mb-0">
         <span class="spinner-grow spinner-grow-sm text-primary" role="status"></span>
         <span>Connected // Sound Registry</span>
       </p>
     </header>
 
     <nav class="nav flex-column mb-auto" aria-label="Navegação principal">
-      <a href="index.html" class="nav-pill-sonora">
-        <span class="icon-box">
+      <a href="index.html" class="link-menu">
+        <span class="caixa-icone">
           <span class="material-symbols-outlined">star</span>
         </span>
         <span>Avaliados</span>
       </a>
-      <a href="biblioteca.html" class="nav-pill-sonora active">
-        <span class="icon-box">
+      <a href="biblioteca.html" class="link-menu active">
+        <span class="caixa-icone">
           <span class="material-symbols-outlined fill">person</span>
         </span>
         <span>Perfil &amp; Biblioteca</span>
       </a>
-      <a href="descoberta.html" class="nav-pill-sonora">
-        <span class="icon-box">
+      <a href="descoberta.html" class="link-menu">
+        <span class="caixa-icone">
           <span class="material-symbols-outlined">explore</span>
         </span>
         <span>Descoberta</span>
@@ -65,51 +65,51 @@
     </nav>
 
     <section class="mb-3" aria-label="Conexão Spotify">
-      <button type="button" id="btnConectarSpotify" data-conectar-spotify class="btn btn-sm btn-sonora-primary w-100 d-none align-items-center justify-content-center gap-2 font-mono">
+      <button type="button" id="btn-spotify" data-conectar-spotify class="btn btn-sm botao-principal w-100 d-none align-items-center justify-content-center gap-2 fonte-mono">
         <span class="material-symbols-outlined fs-6">graphic_eq</span>
         <span>Conectar Spotify</span>
       </button>
-      <button type="button" id="btnDesconectarSpotify" data-desconectar-spotify class="btn btn-sm btn-outline-secondary w-100 d-none align-items-center justify-content-center gap-2 font-mono">
+      <button type="button" id="btn-sair-spotify" data-desconectar-spotify class="btn btn-sm btn-outline-secondary w-100 d-none align-items-center justify-content-center gap-2 fonte-mono">
         <span class="material-symbols-outlined fs-6">link_off</span>
         <span>Desconectar Spotify</span>
       </button>
     </section>
 
     <footer class="d-flex align-items-center gap-3 pt-3 border-top border-secondary-subtle">
-      <img id="barraFotoUsuario" src="assets/img/avatar-alex-400w.webp" srcset="assets/img/avatar-alex-400w.webp 400w, assets/img/avatar-alex-800w.webp 800w" sizes="2.5rem" alt="Avatar do usuário" class="sidebar-avatar-img" width="40" height="40">
+      <img id="menu-foto" src="assets/img/avatar-alex-400w.webp" srcset="assets/img/avatar-alex-400w.webp 400w, assets/img/avatar-alex-800w.webp 800w" sizes="2.5rem" alt="Avatar do usuário" class="foto-menu" width="40" height="40">
       <section class="d-flex flex-column min-w-0">
-        <span id="barraNomeUsuario" class="font-title text-white fw-bold small text-truncate">Visitante</span>
-        <span id="barraEmailUsuario" class="font-mono text-secondary text-truncate" style="font-size: 0.6875rem;">Faça login para conectar</span>
+        <span id="menu-nome" class="fonte-titulo text-white fw-bold small text-truncate">Visitante</span>
+        <span id="menu-email" class="fonte-mono text-secondary text-truncate" style="font-size: 0.6875rem;">Faça login para conectar</span>
       </section>
-      <a id="barraAcaoConta" href="login.html" class="ms-auto text-secondary hover-text-white" data-bs-toggle="tooltip" data-bs-placement="top" title="Entrar ou sair">
+      <a id="menu-sair" href="login.html" class="ms-auto text-secondary texto-claro-hover" data-bs-toggle="tooltip" data-bs-placement="top" title="Entrar ou sair">
         <span class="material-symbols-outlined fs-5">logout</span>
       </a>
     </footer>
   </aside>
 
   <!-- Conteúdo Principal -->
-  <main class="main-content-layout pt-lg-4 pt-5">
+  <main class="conteudo-principal pt-lg-4 pt-5">
     <section class="container-fluid px-0">
 
       <!-- Cabeçalho do Perfil -->
-      <article class="card-sonora p-4 p-md-5 mb-4 position-relative overflow-hidden bg-opacity-75">
+      <article class="cartao p-4 p-md-5 mb-4 position-relative overflow-hidden bg-opacity-75">
         <header class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-4">
           <section class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-4">
-            <figure class="profile-avatar-box mb-0">
-              <img id="perfilFoto" src="assets/img/avatar-alex-400w.webp" srcset="assets/img/avatar-alex-400w.webp 400w, assets/img/avatar-alex-800w.webp 800w" sizes="(max-width: 767px) 6rem, 8rem" alt="Foto de perfil" class="profile-avatar-img">
-              <figcaption class="lvl-badge">SONORA</figcaption>
+            <figure class="caixa-avatar mb-0">
+              <img id="perfil-foto" src="assets/img/avatar-alex-400w.webp" srcset="assets/img/avatar-alex-400w.webp 400w, assets/img/avatar-alex-800w.webp 800w" sizes="(max-width: 767px) 6rem, 8rem" alt="Foto de perfil" class="foto-avatar">
+              <figcaption class="selo-nivel">SONORA</figcaption>
             </figure>
             <section>
               <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-                <h2 id="perfilNome" class="font-title sonora-hero-title text-white fw-bold mb-0">Visitante</h2>
-                <span id="perfilEmail" class="font-mono text-secondary small">// Sem conta ativa</span>
-                <span id="perfilPlataforma" class="badge bg-primary-subtle text-primary border border-primary font-mono small">CONTA LOCAL</span>
-                <a id="perfilLinkSpotify" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="spotify-attribution-pill d-none">Perfil no Spotify ↗</a>
+                <h2 id="perfil-nome" class="fonte-titulo titulo-destaque text-white fw-bold mb-0">Visitante</h2>
+                <span id="perfil-email" class="fonte-mono text-secondary small">// Sem conta ativa</span>
+                <span id="perfil-app" class="badge bg-primary-subtle text-primary border border-primary fonte-mono small">CONTA LOCAL</span>
+                <a id="perfil-spotify" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="link-spotify d-none">Perfil no Spotify ↗</a>
               </div>
-              <p id="perfilBio" class="font-mono text-secondary sonora-lead-text mb-2 max-w-650">
+              <p id="perfil-bio" class="fonte-mono text-secondary texto-apoio mb-2 largura-texto">
                 Crie sua conta do zero para salvar e avaliar músicas e álbuns do Spotify na sua biblioteca.
               </p>
-              <p class="d-flex flex-wrap align-items-center gap-3 font-mono small text-secondary mb-0">
+              <p class="d-flex flex-wrap align-items-center gap-3 fonte-mono small text-secondary mb-0">
                 <span class="text-primary d-flex align-items-center gap-1">
                   <span class="spinner-grow spinner-grow-sm text-primary" role="status"></span>
                   Sonora FM // Biblioteca Pessoal
@@ -117,13 +117,13 @@
                 <span>•</span>
                 <span class="d-flex align-items-center gap-1">
                   <span class="material-symbols-outlined fs-6 text-warning">calendar_today</span>
-                  <span id="perfilDataCadastro">Novo perfil</span>
+                  <span id="perfil-data">Novo perfil</span>
                 </span>
               </p>
             </section>
           </section>
           <nav class="d-flex gap-2 align-self-start align-self-md-center" aria-label="Ações do perfil">
-            <a id="btnNovaContaPerfil" href="cadastro.html" class="btn btn-sonora-primary d-inline-flex align-items-center gap-2">
+            <a id="btn-nova-conta" href="cadastro.html" class="btn botao-principal d-inline-flex align-items-center gap-2">
               <span class="material-symbols-outlined fs-6">person_add</span>
               <span>Nova Conta</span>
             </a>
@@ -135,63 +135,63 @@
         </header>
       </article>
 
-      <section id="avisoBiblioteca" aria-live="polite"></section>
+      <section id="aviso-biblioteca" aria-live="polite"></section>
 
       <!-- Métricas Dinâmicas -->
       <section class="mb-5" aria-label="Painel de atividade">
-        <h3 class="font-title fs-5 text-white mb-3 d-flex align-items-center gap-2">
+        <h3 class="fonte-titulo fs-5 text-white mb-3 d-flex align-items-center gap-2">
           <span class="material-symbols-outlined text-primary">monitoring</span>
           Painel de Atividade
         </h3>
 
         <div class="row g-3">
           <div class="col-12 col-sm-6 col-lg-3">
-            <article class="card-sonora h-100 d-flex flex-column justify-content-between p-3">
+            <article class="cartao h-100 d-flex flex-column justify-content-between p-3">
               <header class="d-flex justify-content-between align-items-center mb-2">
-                <span class="font-label text-secondary small text-uppercase">Na Biblioteca</span>
+                <span class="fonte-rotulo text-secondary small text-uppercase">Na Biblioteca</span>
                 <span class="material-symbols-outlined text-primary">album</span>
               </header>
               <p class="d-flex align-items-baseline gap-2 mb-0">
-                <span id="statTotalItens" class="font-title fs-2 text-white fw-bold">0</span>
-                <span class="font-mono text-secondary" style="font-size: 0.7rem;">salvos</span>
+                <span id="total-salvos" class="fonte-titulo fs-2 text-white fw-bold">0</span>
+                <span class="fonte-mono text-secondary" style="font-size: 0.7rem;">salvos</span>
               </p>
             </article>
           </div>
 
           <div class="col-12 col-sm-6 col-lg-3">
-            <article class="card-sonora h-100 d-flex flex-column justify-content-between p-3">
+            <article class="cartao h-100 d-flex flex-column justify-content-between p-3">
               <header class="d-flex justify-content-between align-items-center mb-2">
-                <span class="font-label text-secondary small text-uppercase">Avaliados</span>
+                <span class="fonte-rotulo text-secondary small text-uppercase">Avaliados</span>
                 <span class="material-symbols-outlined text-warning">grade</span>
               </header>
               <p class="d-flex align-items-baseline gap-2 mb-0">
-                <span id="statTotalAvaliados" class="font-title fs-2 text-white fw-bold">0</span>
-                <span class="font-mono text-warning" style="font-size: 0.7rem;">com nota</span>
+                <span id="total-notas" class="fonte-titulo fs-2 text-white fw-bold">0</span>
+                <span class="fonte-mono text-warning" style="font-size: 0.7rem;">com nota</span>
               </p>
             </article>
           </div>
 
           <div class="col-12 col-sm-6 col-lg-3">
-            <article class="card-sonora h-100 d-flex flex-column justify-content-between p-3">
+            <article class="cartao h-100 d-flex flex-column justify-content-between p-3">
               <header class="d-flex justify-content-between align-items-center mb-2">
-                <span class="font-label text-secondary small text-uppercase">Média das Notas</span>
+                <span class="fonte-rotulo text-secondary small text-uppercase">Média das Notas</span>
                 <span class="material-symbols-outlined text-info">star</span>
               </header>
               <p class="d-flex align-items-baseline gap-2 mb-0">
-                <span id="statMediaNotas" class="font-title fs-2 text-white fw-bold">0.0★</span>
-                <span class="font-mono text-primary" style="font-size: 0.7rem;">média geral</span>
+                <span id="media-notas" class="fonte-titulo fs-2 text-white fw-bold">0.0★</span>
+                <span class="fonte-mono text-primary" style="font-size: 0.7rem;">média geral</span>
               </p>
             </article>
           </div>
 
           <div class="col-12 col-sm-6 col-lg-3">
-            <article class="card-sonora h-100 d-flex flex-column justify-content-between p-3">
+            <article class="cartao h-100 d-flex flex-column justify-content-between p-3">
               <header class="d-flex justify-content-between align-items-center mb-2">
-                <span class="font-label text-secondary small text-uppercase">Artista Principal</span>
+                <span class="fonte-rotulo text-secondary small text-uppercase">Artista Principal</span>
                 <span class="material-symbols-outlined text-primary">graphic_eq</span>
               </header>
               <p class="d-flex align-items-baseline gap-2 mb-0">
-                <span id="statArtistaPrincipal" class="font-title fs-3 text-primary fw-bold text-truncate">--</span>
+                <span id="artista-top" class="fonte-titulo fs-3 text-primary fw-bold text-truncate">--</span>
               </p>
             </article>
           </div>
@@ -201,21 +201,21 @@
       <!-- Minha Biblioteca -->
       <section class="mb-5" aria-label="Minha biblioteca musical">
         <header class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-          <h3 class="font-title fs-5 text-white mb-0 d-flex align-items-center gap-2">
+          <h3 class="fonte-titulo fs-5 text-white mb-0 d-flex align-items-center gap-2">
             <span class="material-symbols-outlined text-danger fill">library_music</span>
             Minha Biblioteca // Músicas e Álbuns
           </h3>
           <nav class="d-flex flex-wrap gap-2" aria-label="Filtros da biblioteca">
-            <button type="button" class="btn btn-sm btn-sonora-pill active" data-filtro-biblioteca="all">Todos</button>
-            <button type="button" class="btn btn-sm btn-sonora-pill" data-filtro-biblioteca="rated">Avaliados</button>
-            <button type="button" class="btn btn-sm btn-sonora-pill" data-filtro-biblioteca="unrated">Sem Avaliação</button>
+            <button type="button" class="btn btn-sm botao-filtro active" data-filtro-biblioteca="all">Todos</button>
+            <button type="button" class="btn btn-sm botao-filtro" data-filtro-biblioteca="rated">Avaliados</button>
+            <button type="button" class="btn btn-sm botao-filtro" data-filtro-biblioteca="unrated">Sem Avaliação</button>
           </nav>
         </header>
 
-        <div id="gradeBiblioteca" class="row g-4"></div>
+        <div id="grade-biblioteca" class="row g-4"></div>
       </section>
 
-      <footer class="sonora-footer font-mono">
+      <footer class="rodape-site fonte-mono">
         <span>Sonora FM &copy; 2026 // Biblioteca Musical</span>
         <span>Bootstrap 5.3 + Sass + Spotify Web API</span>
       </footer>
@@ -224,36 +224,36 @@
   </main>
 
   <!-- Navegação Inferior Mobile -->
-  <nav class="mobile-bottom-nav d-lg-none" aria-label="Navegação mobile">
-    <a href="index.html" class="mobile-nav-item">
+  <nav class="menu-mobile d-lg-none" aria-label="Navegação mobile">
+    <a href="index.html" class="item-mobile">
       <span class="material-symbols-outlined">star</span>
       <span>Avaliados</span>
     </a>
-    <a href="biblioteca.html" class="mobile-nav-item active">
+    <a href="biblioteca.html" class="item-mobile active">
       <span class="material-symbols-outlined fill">person</span>
       <span>Perfil</span>
     </a>
-    <a href="descoberta.html" class="mobile-nav-item">
+    <a href="descoberta.html" class="item-mobile">
       <span class="material-symbols-outlined">explore</span>
       <span>Descoberta</span>
     </a>
   </nav>
 
   <!-- Modal: Avaliar item salvo na biblioteca -->
-  <section class="modal fade" id="modalAvaliacaoRapida" tabindex="-1" aria-labelledby="tituloModalRapido" aria-hidden="true">
+  <section class="modal fade" id="modal-avaliar" tabindex="-1" aria-labelledby="titulo-modal" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-      <article class="modal-content card-sonora border-primary">
+      <article class="modal-content cartao border-primary">
         <header class="modal-header border-secondary-subtle">
-          <h2 class="modal-title fs-5 font-title text-white" id="tituloModalRapido">Avaliar item da Biblioteca</h2>
+          <h2 class="modal-title fs-5 fonte-titulo text-white" id="titulo-modal">Avaliar item da Biblioteca</h2>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
         </header>
-        <form id="formAvaliacaoRapida">
-          <section class="modal-body font-mono">
-            <input type="hidden" id="rapidaIdItem">
-            <p id="rapidaTituloItem" class="text-primary small fw-bold mb-3"></p>
+        <form id="form-avaliar">
+          <section class="modal-body fonte-mono">
+            <input type="hidden" id="item-id">
+            <p id="item-titulo" class="text-primary small fw-bold mb-3"></p>
             <div class="mb-3">
-              <label for="rapidaNota" class="form-label small text-secondary">Nota (1 a 5)</label>
-              <select id="rapidaNota" class="form-select form-control-sonora" required>
+              <label for="item-nota" class="form-label small text-secondary">Nota (1 a 5)</label>
+              <select id="item-nota" class="form-select campo-texto" required>
                 <option value="5" selected>★★★★★ - 5.0</option>
                 <option value="4">★★★★☆ - 4.0</option>
                 <option value="3">★★★☆☆ - 3.0</option>
@@ -262,17 +262,17 @@
               </select>
             </div>
             <div class="mb-3">
-              <label for="rapidaComentario" class="form-label small text-secondary">Comentário</label>
-              <textarea id="rapidaComentario" class="form-control form-control-sonora" rows="3"></textarea>
+              <label for="item-comentario" class="form-label small text-secondary">Comentário</label>
+              <textarea id="item-comentario" class="form-control campo-texto" rows="3"></textarea>
             </div>
             <div class="form-check small">
-              <input id="rapidaFavorita" class="form-check-input" type="checkbox">
-              <label class="form-check-label text-secondary" for="rapidaFavorita">Marcar como favorita</label>
+              <input id="item-favorita" class="form-check-input" type="checkbox">
+              <label class="form-check-label text-secondary" for="item-favorita">Marcar como favorita</label>
             </div>
           </section>
           <footer class="modal-footer border-secondary-subtle">
             <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
-            <button type="submit" class="btn btn-sonora-primary">Salvar Avaliação</button>
+            <button type="submit" class="btn botao-principal">Salvar Avaliação</button>
           </footer>
         </form>
       </article>

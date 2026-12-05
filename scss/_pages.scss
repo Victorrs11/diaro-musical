@@ -3,15 +3,15 @@
 // ==========================================================================
 
 // 1. Autenticação (login.html & cadastro.html)
-.auth-card-container {
+.caixa-acesso {
   max-width: 37.5rem;
 }
 
-.auth-card {
+.cartao-acesso {
   @include sonora-surface($sf-surface, $sf-radius-xl, 0 1rem 2.5rem rgba(0, 0, 0, 0.7));
 }
 
-.terminal-status-bar {
+.barra-status {
   background-color: #0c0d10;
   border: 0.0625rem solid $sf-outline-variant;
   border-top-left-radius: $sf-radius-md;
@@ -23,14 +23,14 @@
 }
 
 // 2. Perfil & Biblioteca (biblioteca.html) — Imagens Responsivas (ID 09)
-.profile-avatar-box {
+.caixa-avatar {
   position: relative;
   width: 6rem;
   aspect-ratio: 1 / 1;
   flex-shrink: 0;
 }
 
-.profile-avatar-img {
+.foto-avatar {
   width: 100%;
   height: 100%;
   border-radius: $sf-radius-lg;
@@ -40,7 +40,7 @@
   display: block;
 }
 
-.sidebar-avatar-img {
+.foto-menu {
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 50%;
@@ -49,7 +49,7 @@
   flex-shrink: 0;
 }
 
-.album-cover-frame {
+.moldura-capa {
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
@@ -66,7 +66,7 @@
   }
 }
 
-.lvl-badge {
+.selo-nivel {
   position: absolute;
   bottom: 0;
   right: 0;
@@ -83,7 +83,7 @@
 }
 
 // 3. Descoberta & Deck Visual (descoberta.html) — Imagem Responsiva (ID 09)
-.discovery-art-box {
+.capa-destaque {
   width: min(100%, 14rem);
   aspect-ratio: 1 / 1;
   border-radius: $sf-radius-lg;
@@ -101,7 +101,7 @@
   }
 }
 
-.spectrum-container {
+.caixa-espectro {
   height: 3.75rem;
   display: flex;
   align-items: flex-end;
@@ -110,7 +110,7 @@
 }
 
 // 4. Cards de Resultado da Spotify Web API (Capas e Atribuição)
-.spotify-track-cover {
+.capa-faixa {
   width: 3.5rem;
   height: 3.5rem;
   border-radius: $sf-radius-sm;
@@ -120,7 +120,7 @@
   display: block;
 }
 
-.spotify-attribution-pill {
+.link-spotify {
   @include flex-center(0.4rem);
   background-color: rgba(29, 185, 84, 0.14);
   color: #1ed760;

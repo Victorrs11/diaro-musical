@@ -4,7 +4,7 @@
 // ==========================================================================
 
 // Sidebar Lateral (oculta no mobile, visível em >= 992px / 62rem)
-.sidebar-sonora {
+.barra-lateral {
   display: none;
   width: $sf-sidebar-width;
   height: 100vh;
@@ -23,7 +23,7 @@
 }
 
 // Área de Conteúdo Principal (Mobile First)
-.main-content-layout {
+.conteudo-principal {
   margin-left: 0;
   min-height: 100vh;
   padding: sf-space(2);
@@ -37,7 +37,7 @@
 }
 
 // Links de Navegação da Sidebar
-.nav-pill-sonora {
+.link-menu {
   display: flex;
   align-items: center;
   gap: sf-space(1.5);
@@ -63,7 +63,7 @@
     box-shadow: 0 0.25rem 0.875rem sf-alpha($sf-primary, 0.4);
   }
 
-  .icon-box {
+  .caixa-icone {
     @include flex-center();
     width: 2rem;
     height: 2rem;
@@ -73,7 +73,7 @@
 }
 
 // Barra de Navegação Inferior (Mobile)
-.mobile-bottom-nav {
+.menu-mobile {
   position: fixed;
   bottom: 0;
   left: 0;
@@ -91,7 +91,7 @@
   }
 }
 
-.mobile-nav-item {
+.item-mobile {
   @include flex-center(0.15rem);
   flex-direction: column;
   color: $sf-on-surface-variant;
@@ -112,7 +112,7 @@
 }
 
 // Layout Responsivo com CSS Grid Puro (ID 03): Deck de Descoberta
-.sonora-discovery-deck {
+.deck-destaque {
   display: grid;
   grid-template-columns: 1fr;
   gap: sf-space(3);
@@ -130,7 +130,7 @@
 }
 
 // Layout Responsivo com CSS Grid Puro (ID 03): Grade de Gêneros Musicais
-.sonora-genre-grid {
+.grade-generos {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: sf-space(1.5);
@@ -145,7 +145,7 @@
 }
 
 // Layout Responsivo com Flexbox Puro (ID 03): Rodapé Interno
-.sonora-footer {
+.rodape-site {
   display: flex;
   flex-direction: column;
   align-items: center;

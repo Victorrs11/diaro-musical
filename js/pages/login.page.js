@@ -8,19 +8,19 @@ import { REGEX_EMAIL, validarComRegex } from '../util/validators.util.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   const $ = window.jQuery;
-  const formulario = document.getElementById('formLogin');
-  const campoEmail = document.getElementById('loginEmail');
-  const campoSenha = document.getElementById('loginSenha');
+  const formulario = document.getElementById('form-login');
+  const campoEmail = document.getElementById('login-email');
+  const campoSenha = document.getElementById('login-senha');
 
   if (!formulario) return;
 
   function exibirMensagem(texto, tipo) {
     if ($) {
-      $('#avisoLogin')
+      $('#aviso-login')
         .stop(true, true)
         .hide()
         .html('')
-        .append($('<div>').addClass(`alert alert-${tipo} font-mono small mb-3`).text(texto))
+        .append($('<div>').addClass(`alert alert-${tipo} fonte-mono small mb-3`).text(texto))
         .fadeIn(250);
     }
   }

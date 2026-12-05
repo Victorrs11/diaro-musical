@@ -9,21 +9,21 @@ import { REGEX_EMAIL, validarComRegex } from '../util/validators.util.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   const $ = window.jQuery;
-  const formulario = document.getElementById('formCadastro');
-  const campoNome = document.getElementById('cadastroNome');
-  const campoEmail = document.getElementById('cadastroEmail');
-  const campoSenha = document.getElementById('cadastroSenha');
-  const checkNovidades = document.getElementById('cadastroNovidades');
+  const formulario = document.getElementById('form-cadastro');
+  const campoNome = document.getElementById('cad-nome');
+  const campoEmail = document.getElementById('cad-email');
+  const campoSenha = document.getElementById('cad-senha');
+  const checkNovidades = document.getElementById('cad-novidades');
 
   if (!formulario) return;
 
   function exibirMensagem(texto, tipo) {
     if ($) {
-      $('#avisoCadastro')
+      $('#aviso-cadastro')
         .stop(true, true)
         .hide()
         .html('')
-        .append($('<div>').addClass(`alert alert-${tipo} font-mono small mb-3`).text(texto))
+        .append($('<div>').addClass(`alert alert-${tipo} fonte-mono small mb-3`).text(texto))
         .fadeIn(250);
     }
   }

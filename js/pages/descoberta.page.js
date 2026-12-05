@@ -12,18 +12,18 @@ import { REGEX_DATA, validarComRegex } from '../util/validators.util.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   const $ = window.jQuery;
-  const campoBusca = document.getElementById('campoBuscaDescoberta');
-  const formBusca = document.getElementById('formBuscaDescoberta');
-  const botoesGenero = document.querySelectorAll('.sonora-genre-grid button');
-  const formAvaliacao = document.getElementById('formAvaliacaoDescoberta');
-  const campoDataEscuta = document.getElementById('descobertaDataEscuta');
+  const campoBusca = document.getElementById('campo-busca');
+  const formBusca = document.getElementById('form-busca');
+  const botoesGenero = document.querySelectorAll('.grade-generos button');
+  const formAvaliacao = document.getElementById('form-avaliar');
+  const campoDataEscuta = document.getElementById('item-data');
 
   let itemSelecionado = null;
   let temporizadorBusca = null;
 
   // ID 21: jQuery Mask Plugin no campo de data
   if ($ && $.fn && $.fn.mask && campoDataEscuta) {
-    $('#descobertaDataEscuta').mask('00/00/0000');
+    $('#item-data').mask('00/00/0000');
   }
 
   if (campoDataEscuta) {
@@ -78,9 +78,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   async function carregarRecomendacoes() {
-    const caixaDestaque = document.getElementById('destaqueDescoberta');
-    const gradeRecs = document.getElementById('gradeRecomendacoes');
-    const textoMotivo = document.getElementById('motivoRecomendacoes');
+    const caixaDestaque = document.getElementById('destaque');
+    const gradeRecs = document.getElementById('grade-recs');
+    const textoMotivo = document.getElementById('motivo-recs');
     const usuario = carregarPerfilLocal();
 
     if (!usuario) {
@@ -91,8 +91,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (caixaDestaque) {
         caixaDestaque.innerHTML = `
           <section class="text-center p-4">
-            <p class="font-mono text-secondary small mb-3">Entre ou crie uma conta no Sonora FM primeiro para poder conectar o Spotify.</p>
-            <a href="login.html" class="btn btn-sonora-primary btn-sm me-2">Entrar</a>
+            <p class="fonte-mono text-secondary small mb-3">Entre ou crie uma conta no Sonora FM primeiro para poder conectar o Spotify.</p>
+            <a href="login.html" class="btn botao-principal btn-sm me-2">Entrar</a>
             <a href="cadastro.html" class="btn btn-outline-secondary btn-sm">Criar conta</a>
           </section>
         `;
@@ -109,8 +109,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (caixaDestaque) {
         caixaDestaque.innerHTML = `
           <section class="text-center p-4">
-            <p class="font-mono text-secondary small mb-3">Conecte sua conta Spotify para exibir músicas reais e recomendações personalizadas.</p>
-            <button type="button" data-conectar-spotify class="btn btn-sonora-primary btn-sm">Conectar Spotify</button>
+            <p class="fonte-mono text-secondary small mb-3">Conecte sua conta Spotify para exibir músicas reais e recomendações personalizadas.</p>
+            <button type="button" data-conectar-spotify class="btn botao-principal btn-sm">Conectar Spotify</button>
           </section>
         `;
         caixaDestaque.querySelector('[data-conectar-spotify]')?.addEventListener('click', () => {
@@ -146,12 +146,12 @@ document.addEventListener('DOMContentLoaded', () => {
       renderizarDestaque(listaFinal[0], motivo);
       renderizarGradeRecomendacoes(listaFinal.slice(1, 7));
     } catch (erro) {
-      exibirAvisoGlobal(erro.message, 'danger', 'areaFeedbackSpotify');
+      exibirAvisoGlobal(erro.message, 'danger', 'aviso-spotify');
     }
   }
 
   function renderizarDestaque(faixa, motivo) {
-    const caixa = document.getElementById('destaqueDescoberta');
+    const caixa = document.getElementById('destaque');
     if (!caixa || !faixa) return;
 
     const capaUrl = escolherMelhorCapa(faixa.album && faixa.album.images);
@@ -163,28 +163,28 @@ document.addEventListener('DOMContentLoaded', () => {
     caixa.textContent = '';
 
     const moldura = document.createElement('figure');
-    moldura.className = 'discovery-art-box mb-0';
+    moldura.className = 'capa-destaque mb-0';
     const img = document.createElement('img');
     img.src = capaUrl;
     img.alt = `Capa de ${faixa.name}`;
     const selo = document.createElement('span');
     selo.className =
-      'position-absolute top-0 start-0 m-2 badge bg-dark bg-opacity-75 text-primary border border-primary font-mono';
+      'position-absolute top-0 start-0 m-2 badge bg-dark bg-opacity-75 text-primary border border-primary fonte-mono';
     selo.style.fontSize = '0.625rem';
     selo.textContent = 'SPOTIFY PICK';
     moldura.append(img, selo);
 
     const colunaTexto = document.createElement('section');
     const pMotivo = document.createElement('p');
-    pMotivo.className = 'font-mono text-warning small mb-1';
+    pMotivo.className = 'fonte-mono text-warning small mb-1';
     pMotivo.textContent = motivo;
 
     const titulo = document.createElement('h3');
-    titulo.className = 'font-title sonora-hero-title text-white fw-bold mb-1';
+    titulo.className = 'fonte-titulo titulo-destaque text-white fw-bold mb-1';
     titulo.textContent = faixa.name;
 
     const sub = document.createElement('p');
-    sub.className = 'font-mono text-secondary sonora-lead-text mb-3';
+    sub.className = 'fonte-mono text-secondary texto-apoio mb-3';
     sub.textContent = `${nomesArtistas} // Álbum: ${nomeAlbum} (${SpotifyService.formatarDuracao(faixa.duration_ms)})`;
 
     const botoes = document.createElement('nav');
@@ -192,13 +192,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const btnAvaliar = document.createElement('button');
     btnAvaliar.type = 'button';
-    btnAvaliar.className = 'btn btn-sonora-primary btn-sm';
+    btnAvaliar.className = 'btn botao-principal btn-sm';
     btnAvaliar.textContent = '★ Avaliar e Salvar';
     btnAvaliar.addEventListener('click', () => abrirModalAvaliacao(normalizarItem(faixa, 'track')));
 
     const btnBiblioteca = document.createElement('button');
     btnBiblioteca.type = 'button';
-    btnBiblioteca.className = 'btn btn-sonora-pill btn-sm';
+    btnBiblioteca.className = 'btn botao-filtro btn-sm';
     btnBiblioteca.textContent = '+ Salvar na Biblioteca';
     btnBiblioteca.addEventListener('click', () =>
       salvarSemAvaliacao(normalizarItem(faixa, 'track'))
@@ -208,7 +208,7 @@ document.addEventListener('DOMContentLoaded', () => {
     linkAbrir.href = urlSpotify;
     linkAbrir.target = '_blank';
     linkAbrir.rel = 'noopener noreferrer';
-    linkAbrir.className = 'spotify-attribution-pill';
+    linkAbrir.className = 'link-spotify';
     linkAbrir.textContent = 'Ouvir no Spotify ↗';
 
     botoes.append(btnAvaliar, btnBiblioteca, linkAbrir);
@@ -217,7 +217,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function renderizarGradeRecomendacoes(faixas) {
-    const grade = document.getElementById('gradeRecomendacoes');
+    const grade = document.getElementById('grade-recs');
     if (!grade || !$) return;
 
     const $grade = $(grade);
@@ -263,7 +263,7 @@ document.addEventListener('DOMContentLoaded', () => {
       exibirAvisoGlobal(
         'Crie uma conta na página Cadastro para salvar músicas na sua biblioteca.',
         'warning',
-        'areaFeedbackSpotify'
+        'aviso-spotify'
       );
       return;
     }
@@ -287,11 +287,11 @@ document.addEventListener('DOMContentLoaded', () => {
       exibirAvisoGlobal(
         `"${itemNorm.titulo}" salva na Biblioteca (sem avaliação — aparece apenas na Biblioteca).`,
         'success',
-        'areaFeedbackSpotify'
+        'aviso-spotify'
       );
       await carregarRecomendacoes();
     } catch (erro) {
-      exibirAvisoGlobal(erro.message, 'danger', 'areaFeedbackSpotify');
+      exibirAvisoGlobal(erro.message, 'danger', 'aviso-spotify');
     }
   }
 
@@ -301,16 +301,16 @@ document.addEventListener('DOMContentLoaded', () => {
       exibirAvisoGlobal(
         'Crie uma conta na página Cadastro antes de avaliar músicas.',
         'warning',
-        'areaFeedbackSpotify'
+        'aviso-spotify'
       );
       return;
     }
 
     itemSelecionado = itemNorm;
-    const label = document.getElementById('descobertaTituloItem');
+    const label = document.getElementById('item-titulo');
     if (label) label.textContent = `${itemNorm.titulo} — ${itemNorm.artista}`;
 
-    const modalEl = document.getElementById('modalAvaliacaoDescoberta');
+    const modalEl = document.getElementById('modal-avaliar');
     if (modalEl && window.bootstrap && bootstrap.Modal) {
       bootstrap.Modal.getOrCreateInstance(modalEl).show();
     }
@@ -332,10 +332,10 @@ document.addEventListener('DOMContentLoaded', () => {
       formAvaliacao.classList.add('was-validated');
       if (!dataValida || !formAvaliacao.checkValidity()) return;
 
-      const nota = Number(document.getElementById('descobertaNota').value);
+      const nota = Number(document.getElementById('item-nota').value);
       const dataEscuta = campoDataEscuta ? campoDataEscuta.value.trim() : '';
-      const favorita = document.getElementById('descobertaFavorita').checked;
-      const comentario = document.getElementById('descobertaComentario').value.trim();
+      const favorita = document.getElementById('item-favorita').checked;
+      const comentario = document.getElementById('item-comentario').value.trim();
 
       const novoItem = new ItemBiblioteca({
         usuarioEmail: usuario.email,
@@ -358,7 +358,7 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         }
 
-        const modalEl = document.getElementById('modalAvaliacaoDescoberta');
+        const modalEl = document.getElementById('modal-avaliar');
         const instancia = window.bootstrap && bootstrap.Modal.getInstance(modalEl);
         if (instancia) instancia.hide();
         formAvaliacao.reset();
@@ -367,11 +367,11 @@ document.addEventListener('DOMContentLoaded', () => {
         exibirAvisoGlobal(
           `"${novoItem.titulo}" avaliada e salva na Biblioteca! Suas recomendações foram atualizadas.`,
           'success',
-          'areaFeedbackSpotify'
+          'aviso-spotify'
         );
         await carregarRecomendacoes();
       } catch (erro) {
-        exibirAvisoGlobal(erro.message, 'danger', 'areaFeedbackSpotify');
+        exibirAvisoGlobal(erro.message, 'danger', 'aviso-spotify');
       }
     });
   }
@@ -381,13 +381,13 @@ document.addEventListener('DOMContentLoaded', () => {
     coluna.className = 'col-12 col-md-6 col-lg-4';
 
     const cartao = document.createElement('article');
-    cartao.className = 'card-sonora h-100 d-flex flex-column justify-content-between';
+    cartao.className = 'cartao h-100 d-flex flex-column justify-content-between';
 
     const cabecalho = document.createElement('header');
     cabecalho.className = 'd-flex align-items-start gap-3 mb-3';
 
     const capa = document.createElement('img');
-    capa.className = 'spotify-track-cover';
+    capa.className = 'capa-faixa';
     capa.src = itemNorm.capaUrl;
     capa.alt = `Capa de ${itemNorm.titulo}`;
     capa.loading = 'lazy';
@@ -396,16 +396,16 @@ document.addEventListener('DOMContentLoaded', () => {
     info.className = 'min-w-0 flex-grow-1';
 
     const titulo = document.createElement('h4');
-    titulo.className = 'font-title fs-6 text-white mb-1 text-truncate';
+    titulo.className = 'fonte-titulo fs-6 text-white mb-1 text-truncate';
     titulo.textContent = itemNorm.titulo;
     titulo.title = itemNorm.titulo;
 
     const artista = document.createElement('p');
-    artista.className = 'font-mono text-primary small mb-1 text-truncate';
+    artista.className = 'fonte-mono text-primary small mb-1 text-truncate';
     artista.textContent = itemNorm.artista;
 
     const detalhes = document.createElement('p');
-    detalhes.className = 'font-mono text-secondary mb-0 text-truncate';
+    detalhes.className = 'fonte-mono text-secondary mb-0 text-truncate';
     detalhes.style.fontSize = '0.72rem';
     detalhes.textContent = `${itemNorm.albumNome} • ${itemNorm.duracao}`;
 
@@ -421,14 +421,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const btnAvaliar = document.createElement('button');
     btnAvaliar.type = 'button';
-    btnAvaliar.className = 'btn btn-sm btn-sonora-primary font-mono py-1 px-2';
+    btnAvaliar.className = 'btn btn-sm botao-principal fonte-mono py-1 px-2';
     btnAvaliar.style.fontSize = '0.7rem';
     btnAvaliar.textContent = '★ Avaliar';
     btnAvaliar.addEventListener('click', () => abrirModalAvaliacao(itemNorm));
 
     const btnBib = document.createElement('button');
     btnBib.type = 'button';
-    btnBib.className = 'btn btn-sm btn-sonora-pill font-mono py-1 px-2';
+    btnBib.className = 'btn btn-sm botao-filtro fonte-mono py-1 px-2';
     btnBib.style.fontSize = '0.7rem';
     btnBib.textContent = '+ Biblioteca';
     btnBib.addEventListener('click', () => salvarSemAvaliacao(itemNorm));
@@ -436,7 +436,7 @@ document.addEventListener('DOMContentLoaded', () => {
     grupoBotoes.append(btnAvaliar, btnBib);
 
     const linkSpotify = document.createElement('a');
-    linkSpotify.className = 'spotify-attribution-pill';
+    linkSpotify.className = 'link-spotify';
     linkSpotify.href = itemNorm.spotifyUrl;
     linkSpotify.target = '_blank';
     linkSpotify.rel = 'noopener noreferrer';
@@ -453,10 +453,10 @@ document.addEventListener('DOMContentLoaded', () => {
     coluna.className = 'col-12 col-sm-6 col-lg-3';
 
     const cartao = document.createElement('article');
-    cartao.className = 'card-sonora h-100 d-flex flex-column justify-content-between';
+    cartao.className = 'cartao h-100 d-flex flex-column justify-content-between';
 
     const moldura = document.createElement('figure');
-    moldura.className = 'album-cover-frame';
+    moldura.className = 'moldura-capa';
 
     const capa = document.createElement('img');
     capa.src = itemNorm.capaUrl;
@@ -465,7 +465,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const seloAno = document.createElement('span');
     seloAno.className =
-      'position-absolute top-0 start-0 m-2 badge bg-dark bg-opacity-75 text-primary border border-primary font-mono';
+      'position-absolute top-0 start-0 m-2 badge bg-dark bg-opacity-75 text-primary border border-primary fonte-mono';
     seloAno.style.fontSize = '0.625rem';
     seloAno.textContent = itemNorm.anoLancamento;
 
@@ -473,11 +473,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const corpo = document.createElement('section');
     const titulo = document.createElement('h4');
-    titulo.className = 'font-title fs-6 text-white mb-1 text-truncate';
+    titulo.className = 'fonte-titulo fs-6 text-white mb-1 text-truncate';
     titulo.textContent = itemNorm.titulo;
 
     const artista = document.createElement('p');
-    artista.className = 'font-mono text-secondary small mb-2 text-truncate';
+    artista.className = 'fonte-mono text-secondary small mb-2 text-truncate';
     artista.textContent = itemNorm.artista;
 
     const rodape = document.createElement('footer');
@@ -486,20 +486,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const btnAvaliar = document.createElement('button');
     btnAvaliar.type = 'button';
-    btnAvaliar.className = 'btn btn-sm btn-sonora-primary font-mono py-1 px-2';
+    btnAvaliar.className = 'btn btn-sm botao-principal fonte-mono py-1 px-2';
     btnAvaliar.style.fontSize = '0.7rem';
     btnAvaliar.textContent = '★ Avaliar';
     btnAvaliar.addEventListener('click', () => abrirModalAvaliacao(itemNorm));
 
     const btnBib = document.createElement('button');
     btnBib.type = 'button';
-    btnBib.className = 'btn btn-sm btn-sonora-pill font-mono py-1 px-2';
+    btnBib.className = 'btn btn-sm botao-filtro fonte-mono py-1 px-2';
     btnBib.style.fontSize = '0.7rem';
     btnBib.textContent = '+ Biblioteca';
     btnBib.addEventListener('click', () => salvarSemAvaliacao(itemNorm));
 
     const linkSpotify = document.createElement('a');
-    linkSpotify.className = 'spotify-attribution-pill';
+    linkSpotify.className = 'link-spotify';
     linkSpotify.href = itemNorm.spotifyUrl;
     linkSpotify.target = '_blank';
     linkSpotify.rel = 'noopener noreferrer';
@@ -516,17 +516,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const termo = (textoBruto || '').trim();
     if (!termo) return;
 
-    const areaFeedback = document.getElementById('areaFeedbackSpotify');
-    const secaoResultados = document.getElementById('secaoResultadosSpotify');
-    const resumoBusca = document.getElementById('resumoBuscaSpotify');
-    const gradeFaixas = document.getElementById('gradeFaixasSpotify');
-    const gradeAlbuns = document.getElementById('gradeAlbunsSpotify');
+    const areaFeedback = document.getElementById('aviso-spotify');
+    const secaoResultados = document.getElementById('secao-resultados');
+    const resumoBusca = document.getElementById('resumo-busca');
+    const gradeFaixas = document.getElementById('grade-faixas');
+    const gradeAlbuns = document.getElementById('grade-albuns');
 
     if (!carregarPerfilLocal()) {
       exibirAvisoGlobal(
         'Faça login ou crie uma conta no Sonora FM antes de conectar e buscar no Spotify.',
         'warning',
-        'areaFeedbackSpotify'
+        'aviso-spotify'
       );
       return;
     }
@@ -535,14 +535,14 @@ document.addEventListener('DOMContentLoaded', () => {
       exibirAvisoGlobal(
         `Conecte sua conta Spotify para buscar "${termo}" em tempo real.`,
         'warning',
-        'areaFeedbackSpotify'
+        'aviso-spotify'
       );
       return;
     }
 
     if (areaFeedback) {
       areaFeedback.innerHTML =
-        '<p class="font-mono small text-secondary mb-3">Buscando músicas e álbuns na Spotify Web API...</p>';
+        '<p class="fonte-mono small text-secondary mb-3">Buscando músicas e álbuns na Spotify Web API...</p>';
     }
 
     try {
@@ -567,7 +567,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (secaoResultados) secaoResultados.classList.remove('d-none');
     } catch (erro) {
-      exibirAvisoGlobal(erro.message, 'danger', 'areaFeedbackSpotify');
+      exibirAvisoGlobal(erro.message, 'danger', 'aviso-spotify');
     }
   }
 
@@ -589,8 +589,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   async function explorarPorGenero(rotulo, consultaGenero) {
-    const gradeRecs = document.getElementById('gradeRecomendacoes');
-    const textoMotivo = document.getElementById('motivoRecomendacoes');
+    const gradeRecs = document.getElementById('grade-recs');
+    const textoMotivo = document.getElementById('motivo-recs');
 
     if (consultaGenero === 'para-voce') {
       await carregarRecomendacoes();
@@ -605,7 +605,7 @@ document.addEventListener('DOMContentLoaded', () => {
       exibirAvisoGlobal(
         'Faça login ou crie uma conta no Sonora FM antes de conectar e explorar gêneros no Spotify.',
         'warning',
-        'areaFeedbackSpotify'
+        'aviso-spotify'
       );
       return;
     }
@@ -617,7 +617,7 @@ document.addEventListener('DOMContentLoaded', () => {
       exibirAvisoGlobal(
         `Conecte sua conta Spotify para explorar músicas de "${rotulo}".`,
         'warning',
-        'areaFeedbackSpotify'
+        'aviso-spotify'
       );
       return;
     }
@@ -642,7 +642,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (faixas.length === 0) {
         if (gradeRecs) {
           gradeRecs.innerHTML =
-            '<div class="col-12"><article class="card-sonora font-mono small text-secondary text-center">Nenhuma faixa encontrada para este gênero.</article></div>';
+            '<div class="col-12"><article class="cartao fonte-mono small text-secondary text-center">Nenhuma faixa encontrada para este gênero.</article></div>';
         }
         return;
       }
@@ -650,7 +650,7 @@ document.addEventListener('DOMContentLoaded', () => {
       renderizarGradeRecomendacoes(faixas);
     } catch (erro) {
       if (textoMotivo) textoMotivo.textContent = erro.message;
-      exibirAvisoGlobal(erro.message, 'danger', 'areaFeedbackSpotify');
+      exibirAvisoGlobal(erro.message, 'danger', 'aviso-spotify');
     }
   }
 

@@ -13,22 +13,22 @@ import { exibirAvisoGlobal } from '../main.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   const $ = window.jQuery;
-  const gradeBiblioteca = document.getElementById('gradeBiblioteca');
-  const areaAvisos = document.getElementById('avisoBiblioteca');
+  const gradeEl = document.getElementById('grade-biblioteca');
+  const areaAvisos = document.getElementById('aviso-biblioteca');
 
   let itensBiblioteca = [];
   let filtroAtual = 'all';
 
   function atualizarCabecalhoPerfil(perfilSpotify = null) {
     const usuario = carregarPerfilLocal();
-    const nomeEl = document.getElementById('perfilNome');
-    const emailEl = document.getElementById('perfilEmail');
-    const bioEl = document.getElementById('perfilBio');
-    const seloPlataforma = document.getElementById('perfilPlataforma');
-    const dataCadastroEl = document.getElementById('perfilDataCadastro');
-    const fotoEl = document.getElementById('perfilFoto');
-    const linkSpotifyEl = document.getElementById('perfilLinkSpotify');
-    const btnNovaConta = document.getElementById('btnNovaContaPerfil');
+    const nomeEl = document.getElementById('perfil-nome');
+    const emailEl = document.getElementById('perfil-email');
+    const bioEl = document.getElementById('perfil-bio');
+    const seloPlataforma = document.getElementById('perfil-app');
+    const dataCadastroEl = document.getElementById('perfil-data');
+    const fotoEl = document.getElementById('perfil-foto');
+    const linkSpotifyEl = document.getElementById('perfil-spotify');
+    const btnNovaConta = document.getElementById('btn-nova-conta');
 
     if (btnNovaConta) {
       btnNovaConta.classList.toggle('d-none', Boolean(usuario));
@@ -71,10 +71,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function atualizarMetricas() {
-    const totalEl = document.getElementById('statTotalItens');
-    const avaliadosEl = document.getElementById('statTotalAvaliados');
-    const mediaEl = document.getElementById('statMediaNotas');
-    const artistaEl = document.getElementById('statArtistaPrincipal');
+    const totalEl = document.getElementById('total-salvos');
+    const avaliadosEl = document.getElementById('total-notas');
+    const mediaEl = document.getElementById('media-notas');
+    const artistaEl = document.getElementById('artista-top');
 
     const avaliados = itensBiblioteca.filter((i) => Boolean(i.avaliado));
     const somaNotas = avaliados.reduce((acc, i) => acc + (Number(i.nota) || 0), 0);
@@ -97,8 +97,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function renderizarBiblioteca() {
-    if (!$ || !gradeBiblioteca) return;
-    const $grade = $(gradeBiblioteca);
+    if (!$ || !gradeEl) return;
+    const $grade = $(gradeEl);
     $grade.empty();
 
     const filtrados = itensBiblioteca.filter((item) => {
@@ -113,8 +113,8 @@ document.addEventListener('DOMContentLoaded', () => {
           .addClass('col-12')
           .append(
             $('<article>')
-              .addClass('card-sonora text-center py-5 font-mono')
-              .append($('<h4>').addClass('font-title text-white mb-2').text('Biblioteca vazia'))
+              .addClass('cartao text-center py-5 fonte-mono')
+              .append($('<h4>').addClass('fonte-titulo text-white mb-2').text('Biblioteca vazia'))
               .append(
                 $('<p>')
                   .addClass('text-secondary small mb-3')
@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
               )
               .append(
                 $('<a>')
-                  .addClass('btn btn-sm btn-sonora-primary')
+                  .addClass('btn btn-sm botao-principal')
                   .attr('href', 'descoberta.html')
                   .text('Ir para Descoberta')
               )
@@ -134,24 +134,24 @@ document.addEventListener('DOMContentLoaded', () => {
     filtrados.forEach((item) => {
       const coluna = $('<div>').addClass('col-12 col-sm-6 col-lg-3');
       const cartao = $('<article>').addClass(
-        'card-sonora h-100 d-flex flex-column justify-content-between'
+        'cartao h-100 d-flex flex-column justify-content-between'
       );
 
-      const moldura = $('<figure>').addClass('album-cover-frame');
+      const moldura = $('<figure>').addClass('moldura-capa');
       const imagem = $('<img>')
         .attr('src', item.capaUrl || 'assets/img/album-neon-horizons-400w.webp')
         .attr('alt', `Capa de ${item.titulo}`);
 
       const seloTipo = $('<span>')
         .addClass(
-          'position-absolute top-0 start-0 m-2 badge bg-dark bg-opacity-75 text-primary border border-primary font-mono'
+          'position-absolute top-0 start-0 m-2 badge bg-dark bg-opacity-75 text-primary border border-primary fonte-mono'
         )
         .css('font-size', '0.625rem')
         .text(item.tipo === 'album' ? 'ÁLBUM' : 'FAIXA');
 
       const seloNota = $('<span>')
         .addClass(
-          'position-absolute bottom-0 end-0 m-2 badge bg-dark bg-opacity-75 font-mono d-flex align-items-center gap-1'
+          'position-absolute bottom-0 end-0 m-2 badge bg-dark bg-opacity-75 fonte-mono d-flex align-items-center gap-1'
         )
         .css('font-size', '0.625rem')
         .addClass(
@@ -165,11 +165,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const corpo = $('<section>');
       const titulo = $('<h4>')
-        .addClass('font-title fs-6 text-white mb-1 text-truncate')
+        .addClass('fonte-titulo fs-6 text-white mb-1 text-truncate')
         .text(item.titulo)
         .attr('title', item.titulo);
       const artista = $('<p>')
-        .addClass('font-mono text-secondary small mb-2 text-truncate')
+        .addClass('fonte-mono text-secondary small mb-2 text-truncate')
         .text(item.artista)
         .attr('title', item.artista);
 
@@ -180,20 +180,20 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!item.avaliado) {
         const botaoAvaliar = $('<button>')
           .attr('type', 'button')
-          .addClass('btn btn-sm btn-sonora-primary font-mono py-1 px-2')
+          .addClass('btn btn-sm botao-principal fonte-mono py-1 px-2')
           .css('font-size', '0.7rem')
           .text('★ Avaliar')
           .on('click', () => abrirModalAvaliacaoRapida(item));
         acoes.append(botaoAvaliar);
       } else {
-        acoes.append($('<span>').addClass('badge-synth').text('AVALIADO'));
+        acoes.append($('<span>').addClass('selo').text('AVALIADO'));
       }
 
       const botoesDireita = $('<div>').addClass('d-flex align-items-center gap-1 ms-auto');
       if (item.spotifyUrl) {
         botoesDireita.append(
           $('<a>')
-            .addClass('spotify-attribution-pill')
+            .addClass('link-spotify')
             .attr('href', item.spotifyUrl)
             .attr('target', '_blank')
             .attr('rel', 'noopener noreferrer')
@@ -211,7 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
               await removerItemBiblioteca(item.id);
               await carregarBiblioteca();
             } catch (erro) {
-              exibirAvisoGlobal(erro.message, 'danger', 'avisoBiblioteca');
+              exibirAvisoGlobal(erro.message, 'danger', 'aviso-biblioteca');
             }
           })
       );
@@ -226,9 +226,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function abrirModalAvaliacaoRapida(item) {
-    const modalEl = document.getElementById('modalAvaliacaoRapida');
-    const campoId = document.getElementById('rapidaIdItem');
-    const tituloItem = document.getElementById('rapidaTituloItem');
+    const modalEl = document.getElementById('modal-avaliar');
+    const campoId = document.getElementById('item-id');
+    const tituloItem = document.getElementById('item-titulo');
 
     if (!modalEl || !campoId || !tituloItem) return;
     campoId.value = item.id;
@@ -239,14 +239,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  const formRapido = document.getElementById('formAvaliacaoRapida');
+  const formRapido = document.getElementById('form-avaliar');
   if (formRapido) {
     formRapido.addEventListener('submit', async (evento) => {
       evento.preventDefault();
-      const id = document.getElementById('rapidaIdItem').value;
-      const nota = Number(document.getElementById('rapidaNota').value);
-      const favorita = document.getElementById('rapidaFavorita').checked;
-      const comentario = document.getElementById('rapidaComentario').value.trim();
+      const id = document.getElementById('item-id').value;
+      const nota = Number(document.getElementById('item-nota').value);
+      const favorita = document.getElementById('item-favorita').checked;
+      const comentario = document.getElementById('item-comentario').value.trim();
 
       try {
         await atualizarItemBiblioteca(id, {
@@ -255,18 +255,18 @@ document.addEventListener('DOMContentLoaded', () => {
           comentario,
           avaliado: true
         });
-        const modalEl = document.getElementById('modalAvaliacaoRapida');
+        const modalEl = document.getElementById('modal-avaliar');
         const instancia = window.bootstrap && bootstrap.Modal.getInstance(modalEl);
         if (instancia) instancia.hide();
         formRapido.reset();
         exibirAvisoGlobal(
           'Avaliação salva! Agora este item também aparece em Músicas Avaliadas.',
           'success',
-          'avisoBiblioteca'
+          'aviso-biblioteca'
         );
         await carregarBiblioteca();
       } catch (erro) {
-        exibirAvisoGlobal(erro.message, 'danger', 'avisoBiblioteca');
+        exibirAvisoGlobal(erro.message, 'danger', 'aviso-biblioteca');
       }
     });
   }
@@ -281,7 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
         exibirAvisoGlobal(
           'Crie sua conta em Cadastro para salvar músicas na sua biblioteca pessoal.',
           'warning',
-          'avisoBiblioteca'
+          'aviso-biblioteca'
         );
       }
       return;
@@ -296,7 +296,7 @@ document.addEventListener('DOMContentLoaded', () => {
       itensBiblioteca = [];
       atualizarMetricas();
       renderizarBiblioteca();
-      exibirAvisoGlobal(erro.message, 'danger', 'avisoBiblioteca');
+      exibirAvisoGlobal(erro.message, 'danger', 'aviso-biblioteca');
     }
   }
 

@@ -51,32 +51,32 @@ h3,
 h4,
 h5,
 h6,
-.font-title {
+.fonte-titulo {
   font-family: $sf-font-title;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
-.sonora-hero-title {
+.titulo-destaque {
   font-size: clamp(1.5rem, 2.5vw + 1rem, 2.5rem);
   line-height: 1.15;
 }
 
-.sonora-section-title {
+.titulo-secao {
   font-size: clamp(1.05rem, 1vw + 0.8rem, 1.35rem);
   line-height: 1.25;
 }
 
-.sonora-lead-text {
+.texto-apoio {
   font-size: clamp(0.85rem, 0.4vw + 0.75rem, 1rem);
   line-height: 1.6;
 }
 
-.font-mono {
+.fonte-mono {
   font-family: $sf-font-body;
 }
 
-.font-label {
+.fonte-rotulo {
   font-family: $sf-font-label;
 }
 
@@ -92,7 +92,7 @@ h6,
 }
 
 // Grade Retrô-Tech de Fundo
-.grid-bg {
+.fundo-grade {
   background-size: 2rem 2rem;
   background-image:
     linear-gradient(to right, sf-alpha($sf-primary, 0.08) 0.0625rem, transparent 0.0625rem),
@@ -100,7 +100,7 @@ h6,
 }
 
 // Orbes Atmosféricos
-.ambient-glow-primary {
+.brilho-roxo {
   position: absolute;
   width: 28rem;
   height: 28rem;
@@ -114,7 +114,7 @@ h6,
   z-index: 0;
 }
 
-.ambient-glow-yellow {
+.brilho-amarelo {
   position: absolute;
   width: 25rem;
   height: 25rem;
@@ -129,7 +129,7 @@ h6,
 }
 
 // Pontos de Status & Logo
-.brand-logo-dot {
+.ponto-logo {
   width: 0.75rem;
   height: 0.75rem;
   border-radius: 50%;
@@ -138,7 +138,7 @@ h6,
   display: inline-block;
 }
 
-.status-dot-primary {
+.ponto-roxo {
   width: 0.625rem;
   height: 0.625rem;
   border-radius: 50%;
@@ -146,7 +146,7 @@ h6,
   display: inline-block;
 }
 
-.status-dot-yellow {
+.ponto-amarelo {
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
@@ -154,14 +154,14 @@ h6,
   display: inline-block;
 }
 
-.cursor-pointer {
+.clicavel {
   cursor: pointer;
 }
 
-.max-w-650 {
+.largura-texto {
   max-width: 40.625rem;
 }
 
-.hover-text-white:hover {
+.texto-claro-hover:hover {
   color: $sf-on-primary !important;
 }
