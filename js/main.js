@@ -114,8 +114,14 @@ function mostrarSpotifyConectado(perfilSpotify) {
   const nomeEl = document.getElementById('barraNomeUsuario');
   const subtituloEl = document.getElementById('barraEmailUsuario');
 
-  if (btnConectar) btnConectar.classList.add('d-none');
-  if (btnDesconectar) btnDesconectar.classList.remove('d-none');
+  if (btnConectar) {
+    btnConectar.classList.add('d-none');
+    btnConectar.classList.remove('d-flex');
+  }
+  if (btnDesconectar) {
+    btnDesconectar.classList.remove('d-none');
+    btnDesconectar.classList.add('d-flex');
+  }
 
   const usuarioLocal = carregarPerfilLocal();
   const nomeSpotify = perfilSpotify.display_name || perfilSpotify.account_id || 'Spotify';
@@ -146,8 +152,12 @@ function mostrarSpotifyDesconectado() {
   // Só permite conectar o Spotify se o usuário já estiver logado na conta Sonora FM
   if (btnConectar) {
     btnConectar.classList.toggle('d-none', !usuarioLocal);
+    btnConectar.classList.toggle('d-flex', Boolean(usuarioLocal));
   }
-  if (btnDesconectar) btnDesconectar.classList.add('d-none');
+  if (btnDesconectar) {
+    btnDesconectar.classList.add('d-none');
+    btnDesconectar.classList.remove('d-flex');
+  }
 }
 
 function vincularBotoesSpotify() {
@@ -212,6 +222,18 @@ async function iniciarAplicacao() {
     } catch (erro) {
       if (erro.status === 401) {
         mostrarSpotifyDesconectado();
+      } else {
+        // Mesmo em erro 403/rede, mantém o botão Desconectar visível para trocar de conta
+        const btnConectar = document.getElementById('btnConectarSpotify');
+        const btnDesconectar = document.getElementById('btnDesconectarSpotify');
+        if (btnConectar) {
+          btnConectar.classList.add('d-none');
+          btnConectar.classList.remove('d-flex');
+        }
+        if (btnDesconectar) {
+          btnDesconectar.classList.remove('d-none');
+          btnDesconectar.classList.add('d-flex');
+        }
       }
       exibirAvisoGlobal(erro.message, 'warning');
     }
