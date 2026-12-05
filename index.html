@@ -5,119 +5,103 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sonora FM - Músicas Avaliadas</title>
 
-  <!-- Fontes do Design System (Outfit, JetBrains Mono, Comfortaa) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet">
-
-  <!-- CSS compilado via Sass (Bootstrap 5.3 + Tema Digital Synth) -->
   <link rel="stylesheet" href="css/main.css">
 </head>
 <body class="fundo-grade">
 
-  <!-- Barra Superior Mobile -->
-  <header class="d-lg-none d-flex justify-content-between align-items-center px-3 py-3 border-bottom border-secondary-subtle bg-dark fixed-top z-3">
-    <section class="d-flex align-items-center gap-2">
+  <header class="topo-mobile">
+    <section class="marca-topo">
       <span class="ponto-roxo"></span>
-      <span class="fonte-titulo fs-5 text-white fw-bold">Sonora FM</span>
+      <span class="fonte-titulo fs-5 text-white">Sonora FM</span>
     </section>
-    <nav class="d-flex align-items-center gap-3 text-secondary" aria-label="Acesso rápido mobile">
+    <nav class="acoes-topo" aria-label="Acesso rápido mobile">
       <span class="material-symbols-outlined text-primary fill">signal_cellular_4_bar</span>
-      <a href="login.html" class="text-decoration-none text-white" aria-label="Entrar na conta">
+      <a href="login.html" class="text-white" aria-label="Entrar na conta">
         <span class="material-symbols-outlined">account_circle</span>
       </a>
     </nav>
   </header>
 
-  <!-- Barra Lateral Desktop -->
   <aside class="barra-lateral">
-    <header class="px-3 mb-4">
-      <h1 class="fonte-titulo fs-4 text-white fw-bold tracking-tight mb-1 d-flex align-items-center gap-2">
+    <header class="topo-menu">
+      <h1 class="fonte-titulo fs-4 text-white marca-topo mb-1">
         <span class="ponto-logo"></span>
         Sonora FM
       </h1>
-      <p class="d-flex align-items-center gap-2 text-secondary fonte-mono small mb-0">
+      <p class="status-menu">
         <span class="spinner-grow spinner-grow-sm text-primary" role="status"></span>
         <span>Connected // DSP 48kHz</span>
       </p>
     </header>
 
-    <nav class="nav flex-column mb-auto" aria-label="Navegação principal">
+    <nav class="nav lista-menu" aria-label="Navegação principal">
       <a href="index.html" class="link-menu active">
-        <span class="caixa-icone">
-          <span class="material-symbols-outlined fill">star</span>
-        </span>
+        <span class="caixa-icone"><span class="material-symbols-outlined fill">star</span></span>
         <span>Avaliados</span>
       </a>
       <a href="biblioteca.html" class="link-menu">
-        <span class="caixa-icone">
-          <span class="material-symbols-outlined">person</span>
-        </span>
+        <span class="caixa-icone"><span class="material-symbols-outlined">person</span></span>
         <span>Perfil &amp; Biblioteca</span>
       </a>
       <a href="descoberta.html" class="link-menu">
-        <span class="caixa-icone">
-          <span class="material-symbols-outlined">explore</span>
-        </span>
+        <span class="caixa-icone"><span class="material-symbols-outlined">explore</span></span>
         <span>Descoberta</span>
       </a>
     </nav>
 
-    <!-- Conexão com Spotify (visível apenas quando logado) -->
     <section class="mb-3" aria-label="Conexão Spotify">
-      <button type="button" id="btn-spotify" data-conectar-spotify class="btn btn-sm botao-principal w-100 d-none align-items-center justify-content-center gap-2 fonte-mono">
+      <button type="button" id="btn-spotify" data-conectar-spotify class="btn btn-sm botao-principal botao-cheio d-none fonte-mono">
         <span class="material-symbols-outlined fs-6">graphic_eq</span>
         <span>Conectar Spotify</span>
       </button>
-      <button type="button" id="btn-sair-spotify" data-desconectar-spotify class="btn btn-sm btn-outline-secondary w-100 d-none align-items-center justify-content-center gap-2 fonte-mono">
+      <button type="button" id="btn-sair-spotify" data-desconectar-spotify class="btn btn-sm btn-outline-secondary botao-cheio d-none fonte-mono">
         <span class="material-symbols-outlined fs-6">link_off</span>
         <span>Desconectar Spotify</span>
       </button>
     </section>
 
-    <!-- Conta Ativa na Barra Lateral -->
-    <footer class="d-flex align-items-center gap-3 pt-3 border-top border-secondary-subtle">
+    <footer class="perfil-menu">
       <img id="menu-foto" src="assets/img/avatar-alex-400w.webp" srcset="assets/img/avatar-alex-400w.webp 400w, assets/img/avatar-alex-800w.webp 800w" sizes="2.5rem" alt="Avatar do usuário" class="foto-menu" width="40" height="40">
-      <section class="d-flex flex-column min-w-0">
-        <span id="menu-nome" class="fonte-titulo text-white fw-bold small text-truncate">Visitante</span>
+      <section class="dados-menu">
+        <span id="menu-nome" class="fonte-titulo text-white small text-truncate">Visitante</span>
         <span id="menu-email" class="fonte-mono text-secondary text-truncate" style="font-size: 0.6875rem;">Faça login para conectar</span>
       </section>
-      <a id="menu-sair" href="login.html" class="ms-auto text-secondary texto-claro-hover" data-bs-toggle="tooltip" data-bs-placement="top" title="Entrar ou sair">
+      <a id="menu-sair" href="login.html" class="sair-menu" data-bs-toggle="tooltip" data-bs-placement="top" title="Entrar ou sair">
         <span class="material-symbols-outlined fs-5">logout</span>
       </a>
     </footer>
   </aside>
 
-  <!-- Conteúdo Principal -->
-  <main class="conteudo-principal pt-lg-4 pt-5">
+  <main class="conteudo-principal">
     <section class="container-fluid px-0">
 
-      <!-- Cabeçalho de Músicas Avaliadas -->
-      <article class="cartao p-4 p-md-5 mb-4 position-relative overflow-hidden bg-opacity-75">
-        <header class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3 position-relative z-1">
-          <section class="d-flex align-items-center gap-2">
+      <article class="cartao bloco-topo">
+        <header class="linha-topo">
+          <section class="marca-topo">
             <span class="selo-destaque">
               <span class="ponto-amarelo"></span>
               COLEÇÃO CLASSIFICADA
             </span>
             <span id="total-avaliadas" class="selo">0 AVALIADAS</span>
           </section>
-          <a href="descoberta.html" class="btn botao-principal d-inline-flex align-items-center gap-2">
+          <a href="descoberta.html" class="btn botao-principal botao-icone">
             <span class="material-symbols-outlined fs-5">add</span>
             <span>Nova Avaliação</span>
           </a>
         </header>
 
-        <section class="position-relative z-1 mb-4">
-          <h2 class="fonte-titulo titulo-destaque text-white fw-bold mb-2">Músicas Avaliadas</h2>
-          <p class="text-secondary fonte-mono texto-apoio mb-0 largura-texto">
+        <section class="mb-4">
+          <h2 class="fonte-titulo titulo-destaque text-white mb-2">Músicas Avaliadas</h2>
+          <p class="fonte-mono texto-apoio text-secondary largura-texto mb-0">
             Apenas músicas e álbuns avaliados aparecem nesta seção. Itens salvos sem nota ficam na sua Biblioteca.
           </p>
         </section>
 
-        <!-- Filtros de Avaliação -->
-        <nav class="d-flex flex-wrap align-items-center gap-2 position-relative z-1" aria-label="Filtros de avaliação">
+        <nav class="linha-filtros" aria-label="Filtros de avaliação">
           <button type="button" class="btn botao-filtro active" data-filtro="all">
             <span class="material-symbols-outlined fill fs-6">star</span>
             Todas
@@ -137,10 +121,8 @@
         </nav>
       </article>
 
-      <!-- Avisos da API -->
       <section id="aviso-avaliadas" aria-live="polite"></section>
 
-      <!-- Grade de Faixas Avaliadas -->
       <section aria-label="Lista de músicas avaliadas">
         <div class="row g-4" id="lista-avaliadas"></div>
       </section>
@@ -153,8 +135,7 @@
     </section>
   </main>
 
-  <!-- Navegação Inferior Mobile -->
-  <nav class="menu-mobile d-lg-none" aria-label="Navegação mobile">
+  <nav class="menu-mobile" aria-label="Navegação mobile">
     <a href="index.html" class="item-mobile active">
       <span class="material-symbols-outlined fill">star</span>
       <span>Avaliados</span>
@@ -169,10 +150,8 @@
     </a>
   </nav>
 
-  <!-- Bibliotecas via CDN -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
-  <!-- Módulos da Aplicação -->
   <script type="module" src="js/main.js"></script>
   <script type="module" src="js/pages/avaliados.page.js"></script>
 </body>

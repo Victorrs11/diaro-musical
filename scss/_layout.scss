@@ -161,3 +161,113 @@
     justify-content: space-between;
   }
 }
+
+// Barra Superior Mobile
+.topo-mobile {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1030;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: sf-space(2) sf-space(2);
+  background-color: $sf-surface-low;
+  border-bottom: 0.0625rem solid $sf-outline-variant;
+
+  @include respond-min(62rem) {
+    display: none;
+  }
+}
+
+.marca-topo {
+  display: flex;
+  align-items: center;
+  gap: sf-space(1);
+}
+
+.acoes-topo {
+  display: flex;
+  align-items: center;
+  gap: sf-space(2);
+  color: $sf-on-surface-variant;
+}
+
+.topo-menu {
+  padding-inline: sf-space(1.5);
+  margin-bottom: sf-space(3);
+}
+
+.status-menu {
+  display: flex;
+  align-items: center;
+  gap: sf-space(1);
+  color: $sf-on-surface-variant;
+  font-family: $sf-font-body;
+  font-size: 0.8rem;
+  margin-bottom: 0;
+}
+
+.lista-menu {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: auto;
+}
+
+.perfil-menu {
+  display: flex;
+  align-items: center;
+  gap: sf-space(1.5);
+  padding-top: sf-space(2);
+  border-top: 0.0625rem solid $sf-outline-variant;
+}
+
+.dados-menu {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sair-menu {
+  margin-left: auto;
+  color: $sf-on-surface-variant;
+
+  &:hover {
+    color: $sf-on-primary;
+  }
+}
+
+// Páginas de Acesso (Login & Cadastro)
+.pagina-acesso {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.topo-acesso {
+  width: 100%;
+  padding-block: sf-space(2);
+  background-color: sf-alpha($sf-surface-low, 0.85);
+  border-bottom: 0.0625rem solid $sf-outline-variant;
+  position: relative;
+  z-index: 2;
+}
+
+.barra-acesso {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rodape-acesso {
+  text-align: center;
+  padding-block: sf-space(2);
+  background-color: sf-alpha($sf-surface-low, 0.85);
+  border-top: 0.0625rem solid $sf-outline-variant;
+  font-family: $sf-font-body;
+  font-size: 0.8rem;
+  color: $sf-on-surface-variant;
+}

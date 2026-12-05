@@ -5,31 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sonora FM - Criar Conta</title>
 
-  <!-- Fontes do Design System -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet">
-
-  <!-- CSS compilado via Sass -->
   <link rel="stylesheet" href="css/main.css">
 </head>
-<body class="fundo-grade min-vh-100 d-flex flex-column justify-content-between position-relative">
+<body class="fundo-grade pagina-acesso">
 
-  <!-- Brilhos Atmosféricos -->
   <span class="brilho-roxo" style="top: -7rem; left: 10%;" aria-hidden="true"></span>
   <span class="brilho-amarelo" style="top: 40%; right: -5rem;" aria-hidden="true"></span>
 
-  <!-- Cabeçalho -->
-  <header class="w-100 border-bottom border-secondary-subtle bg-dark bg-opacity-75 py-3 position-relative z-2">
-    <section class="container d-flex justify-content-between align-items-center">
-      <a href="index.html" class="d-flex align-items-center gap-2 text-decoration-none">
+  <header class="topo-acesso">
+    <section class="container barra-acesso">
+      <a href="index.html" class="marca-topo text-decoration-none">
         <span class="ponto-logo"></span>
-        <span class="fonte-titulo fs-5 text-white fw-bold tracking-tight">SONORA <span class="text-secondary fw-normal fonte-mono fs-6">FM</span></span>
+        <span class="fonte-titulo fs-5 text-white">SONORA FM</span>
       </a>
 
-      <nav class="d-flex align-items-center gap-3" aria-label="Acesso">
-        <a href="login.html" class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1 fonte-mono">
+      <nav aria-label="Acesso">
+        <a href="login.html" class="btn btn-sm btn-outline-secondary botao-icone fonte-mono">
           <span class="material-symbols-outlined fs-6 text-primary">login</span>
           <span>Já tem conta? Entrar</span>
         </a>
@@ -37,27 +32,24 @@
     </section>
   </header>
 
-  <!-- Formulário de Cadastro -->
   <main class="container caixa-acesso my-auto py-4 position-relative z-1">
-    <section class="barra-status d-flex justify-content-between align-items-center mb-0">
-      <span class="d-flex align-items-center gap-2">
+    <section class="barra-status barra-acesso mb-0">
+      <span class="marca-topo">
         <span class="spinner-grow spinner-grow-sm text-success" role="status"></span>
-        <span class="text-white">SONORA FM</span>
-        <span>//</span>
-        <span class="text-warning">NOVO CADASTRO</span>
+        <span class="text-white">SONORA FM // NOVO CADASTRO</span>
       </span>
       <span class="text-white">v2.4</span>
     </section>
 
     <article class="cartao cartao-acesso p-4 p-sm-5 rounded-bottom border-top-0">
       <header class="pb-3 mb-4 border-bottom border-secondary-subtle">
-        <section class="d-flex align-items-center gap-3">
-          <span class="p-2 rounded-3 bg-primary bg-opacity-25 border border-primary text-primary d-flex align-items-center justify-content-center" style="width: 3rem; height: 3rem;">
+        <section class="marca-topo">
+          <span class="caixa-capa bg-primary bg-opacity-25 border border-primary text-primary">
             <span class="material-symbols-outlined fs-3">activity_zone</span>
           </span>
           <section>
             <span class="selo">NOVA CONTA</span>
-            <h1 class="fonte-titulo fs-4 text-white fw-bold mb-0 mt-1">Criar Conta Sonora FM</h1>
+            <h1 class="fonte-titulo fs-4 text-white mb-0 mt-1">Criar Conta Sonora FM</h1>
           </section>
         </section>
         <p class="fonte-mono text-secondary small mt-2 mb-0">
@@ -69,59 +61,59 @@
 
       <form id="form-cadastro" class="needs-validation" novalidate>
         <div class="mb-3">
-          <label for="cad-nome" class="form-label fonte-rotulo text-white small text-uppercase">Nome</label>
+          <label for="cad-nome" class="form-label rotulo-campo">Nome</label>
           <div class="input-group">
-            <span class="input-group-text bg-dark border-secondary-subtle text-secondary">
+            <span class="input-group-text icone-campo">
               <span class="material-symbols-outlined fs-6">badge</span>
             </span>
             <input type="text" class="form-control campo-texto" id="cad-nome" placeholder="Seu nome" required minlength="3">
-            <div class="invalid-feedback fonte-mono small">Informe um nome com pelo menos 3 caracteres.</div>
+            <div class="invalid-feedback erro-campo">Informe um nome com pelo menos 3 caracteres.</div>
           </div>
         </div>
 
         <div class="mb-3">
-          <label for="cad-email" class="form-label fonte-rotulo text-white small text-uppercase">E-mail</label>
+          <label for="cad-email" class="form-label rotulo-campo">E-mail</label>
           <div class="input-group">
-            <span class="input-group-text bg-dark border-secondary-subtle text-secondary">
+            <span class="input-group-text icone-campo">
               <span class="material-symbols-outlined fs-6">mail</span>
             </span>
             <input type="email" class="form-control campo-texto" id="cad-email" placeholder="voce@email.com" required>
-            <div class="invalid-feedback fonte-mono small">Informe um endereço de e-mail válido.</div>
+            <div class="invalid-feedback erro-campo">Informe um endereço de e-mail válido.</div>
           </div>
         </div>
 
         <div class="mb-3">
-          <label for="cad-senha" class="form-label fonte-rotulo text-white small text-uppercase">Senha</label>
+          <label for="cad-senha" class="form-label rotulo-campo">Senha</label>
           <div class="input-group">
-            <span class="input-group-text bg-dark border-secondary-subtle text-secondary">
+            <span class="input-group-text icone-campo">
               <span class="material-symbols-outlined fs-6">key</span>
             </span>
             <input type="password" class="form-control campo-texto" id="cad-senha" placeholder="Mínimo 8 caracteres" required minlength="8">
             <button class="btn btn-outline-secondary border-secondary-subtle" type="button" data-alternar-senha="cad-senha" aria-label="Mostrar senha">
               <span class="material-symbols-outlined fs-6">visibility</span>
             </button>
-            <div class="invalid-feedback fonte-mono small">A senha deve ter no mínimo 8 caracteres.</div>
+            <div class="invalid-feedback erro-campo">A senha deve ter no mínimo 8 caracteres.</div>
           </div>
         </div>
 
         <fieldset class="mb-3">
-          <legend class="form-label fonte-rotulo text-white small text-uppercase">Plataforma Principal de Streaming</legend>
+          <legend class="form-label rotulo-campo">Plataforma Principal de Streaming</legend>
           <div class="row g-2">
             <div class="col-6 col-sm-4">
               <input type="radio" class="btn-check" name="plataformaStreaming" id="app-spotify" value="Spotify" checked>
-              <label class="btn btn-outline-secondary w-100 fonte-mono small py-1 text-start d-flex align-items-center gap-1" for="app-spotify">
+              <label class="btn btn-outline-secondary opcao-app" for="app-spotify">
                 <span class="material-symbols-outlined fs-6 text-success">graphic_eq</span> Spotify
               </label>
             </div>
             <div class="col-6 col-sm-4">
               <input type="radio" class="btn-check" name="plataformaStreaming" id="app-apple" value="Apple Music">
-              <label class="btn btn-outline-secondary w-100 fonte-mono small py-1 text-start d-flex align-items-center gap-1" for="app-apple">
+              <label class="btn btn-outline-secondary opcao-app" for="app-apple">
                 <span class="material-symbols-outlined fs-6 text-danger">music_note</span> Apple
               </label>
             </div>
             <div class="col-6 col-sm-4">
               <input type="radio" class="btn-check" name="plataformaStreaming" id="app-soundcloud" value="SoundCloud">
-              <label class="btn btn-outline-secondary w-100 fonte-mono small py-1 text-start d-flex align-items-center gap-1" for="app-soundcloud">
+              <label class="btn btn-outline-secondary opcao-app" for="app-soundcloud">
                 <span class="material-symbols-outlined fs-6 text-warning">cloud</span> SoundCloud
               </label>
             </div>
@@ -140,30 +132,28 @@
           <label class="form-check-label text-secondary" for="cad-termos">
             Concordo com os Termos de Serviço do Sonora FM.
           </label>
-          <div class="invalid-feedback fonte-mono small">Você deve concordar antes de prosseguir.</div>
+          <div class="invalid-feedback erro-campo">Você deve concordar antes de prosseguir.</div>
         </div>
 
-        <button type="submit" class="btn botao-principal w-100 py-2 d-flex align-items-center justify-content-center gap-2">
+        <button type="submit" class="btn botao-principal botao-cheio py-2">
           <span class="material-symbols-outlined fs-5">power_settings_new</span>
-          <span class="fs-6">CRIAR CONTA</span>
+          <span>CRIAR CONTA</span>
         </button>
       </form>
 
-      <footer class="text-center fonte-mono small pt-3 mt-4 border-top border-secondary-subtle">
+      <footer class="rodape-cartao-acesso">
         <span class="text-secondary">Já possui uma conta cadastrada?</span>
-        <a href="login.html" class="text-primary fw-bold text-decoration-none ms-1">Fazer login</a>
+        <a href="login.html" class="text-primary text-decoration-none ms-1">Fazer login</a>
       </footer>
     </article>
   </main>
 
-  <footer class="text-center py-3 border-top border-secondary-subtle bg-dark bg-opacity-75 fonte-mono text-secondary small">
+  <footer class="rodape-acesso">
     Sonora FM &copy; 2026 // Diário Musical
   </footer>
 
-  <!-- Bibliotecas via CDN -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
-  <!-- Módulos da Aplicação -->
   <script type="module" src="js/main.js"></script>
   <script type="module" src="js/pages/cadastro.page.js"></script>
 </body>

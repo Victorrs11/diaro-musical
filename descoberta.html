@@ -5,110 +5,95 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sonora FM - Descoberta</title>
 
-  <!-- Fontes do Design System -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet">
-
-  <!-- CSS compilado via Sass -->
   <link rel="stylesheet" href="css/main.css">
 </head>
 <body class="fundo-grade">
 
-  <!-- Barra Superior Mobile -->
-  <header class="d-lg-none d-flex justify-content-between align-items-center px-3 py-3 border-bottom border-secondary-subtle bg-dark fixed-top z-3">
-    <section class="d-flex align-items-center gap-2">
+  <header class="topo-mobile">
+    <section class="marca-topo">
       <span class="ponto-roxo"></span>
-      <span class="fonte-titulo fs-5 text-white fw-bold">Sonora FM</span>
+      <span class="fonte-titulo fs-5 text-white">Sonora FM</span>
     </section>
-    <nav class="d-flex align-items-center gap-3 text-secondary" aria-label="Acesso rápido mobile">
+    <nav class="acoes-topo" aria-label="Acesso rápido mobile">
       <span class="material-symbols-outlined text-primary fill">signal_cellular_4_bar</span>
-      <a href="login.html" class="text-decoration-none text-white" aria-label="Entrar na conta">
+      <a href="login.html" class="text-white" aria-label="Entrar na conta">
         <span class="material-symbols-outlined">account_circle</span>
       </a>
     </nav>
   </header>
 
-  <!-- Barra Lateral Desktop -->
   <aside class="barra-lateral">
-    <header class="px-3 mb-4">
-      <h1 class="fonte-titulo fs-4 text-white fw-bold tracking-tight mb-1 d-flex align-items-center gap-2">
+    <header class="topo-menu">
+      <h1 class="fonte-titulo fs-4 text-white marca-topo mb-1">
         <span class="ponto-logo"></span>
         Sonora FM
       </h1>
-      <p class="d-flex align-items-center gap-2 text-secondary fonte-mono small mb-0">
+      <p class="status-menu">
         <span class="spinner-grow spinner-grow-sm text-primary" role="status"></span>
         <span>Connected // Discovery</span>
       </p>
     </header>
 
-    <nav class="nav flex-column mb-auto" aria-label="Navegação principal">
+    <nav class="nav lista-menu" aria-label="Navegação principal">
       <a href="index.html" class="link-menu">
-        <span class="caixa-icone">
-          <span class="material-symbols-outlined">star</span>
-        </span>
+        <span class="caixa-icone"><span class="material-symbols-outlined">star</span></span>
         <span>Avaliados</span>
       </a>
       <a href="biblioteca.html" class="link-menu">
-        <span class="caixa-icone">
-          <span class="material-symbols-outlined">person</span>
-        </span>
+        <span class="caixa-icone"><span class="material-symbols-outlined">person</span></span>
         <span>Perfil &amp; Biblioteca</span>
       </a>
       <a href="descoberta.html" class="link-menu active">
-        <span class="caixa-icone">
-          <span class="material-symbols-outlined fill">explore</span>
-        </span>
+        <span class="caixa-icone"><span class="material-symbols-outlined fill">explore</span></span>
         <span>Descoberta</span>
       </a>
     </nav>
 
     <section class="mb-3" aria-label="Conexão Spotify">
-      <button type="button" id="btn-spotify" data-conectar-spotify class="btn btn-sm botao-principal w-100 d-none align-items-center justify-content-center gap-2 fonte-mono">
+      <button type="button" id="btn-spotify" data-conectar-spotify class="btn btn-sm botao-principal botao-cheio d-none fonte-mono">
         <span class="material-symbols-outlined fs-6">graphic_eq</span>
         <span>Conectar Spotify</span>
       </button>
-      <button type="button" id="btn-sair-spotify" data-desconectar-spotify class="btn btn-sm btn-outline-secondary w-100 d-none align-items-center justify-content-center gap-2 fonte-mono">
+      <button type="button" id="btn-sair-spotify" data-desconectar-spotify class="btn btn-sm btn-outline-secondary botao-cheio d-none fonte-mono">
         <span class="material-symbols-outlined fs-6">link_off</span>
         <span>Desconectar Spotify</span>
       </button>
     </section>
 
-    <footer class="d-flex align-items-center gap-3 pt-3 border-top border-secondary-subtle">
+    <footer class="perfil-menu">
       <img id="menu-foto" src="assets/img/avatar-alex-400w.webp" srcset="assets/img/avatar-alex-400w.webp 400w, assets/img/avatar-alex-800w.webp 800w" sizes="2.5rem" alt="Avatar do usuário" class="foto-menu" width="40" height="40">
-      <section class="d-flex flex-column min-w-0">
-        <span id="menu-nome" class="fonte-titulo text-white fw-bold small text-truncate">Visitante</span>
+      <section class="dados-menu">
+        <span id="menu-nome" class="fonte-titulo text-white small text-truncate">Visitante</span>
         <span id="menu-email" class="fonte-mono text-secondary text-truncate" style="font-size: 0.6875rem;">Faça login para conectar</span>
       </section>
-      <a id="menu-sair" href="login.html" class="ms-auto text-secondary texto-claro-hover" data-bs-toggle="tooltip" data-bs-placement="top" title="Entrar ou sair">
+      <a id="menu-sair" href="login.html" class="sair-menu" data-bs-toggle="tooltip" data-bs-placement="top" title="Entrar ou sair">
         <span class="material-symbols-outlined fs-5">logout</span>
       </a>
     </footer>
   </aside>
 
-  <!-- Conteúdo Principal -->
-  <main class="conteudo-principal pt-lg-4 pt-5">
+  <main class="conteudo-principal">
     <section class="container-fluid px-0">
 
-      <!-- Barra de Busca na Spotify Web API -->
-      <article class="cartao p-3 mb-4" style="background-color: var(--sf-surface-container-low);">
-        <form id="form-busca" class="d-flex flex-wrap flex-sm-nowrap align-items-center gap-2">
-          <span class="material-symbols-outlined text-secondary fs-4 d-none d-sm-inline">search</span>
-          <input type="search" class="form-control campo-texto border-0 bg-transparent py-1 text-white fonte-mono" id="campo-busca" placeholder="Buscar música, álbum ou artista no Spotify..." style="box-shadow: none;" required>
+      <article class="cartao busca-barra">
+        <form id="form-busca" class="busca-linha">
+          <span class="material-symbols-outlined text-secondary fs-4">search</span>
+          <input type="search" class="form-control campo-texto campo-busca" id="campo-busca" placeholder="Buscar música, álbum ou artista no Spotify..." required>
           <span class="link-spotify d-none d-lg-inline-flex">SPOTIFY WEB API</span>
           <button type="submit" class="btn btn-sm botao-principal px-3">Buscar</button>
         </form>
       </article>
 
-      <!-- Avisos e Feedback da API -->
       <section id="aviso-spotify" aria-live="polite"></section>
 
-      <!-- Resultados da Busca -->
       <section id="secao-resultados" class="mb-5 d-none" aria-label="Resultados no Spotify">
-        <header class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <header class="linha-topo">
           <section>
-            <h2 class="fonte-titulo titulo-secao text-white mb-0 d-flex align-items-center gap-2">
+            <h2 class="fonte-titulo titulo-secao text-white marca-topo mb-0">
               <span class="material-symbols-outlined text-primary">travel_explore</span>
               Resultados no Spotify
             </h2>
@@ -126,10 +111,9 @@
         <div id="grade-albuns" class="row g-3"></div>
       </section>
 
-      <!-- Destaque Personalizado via Spotify -->
-      <article class="painel-vidro p-4 p-md-5 mb-5 position-relative overflow-hidden">
-        <header class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-          <h2 class="fonte-titulo fs-4 text-white fw-bold mb-0 d-flex align-items-center gap-2">
+      <article class="painel-vidro bloco-topo">
+        <header class="linha-topo">
+          <h2 class="fonte-titulo fs-4 text-white marca-topo mb-0">
             <span class="material-symbols-outlined fill text-warning">auto_awesome</span>
             Destaque Moldado para Você // Spotify
           </h2>
@@ -144,18 +128,17 @@
             </picture>
           </figure>
           <section>
-            <h3 class="fonte-titulo titulo-destaque text-white fw-bold mb-2">Entre para descobrir</h3>
-            <p class="fonte-mono text-secondary texto-apoio mb-3">
+            <h3 class="fonte-titulo titulo-destaque text-white mb-2">Entre para descobrir</h3>
+            <p class="fonte-mono texto-apoio text-secondary mb-3">
               Faça login no Sonora FM e conecte o Spotify para receber recomendações reais moldadas ao seu histórico musical.
             </p>
-            <a href="login.html" class="btn botao-principal btn-sm">Entrar na conta</a>
+            <a href="login.html" class="btn btn-sm botao-principal">Entrar na conta</a>
           </section>
         </section>
       </article>
 
-      <!-- Explorar por Gêneros (CSS Grid Puro) -->
       <section class="mb-4" aria-label="Explorar por gêneros">
-        <h3 class="fonte-titulo titulo-secao text-white mb-3 d-flex align-items-center gap-2">
+        <h3 class="fonte-titulo titulo-secao text-white marca-topo mb-3">
           <span class="material-symbols-outlined text-primary">label</span>
           Explorar por Gêneros no Spotify
         </h3>
@@ -172,10 +155,9 @@
         </nav>
       </section>
 
-      <!-- Recomendações Personalizadas -->
       <section class="mb-4" aria-label="Recomendações personalizadas">
         <header class="mb-3">
-          <h3 class="fonte-titulo fs-5 text-white mb-1 d-flex align-items-center gap-2">
+          <h3 class="fonte-titulo fs-5 text-white marca-topo mb-1">
             <span class="material-symbols-outlined text-warning">trending_up</span>
             Recomendações para Você (Spotify)
           </h3>
@@ -195,8 +177,7 @@
     </section>
   </main>
 
-  <!-- Navegação Inferior Mobile -->
-  <nav class="menu-mobile d-lg-none" aria-label="Navegação mobile">
+  <nav class="menu-mobile" aria-label="Navegação mobile">
     <a href="index.html" class="item-mobile">
       <span class="material-symbols-outlined">star</span>
       <span>Avaliados</span>
@@ -211,17 +192,16 @@
     </a>
   </nav>
 
-  <!-- Modal: Avaliar música ou álbum -->
   <section class="modal fade" id="modal-avaliar" tabindex="-1" aria-labelledby="titulo-modal" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <article class="modal-content cartao border-primary">
         <header class="modal-header border-secondary-subtle">
-          <h2 class="modal-title fs-5 fonte-titulo text-white" id="titulo-modal">Avaliar &amp; Salvar na Biblioteca</h2>
+          <h2 class="modal-title fonte-titulo fs-5 text-white" id="titulo-modal">Avaliar &amp; Salvar na Biblioteca</h2>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
         </header>
         <form id="form-avaliar" class="needs-validation" novalidate>
           <section class="modal-body fonte-mono">
-            <p id="item-titulo" class="text-primary small fw-bold mb-3"></p>
+            <p id="item-titulo" class="text-primary small mb-3"></p>
             <div class="mb-3">
               <label for="item-nota" class="form-label small text-secondary">Nota (1 a 5)</label>
               <select id="item-nota" class="form-select campo-texto" required>
@@ -235,7 +215,7 @@
             <div class="mb-3">
               <label for="item-data" class="form-label small text-secondary">Data em que ouviu (DD/MM/AAAA)</label>
               <input type="text" id="item-data" class="form-control campo-texto" placeholder="Ex: 05/12/2026" required>
-              <div class="invalid-feedback fonte-mono small">Informe uma data válida no formato DD/MM/AAAA.</div>
+              <div class="invalid-feedback erro-campo">Informe uma data válida no formato DD/MM/AAAA.</div>
             </div>
             <div class="mb-3">
               <label for="item-comentario" class="form-label small text-secondary">Comentário</label>
@@ -255,11 +235,9 @@
     </div>
   </section>
 
-  <!-- Bibliotecas via CDN -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
-  <!-- Módulos da Aplicação -->
   <script type="module" src="js/main.js"></script>
   <script type="module" src="js/pages/descoberta.page.js"></script>
 </body>

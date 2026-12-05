@@ -180,3 +180,125 @@
     color: $sf-outline;
   }
 }
+
+// Utilitários curtos de interface
+.bloco-topo {
+  padding: sf-space(3);
+  margin-bottom: sf-space(3);
+  position: relative;
+  overflow: hidden;
+
+  @include respond-min(48rem) {
+    padding: sf-space(5);
+  }
+}
+
+.linha-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: sf-space(2);
+  margin-bottom: sf-space(2);
+}
+
+.linha-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: sf-space(1);
+}
+
+.botao-cheio {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: sf-space(1);
+}
+
+.botao-icone {
+  display: inline-flex;
+  align-items: center;
+  gap: sf-space(1);
+}
+
+.rotulo-campo {
+  font-family: $sf-font-label;
+  color: $sf-on-primary;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.icone-campo {
+  background-color: $sf-bg-canvas;
+  border-color: $sf-outline-variant;
+  color: $sf-on-surface-variant;
+}
+
+.erro-campo {
+  font-family: $sf-font-body;
+  font-size: 0.8rem;
+}
+
+.opcao-app {
+  width: 100%;
+  font-family: $sf-font-body;
+  font-size: 0.8rem;
+  padding-block: sf-space(0.5);
+  display: flex;
+  align-items: center;
+  gap: sf-space(0.75);
+  text-align: left;
+}
+
+.cartao-metrica {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: sf-space(2);
+}
+
+.topo-metrica {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: sf-space(1);
+}
+
+.valor-metrica {
+  display: flex;
+  align-items: baseline;
+  gap: sf-space(1);
+  margin-bottom: 0;
+}
+
+.busca-barra {
+  padding: sf-space(2);
+  margin-bottom: sf-space(3);
+  background-color: $sf-surface-low;
+}
+
+.busca-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: sf-space(1.5);
+
+  @include respond-min(36rem) {
+    flex-wrap: nowrap;
+  }
+}
+
+.campo-busca {
+  border: 0;
+  background-color: transparent;
+  color: $sf-on-primary;
+  box-shadow: none;
+
+  &:focus {
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
