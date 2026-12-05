@@ -1,0 +1,17 @@
+// ==========================================================================
+// Sonora FM - Master Sass Entrypoint (ID 07)
+// Compila Bootstrap 5.3 customizado + parciais do Design System Digital Synth
+// ==========================================================================
+
+@import 'functions';
+@import 'variables';
+
+// Importa o Bootstrap 5.3 completo usando as variáveis sobrescritas acima
+@import 'bootstrap/scss/bootstrap';
+
+// Parciais modulares da aplicação
+@import 'mixins';
+@import 'base';
+@import 'layout';
+@import 'components';
+@import 'pages';

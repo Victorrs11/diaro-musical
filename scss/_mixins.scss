@@ -1,0 +1,28 @@
+// ==========================================================================
+// Sonora FM - Mixins Reutilizáveis (ID 07)
+// ==========================================================================
+
+// Superfície padrão de cards, painéis e modais com borda e brilho opcionais
+@mixin sonora-surface($bg: $sf-surface, $radius: $sf-radius-lg, $shadow: none) {
+  background-color: $bg;
+  border: 0.0625rem solid $sf-outline-variant;
+  border-radius: $radius;
+  box-shadow: $shadow;
+}
+
+// Alinhamento centralizado com Flexbox reutilizado em botões e ícones
+@mixin flex-center($gap: 0) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  @if $gap != 0 {
+    gap: $gap;
+  }
+}
+
+// Media query Mobile First (min-width) para responsividade progressiva
+@mixin respond-min($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}

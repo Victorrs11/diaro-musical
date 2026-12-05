@@ -1,0 +1,163 @@
+// ==========================================================================
+// Sonora FM - Estrutura de Layout Responsivo com CSS Puro (ID 03 & ID 05)
+// Abordagem Mobile First com Flexbox e CSS Grid Layout
+// ==========================================================================
+
+// Sidebar Lateral (oculta no mobile, visível em >= 992px / 62rem)
+.sidebar-sonora {
+  display: none;
+  width: $sf-sidebar-width;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: $sf-surface-low;
+  border-right: 0.0625rem solid $sf-outline-variant;
+  z-index: 1030;
+  flex-direction: column;
+  padding: sf-space(3) sf-space(2);
+
+  @include respond-min(62rem) {
+    display: flex;
+  }
+}
+
+// Área de Conteúdo Principal (Mobile First)
+.main-content-layout {
+  margin-left: 0;
+  min-height: 100vh;
+  padding: sf-space(2);
+  padding-top: sf-space(10);
+  padding-bottom: sf-space(11);
+
+  @include respond-min(62rem) {
+    margin-left: $sf-sidebar-width;
+    padding: sf-space(4);
+  }
+}
+
+// Links de Navegação da Sidebar
+.nav-pill-sonora {
+  display: flex;
+  align-items: center;
+  gap: sf-space(1.5);
+  padding: sf-space(1.5) sf-space(2);
+  border-radius: $sf-radius-md;
+  color: $sf-on-surface-variant;
+  text-decoration: none;
+  font-family: $sf-font-title;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s ease-in-out;
+  margin-bottom: sf-space(0.75);
+
+  &:hover {
+    background-color: $sf-surface-high;
+    color: $sf-on-surface;
+  }
+
+  &.active {
+    background-color: $sf-primary;
+    color: $sf-on-primary;
+    border: 0.0625rem solid $sf-primary-light;
+    box-shadow: 0 0.25rem 0.875rem sf-alpha($sf-primary, 0.4);
+  }
+
+  .icon-box {
+    @include flex-center();
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background-color: sf-alpha($sf-on-primary, 0.1);
+  }
+}
+
+// Barra de Navegação Inferior (Mobile)
+.mobile-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: $sf-mobile-nav-height;
+  background-color: $sf-surface-highest;
+  border-top: 0.0625rem solid $sf-outline-variant;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 1040;
+
+  @include respond-min(62rem) {
+    display: none;
+  }
+}
+
+.mobile-nav-item {
+  @include flex-center(0.15rem);
+  flex-direction: column;
+  color: $sf-on-surface-variant;
+  text-decoration: none;
+  font-family: $sf-font-label;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: sf-space(0.75) sf-space(1.5);
+  border-radius: $sf-radius-sm;
+  transition: color 0.15s ease;
+
+  &.active,
+  &:hover {
+    color: $sf-primary-light;
+  }
+}
+
+// Layout Responsivo com CSS Grid Puro (ID 03): Deck de Descoberta
+.sonora-discovery-deck {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: sf-space(3);
+  align-items: center;
+  padding: sf-space(2.5);
+  border-radius: $sf-radius-lg;
+  background-color: sf-alpha($sf-bg-canvas, 0.65);
+  border: 0.0625rem solid $sf-outline-variant;
+
+  @include respond-min(48rem) {
+    grid-template-columns: minmax(12rem, 15rem) 1fr;
+    gap: sf-space(4);
+    padding: sf-space(3);
+  }
+}
+
+// Layout Responsivo com CSS Grid Puro (ID 03): Grade de Gêneros Musicais
+.sonora-genre-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: sf-space(1.5);
+
+  @include respond-min(36rem) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  @include respond-min(62rem) {
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  }
+}
+
+// Layout Responsivo com Flexbox Puro (ID 03): Rodapé Interno
+.sonora-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: sf-space(1);
+  margin-top: sf-space(5);
+  padding-top: sf-space(3);
+  border-top: 0.0625rem solid $sf-outline-variant;
+  font-size: 0.8rem;
+  color: $sf-on-surface-variant;
+
+  @include respond-min(48rem) {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}

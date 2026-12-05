@@ -1,0 +1,62 @@
+// ==========================================================================
+// Sonora FM - Design System Tokens & Customização Bootstrap (ID 06 & ID 07)
+// Tokens definidos conforme docs/architecture.md (Digital Synth)
+// ==========================================================================
+
+// 1. Paleta de Cores (Color Tokens)
+$sf-primary: #7c5aed;
+$sf-primary-light: #ccbdff;
+$sf-primary-fixed: #e7deff;
+$sf-secondary: #a6b1ec;
+$sf-secondary-light: #b9c3ff;
+$sf-secondary-container: #384377;
+$sf-tertiary: #ccff00;
+$sf-tertiary-cream: #fff7b4;
+
+// 2. Superfícies & Fundo (Dark Canvas)
+$sf-bg-canvas: #14121b;
+$sf-surface: #211e27;
+$sf-surface-low: #1c1a23;
+$sf-surface-high: #2b2932;
+$sf-surface-highest: #36333d;
+
+// 3. Textos & Bordas
+$sf-on-surface: #e6e0ed;
+$sf-on-surface-variant: #cac3d7;
+$sf-on-primary: #ffffff;
+$sf-outline: #938ea0;
+$sf-outline-variant: #484554;
+
+// 4. Tipografia (Typography Tokens)
+$sf-font-title: 'Outfit', sans-serif;
+$sf-font-body: 'JetBrains Mono', monospace;
+$sf-font-label: 'Comfortaa', cursive, sans-serif;
+
+// 5. Dimensões e Raios em Unidades Relativas (ID 05)
+$sf-sidebar-width: 16.25rem;
+$sf-mobile-nav-height: 4rem;
+$sf-radius-sm: 0.375rem;
+$sf-radius-md: 0.625rem;
+$sf-radius-lg: 0.875rem;
+$sf-radius-xl: 1.125rem;
+$sf-radius-pill: 50rem;
+
+// 6. Sobrescrita das Variáveis !default do Bootstrap 5.3 (antes do @import)
+$primary: $sf-primary;
+$secondary: $sf-secondary;
+$warning: $sf-tertiary;
+
+$body-bg: $sf-bg-canvas;
+$body-color: $sf-on-surface;
+$body-bg-dark: $sf-bg-canvas;
+$body-color-dark: $sf-on-surface;
+$body-secondary-color-dark: $sf-on-surface-variant;
+$border-color-dark: $sf-outline-variant;
+
+$font-family-sans-serif: $sf-font-title;
+$font-family-monospace: $sf-font-body;
+
+$border-radius: $sf-radius-md;
+$border-radius-sm: $sf-radius-sm;
+$border-radius-lg: $sf-radius-lg;
+$border-radius-xl: $sf-radius-xl;

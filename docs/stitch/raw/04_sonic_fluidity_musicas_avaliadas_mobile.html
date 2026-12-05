@@ -1,0 +1,338 @@
+<!DOCTYPE html><html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+<title>Sonora FM - Músicas Avaliadas</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Outfit:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "background": "#12131a",
+            "surface": "#12131a",
+            "surface-container-lowest": "#0d0e15",
+            "surface-container-low": "#161722",
+            "surface-container": "#1c1e2b",
+            "surface-container-high": "#262838",
+            "surface-container-highest": "#32354a",
+            "primary": "#ccbdff",
+            "primary-container": "#7c5aed",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#ffffff",
+            "tertiary": "#eee593",
+            "tertiary-fixed": "#f3f4b5",
+            "on-surface": "#ffffff",
+            "on-surface-variant": "#94a3b8",
+            "outline": "#484554",
+            "outline-variant": "rgba(255, 255, 255, 0.08)"
+          },
+          fontFamily: {
+            "title-md": ["Outfit", "sans-serif"],
+            "headline-lg": ["Outfit", "sans-serif"],
+            "headline-lg-mobile": ["Outfit", "sans-serif"],
+            "body-sm": ["JetBrains Mono", "monospace"],
+            "body-lg": ["JetBrains Mono", "monospace"],
+            "button-text": ["Outfit", "sans-serif"],
+            "label-bold": ["Comfortaa", "sans-serif"]
+          },
+          borderRadius: {
+            "xl": "0.75rem",
+            "2xl": "1rem"
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        width: 100vw;
+        min-height: 100vh;
+        margin: 0;
+        padding: 0;
+        background-color: #12131a;
+        color: #ffffff;
+        overscroll-behavior: none;
+      }
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom, 16px);
+      }
+      .pt-safe {
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .grid-bg {
+      background-image: 
+        linear-gradient(to right, rgba(124, 90, 237, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(124, 90, 237, 0.07) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="bg-[#12131a] grid-bg font-body-sm text-white antialiased flex flex-col min-h-screen selection:bg-[#7c5aed] selection:text-white">
+<!-- Header Mobile / Status Bar -->
+<header class="fixed top-0 inset-x-0 z-50 pt-safe bg-[#12131a]/85 backdrop-blur-xl border-b border-white/10 shadow-lg">
+<!-- Mini Status Bar (3DS / Synth Console vibe) -->
+<div class="px-4 pt-1.5 pb-1 flex items-center justify-between text-xs text-slate-400 font-body-sm select-none border-b border-white/5">
+<div class="flex items-center gap-2">
+<span class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-[#f3f4b5] animate-pulse"></span>
+<span class="font-label-bold text-[10px] tracking-wider text-[#f3f4b5] uppercase">DS-WIFI</span>
+</span>
+<span class="opacity-30">|</span>
+<span class="text-[10px] text-slate-400">CH-01</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-[11px] text-white tracking-widest font-mono">12:48</span>
+<div class="flex items-center gap-1 text-[#f3f4b5]">
+<span class="material-symbols-outlined text-[13px]">battery_charging_full</span>
+<span class="text-[10px] font-mono">84%</span>
+</div>
+</div>
+</div>
+<!-- Main Navigation Bar -->
+<div class="h-14 px-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-[#1c1e2b] border border-white/10 flex items-center justify-center text-[#f3f4b5] shadow-[0_0_12px_rgba(124,90,237,0.25)]">
+<span class="material-symbols-outlined text-[20px]">graphic_eq</span>
+</div>
+<div>
+<span class="font-headline-lg-mobile text-[17px] font-bold text-white tracking-tight uppercase block leading-tight">Sonora FM</span>
+<span class="font-label-bold text-[9px] text-[#f3f4b5] tracking-widest uppercase block">Músicas Avaliadas</span>
+</div>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="w-9 h-9 flex items-center justify-center rounded-xl bg-[#1c1e2b] border border-white/10 text-slate-300 hover:text-white active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-[#7c5aed] flex items-center justify-center border border-white/20 shadow-[0_0_10px_rgba(124,90,237,0.5)]">
+<span class="material-symbols-outlined text-white text-[17px]">person</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Scrollable Area -->
+<main class="flex-1 w-full max-w-lg mx-auto pt-24 pb-24 px-4 flex flex-col gap-4">
+<!-- Overview Hero Card -->
+<section class="w-full bg-[#1a1c28]/85 backdrop-blur-md border border-white/10 rounded-2xl p-4 shadow-xl relative overflow-hidden">
+<div class="absolute -right-10 -top-10 w-36 h-36 bg-[#7c5aed]/15 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#f3f4b5] animate-ping"></span>
+<span class="font-label-bold text-[10px] tracking-widest uppercase text-[#f3f4b5]">COLEÇÃO CLASSIFICADA</span>
+</div>
+<span class="font-body-sm text-[11px] text-slate-300 bg-[#262838] border border-white/10 px-2.5 py-0.5 rounded-full font-medium">24 FAIXAS</span>
+</div>
+<h1 class="font-headline-lg-mobile text-xl font-bold text-white tracking-tight">Músicas Avaliadas</h1>
+<p class="font-body-sm text-xs text-slate-400 mt-1 leading-relaxed">Suas faixas favoritas classificadas por estrelas e reprodução DSP em alta fidelidade.</p>
+<!-- Pill Filters -->
+<div class="flex items-center gap-2 overflow-x-auto pt-3 pb-1 -mx-1 px-1 select-none">
+<button class="px-3 py-1.5 rounded-full bg-[#f3f4b5] text-[#12131a] font-button-text text-xs font-bold whitespace-nowrap shadow-[0_0_10px_rgba(243,244,181,0.3)] flex items-center gap-1.5 shrink-0" type="button">
+<span class="material-symbols-outlined text-[14px]">star</span>
+<span class="">Todas</span>
+</button>
+<button class="px-3 py-1.5 rounded-full bg-[#1c1e2b] text-[#f3f4b5] border border-white/10 hover:border-[#7c5aed] font-button-text text-xs whitespace-nowrap flex items-center gap-1 shrink-0 active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[14px] text-[#f3f4b5]">star</span>
+<span class="">5.0</span>
+</button>
+<button class="px-3 py-1.5 rounded-full bg-[#1c1e2b] text-slate-300 border border-white/10 hover:border-[#7c5aed] font-button-text text-xs whitespace-nowrap flex items-center gap-1 shrink-0 active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[14px] text-[#f3f4b5]">star_half</span>
+<span class="">4.0+</span>
+</button>
+<button class="px-3 py-1.5 rounded-full bg-[#1c1e2b] text-slate-300 border border-white/10 hover:border-[#7c5aed] font-button-text text-xs whitespace-nowrap flex items-center gap-1 shrink-0 active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[14px] text-[#7c5aed]">favorite</span>
+<span class="">Favoritas</span>
+</button>
+</div>
+</section>
+<!-- 2-Column Song Grid -->
+<section class="grid grid-cols-2 gap-3 w-full">
+<!-- Card 1 -->
+<div class="bg-[#1a1c28]/90 backdrop-blur-md rounded-2xl p-3 border border-white/10 hover:border-[#7c5aed]/60 shadow-lg flex flex-col justify-between group relative overflow-hidden transition-all duration-200">
+<div class="relative w-full aspect-square rounded-xl overflow-hidden bg-[#262838] border border-white/5">
+<img alt="Neon Horizon cover art" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxinawIJGxWDVEyLeWnzi5cd5coFVWTrYofseyduqVHIMk9nybeuk5q7-Od1q-G5bcu6Q74QeliOY2KmoM8tNXwJuOahBHhZ0rFOSN8fse68Yf8kJtqO-VFqMFEwmNkLr9lRgdLyOwbNSObwLdL7XiCw25JPsmkS4Ir_qCH3DoOlQOvwnofeWLpFFKixtoja7EMZbCCWu7MYD5c8faz55ClmpkDX-gWZqKD_KgqPLaxzHA7dCbopU0">
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-[9px] font-label-bold uppercase bg-[#12131a]/85 text-[#ccbdff] border border-[#7c5aed]/40 backdrop-blur-sm">Synthwave</span>
+<button aria-label="Reproduzir Neon Horizon" class="absolute bottom-2 right-2 w-9 h-9 rounded-full bg-[#7c5aed] text-white flex items-center justify-center shadow-[0_0_12px_rgba(124,90,237,0.6)] active:scale-90 hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-[20px]">play_arrow</span>
+</button>
+</div>
+<div class="flex flex-col mt-2.5 min-w-0">
+<span class="font-button-text text-[13px] text-white truncate font-semibold leading-tight group-hover:text-[#ccbdff] transition-colors">Neon Horizon</span>
+<span class="font-body-sm text-[11px] text-slate-400 truncate mt-0.5">CyberPulse // 03:42</span>
+<div class="flex items-center justify-between mt-2 pt-1.5 border-t border-white/10">
+<div class="flex items-center text-[#f3f4b5] text-[12px] gap-0.5">
+<span class="material-symbols-outlined text-[13px]">star</span>
+<span class="material-symbols-outlined text-[13px]">star</span>
+<span class="material-symbols-outlined text-[13px]">star</span>
+<span class="material-symbols-outlined text-[13px]">star</span>
+<span class="material-symbols-outlined text-[13px]">star</span>
+</div>
+<span class="font-label-bold text-[11px] text-[#f3f4b5] font-bold">5.0</span>
+</div>
+</div>
+</div>
+<!-- Card 2 (Active playing style highlight) -->
+<div class="bg-[#1c1e2b] rounded-2xl p-3 border border-[#7c5aed] shadow-[0_0_15px_rgba(124,90,237,0.25)] flex flex-col justify-between group relative overflow-hidden transition-all duration-200">
+<div class="relative w-full aspect-square rounded-xl overflow-hidden bg-[#262838] border border-[#7c5aed]/40">
+<img alt="Digital Drift cover art" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCy0e4mwj2a6hAkSuI71H-1OZUjSSoZx4TLnIEAScM4CSh5zbc7IT6v16Z9zyKGPadnqPRFkIX67_BPqyOr3UXOZoC_702U7n2VVUje_SNxrYqUBLm1E42WUvT86bYbiTs5GGWVgNQScdRff_Qj55Zb92TuKjJ24aDE9RMRCTj_bpKx20JYVJUIN6Xo1LywZqc74mFDPkSS5laf4PNO4iT6Fx1g89KDERkaTXY7_uBOSttOXDzpVGOd">
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-[9px] font-label-bold uppercase bg-[#12131a]/85 text-[#f3f4b5] border border-[#f3f4b5]/40 backdrop-blur-sm">Vaporwave</span>
+<div class="absolute top-2 right-2 flex items-end gap-0.5 h-3.5 bg-black/40 px-1.5 py-0.5 rounded">
+<div class="w-0.5 bg-[#f3f4b5] h-2 animate-[bounce_1s_infinite]"></div>
+<div class="w-0.5 bg-[#f3f4b5] h-3 animate-[bounce_1s_infinite_200ms]"></div>
+<div class="w-0.5 bg-[#f3f4b5] h-2.5 animate-[bounce_1s_infinite_400ms]"></div>
+</div>
+<button aria-label="Pausar Digital Drift" class="absolute bottom-2 right-2 w-9 h-9 rounded-full bg-[#f3f4b5] text-[#12131a] flex items-center justify-center shadow-[0_0_12px_rgba(243,244,181,0.5)] active:scale-90 transition-all">
+<span class="material-symbols-outlined text-[20px]">pause</span>
+</button>
+</div>
+<div class="flex flex-col mt-2.5 min-w-0">
+<span class="font-button-text text-[13px] text-[#ccbdff] truncate font-semibold leading-tight">Digital Drift</span>
+<span class="font-body-sm text-[11px] text-slate-400 truncate mt-0.5">Vapor Fox // 04:18</span>
+<div class="flex items-center justify-between mt-2 pt-1.5 border-t border-white/10">
+<div class="flex items-center text-[#f3f4b5] text-[12px] gap-0.5">
+<span class="material-symbols-outlined text-[13px]">star</span>
+<span class="material-symbols-outlined text-[13px]">star</span>
+<span class="material-symbols-outlined text-[13px]">star</span>
+<span class="material-symbols-outlined text-[13px]">star</span>
+<span class="material-symbols-outlined text-[13px]">star_half</span>
+</div>
+<span class="font-label-bold text-[11px] text-[#f3f4b5] font-bold">4.9</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-[#1a1c28]/90 backdrop-blur-md rounded-2xl p-3 border border-white/10 hover:border-[#7c5aed]/60 shadow-lg flex flex-col justify-between group relative overflow-hidden transition-all duration-200">
+<div class="relative w-full aspect-square rounded-xl overflow-hidden bg-[#262838] border border-white/5">
+<img alt="Crystal Matrix cover art" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiRoGy982IO97d-qA5BZN8hdnNO6oQxIrTt_nzrGGAE0Tu4-MxHzmUR3iVOM2O1tQvNGfPDj6is1EoFAcMOlvSlRDM_IVhfndbHVOm_TpytF4Y_GLtTgQg1kcYiBdfybYZJNFKUmKvanqPEw4BHXUhGgCKKrFcOoGABkEdgYKUl4LIWIck8n3-eqDeijvS9428M7hTKzhfvVBn3Fa5pUE9mHmq2CR27lkCwLYurbXQ0lNmrsOxMDv5">
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-[9px] font-label-bold uppercase bg-[#12131a]/85 text-[#b9c3ff] border border-[#b9c3ff]/40 backdrop-blur-sm">Chiptune</span>
+<button aria-label="Reproduzir Crystal Matrix" class="absolute bottom-2 right-2 w-9 h-9 rounded-full bg-[#7c5aed] text-white flex items-center justify-center shadow-[0_0_12px_rgba(124,90,237,0.6)] active:scale-90 hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-[20px]">play_arrow</span>
+</button>
+</div>
+<div class="flex flex-col mt-2.5 min-w-0">
+<span class="font-button-text text-[13px] text-white truncate font-semibold leading-tight group-hover:text-[#ccbdff] transition-colors">Crystal Matrix</span>
+<span class="font-body-sm text-[11px] text-slate-400 truncate mt-0.5">8-Bit Hero // 02:55</span>
+<div class="flex items-center justify-between mt-2 pt-1.5 border-t border-white/10">
+<div class="flex items-center text-[#f3f4b5] text-[12px] gap-0.5">
+<span class="material-symbols-outlined text-[13px]">star</span>
+<span class="material-symbols-outlined text-[13px]">star</span>
+<span class="material-symbols-outlined text-[13px]">star</span>
+<span class="material-symbols-outlined text-[13px]">star</span>
+<span class="material-symbols-outlined text-[13px]">star</span>
+</div>
+<span class="font-label-bold text-[11px] text-[#f3f4b5] font-bold">5.0</span>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-[#1a1c28]/90 backdrop-blur-md rounded-2xl p-3 border border-white/10 hover:border-[#7c5aed]/60 shadow-lg flex flex-col justify-between group relative overflow-hidden transition-all duration-200">
+<div class="relative w-full aspect-square rounded-xl overflow-hidden bg-gradient-to-br from-[#262838] to-[#161722] border border-white/5 flex items-center justify-center">
+<div class="w-full h-full flex items-center justify-center bg-gradient-to-t from-[#7c5aed]/20 to-transparent">
+<span class="material-symbols-outlined text-[#7c5aed] text-[40px]">memory</span>
+</div>
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-[9px] font-label-bold uppercase bg-[#12131a]/85 text-[#ccbdff] border border-[#7c5aed]/40 backdrop-blur-sm">Cyberpunk</span>
+<button aria-label="Reproduzir Glitch Sanctuary" class="absolute bottom-2 right-2 w-9 h-9 rounded-full bg-[#7c5aed] text-white flex items-center justify-center shadow-[0_0_12px_rgba(124,90,237,0.6)] active:scale-90 hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-[20px]">play_arrow</span>
+</button>
+</div>
+<div class="flex flex-col mt-2.5 min-w-0">
+<span class="font-button-text text-[13px] text-white truncate font-semibold leading-tight group-hover:text-[#ccbdff] transition-colors">Glitch Sanctuary</span>
+<span class="font-body-sm text-[11px] text-slate-400 truncate mt-0.5">Null Pointer // 03:15</span>
+<div class="flex items-center justify-between mt-2 pt-1.5 border-t border-white/10">
+<div class="flex items-center text-[#f3f4b5] text-[12px] gap-0.5">
+<span class="material-symbols-outlined text-[13px]">star</span>
+<span class="material-symbols-outlined text-[13px]">star</span>
+<span class="material-symbols-outlined text-[13px]">star</span>
+<span class="material-symbols-outlined text-[13px]">star</span>
+<span class="material-symbols-outlined text-[13px]">star_half</span>
+</div>
+<span class="font-label-bold text-[11px] text-[#f3f4b5] font-bold">4.7</span>
+</div>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="bg-[#1a1c28]/90 backdrop-blur-md rounded-2xl p-3 border border-white/10 hover:border-[#7c5aed]/60 shadow-lg flex flex-col justify-between group relative overflow-hidden transition-all duration-200">
+<div class="relative w-full aspect-square rounded-xl overflow-hidden bg-gradient-to-br from-[#262838] to-[#161722] border border-white/5 flex items-center justify-center">
+<div class="w-full h-full flex items-center justify-center bg-gradient-to-t from-[#384377]/30 to-transparent">
+<span class="material-symbols-outlined text-[#b9c3ff] text-[40px]">timelapse</span>
+</div>
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-[9px] font-label-bold uppercase bg-[#12131a]/85 text-[#f3f4b5] border border-[#f3f4b5]/40 backdrop-blur-sm">Ambient</span>
+<button aria-label="Reproduzir Chrono Drift" class="absolute bottom-2 right-2 w-9 h-9 rounded-full bg-[#7c5aed] text-white flex items-center justify-center shadow-[0_0_12px_rgba(124,90,237,0.6)] active:scale-90 hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-[20px]">play_arrow</span>
+</button>
+</div>
+<div class="flex flex-col mt-2.5 min-w-0">
+<span class="font-button-text text-[13px] text-white truncate font-semibold leading-tight group-hover:text-[#ccbdff] transition-colors">Chrono Drift</span>
+<span class="font-body-sm text-[11px] text-slate-400 truncate mt-0.5">Aura Wave // 05:10</span>
+<div class="flex items-center justify-between mt-2 pt-1.5 border-t border-white/10">
+<div class="flex items-center text-[#f3f4b5] text-[12px] gap-0.5">
+<span class="material-symbols-outlined text-[13px]">star</span>
+<span class="material-symbols-outlined text-[13px]">star</span>
+<span class="material-symbols-outlined text-[13px]">star</span>
+<span class="material-symbols-outlined text-[13px]">star</span>
+<span class="material-symbols-outlined text-[13px]">star</span>
+</div>
+<span class="font-label-bold text-[11px] text-[#f3f4b5] font-bold">5.0</span>
+</div>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="bg-[#1a1c28]/90 backdrop-blur-md rounded-2xl p-3 border border-white/10 hover:border-[#7c5aed]/60 shadow-lg flex flex-col justify-between group relative overflow-hidden transition-all duration-200">
+<div class="relative w-full aspect-square rounded-xl overflow-hidden bg-gradient-to-br from-[#262838] to-[#161722] border border-white/5 flex items-center justify-center">
+<div class="w-full h-full flex items-center justify-center bg-gradient-to-t from-[#7c5aed]/15 to-transparent">
+<span class="material-symbols-outlined text-[#f3f4b5] text-[40px]">waves</span>
+</div>
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-[9px] font-label-bold uppercase bg-[#12131a]/85 text-slate-300 border border-white/10 backdrop-blur-sm">Lo-Fi</span>
+<button aria-label="Reproduzir Deep Sea Matrix" class="absolute bottom-2 right-2 w-9 h-9 rounded-full bg-[#7c5aed] text-white flex items-center justify-center shadow-[0_0_12px_rgba(124,90,237,0.6)] active:scale-90 hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-[20px]">play_arrow</span>
+</button>
+</div>
+<div class="flex flex-col mt-2.5 min-w-0">
+<span class="font-button-text text-[13px] text-white truncate font-semibold leading-tight group-hover:text-[#ccbdff] transition-colors">Deep Sea Matrix</span>
+<span class="font-body-sm text-[11px] text-slate-400 truncate mt-0.5">Sub Mod // 03:50</span>
+<div class="flex items-center justify-between mt-2 pt-1.5 border-t border-white/10">
+<div class="flex items-center text-[#f3f4b5] text-[12px] gap-0.5">
+<span class="material-symbols-outlined text-[13px]">star</span>
+<span class="material-symbols-outlined text-[13px]">star</span>
+<span class="material-symbols-outlined text-[13px]">star</span>
+<span class="material-symbols-outlined text-[13px]">star</span>
+<span class="material-symbols-outlined text-[13px]">star_half</span>
+</div>
+<span class="font-label-bold text-[11px] text-[#f3f4b5] font-bold">4.8</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Mobile) -->
+<nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-[#12131a]/90 backdrop-blur-xl border-t border-white/10 shadow-[0_-4px_24px_rgba(0,0,0,0.7)]">
+<div class="h-16 px-4 max-w-lg mx-auto flex items-center justify-between gap-2">
+<!-- Player Tab -->
+<a aria-current="page" class="flex-1 h-11 rounded-xl flex items-center justify-center gap-2 bg-[#7c5aed] border border-[#ccbdff]/30 text-white font-button-text text-xs font-semibold shadow-[0_0_15px_rgba(124,90,237,0.4)] active:scale-95 transition-all" href="#"><span class="material-symbols-outlined text-[19px] text-[#f3f4b5]">star</span><span class="tracking-wide">Avaliados</span></a>
+<!-- Avaliadas Tab (Active) -->
+<a class="flex-1 h-11 rounded-xl flex items-center justify-center gap-2 bg-[#1c1e2b]/80 border border-white/5 text-slate-400 hover:text-white hover:bg-[#262838] transition-all active:scale-95" href="#"><span class="material-symbols-outlined text-[19px]">person</span><span class="font-button-text text-xs tracking-wide">Perfil</span></a>
+<!-- Descoberta Tab -->
+<a class="flex-1 h-11 rounded-xl flex items-center justify-center gap-2 bg-[#1c1e2b]/80 border border-white/5 text-slate-400 hover:text-white hover:bg-[#262838] transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined text-[19px]">explore</span>
+<span class="font-button-text text-xs tracking-wide">Descoberta</span>
+</a>
+</div>
+</nav>
+
+
+
+
+
+
+</body></html>

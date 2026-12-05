@@ -7,6 +7,8 @@
     "doc": "docs"
   },
   "scripts": {
+    "build:css": "sass scss/main.scss css/main.css --load-path=node_modules --style=expanded --quiet-deps --silence-deprecation=import,if-function,global-builtin,color-functions",
+    "watch:css": "sass --watch scss/main.scss:css/main.css --load-path=node_modules --quiet-deps --silence-deprecation=import,if-function,global-builtin,color-functions",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -22,10 +24,12 @@
   },
   "homepage": "https://github.com/Victorrs11/diaro-musical#readme",
   "dependencies": {
+    "bootstrap": "^5.3.9",
     "jquery": "^4.0.0",
     "uuid": "^14.0.3"
   },
   "devDependencies": {
-    "gh-pages": "^6.3.0"
+    "gh-pages": "^6.3.0",
+    "sass": "^1.108.2"
   }
 }

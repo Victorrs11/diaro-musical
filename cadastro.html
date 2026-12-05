@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sonora FM - Cadastrar // Identity Core & Registration</title>
+
+  <!-- Google Fonts: Outfit, JetBrains Mono, Comfortaa -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Google Material Symbols Outlined -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet">
+
+  <!-- Sonora FM: Bootstrap 5.3 customizado via Sass + Design System Digital Synth -->
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="grid-bg min-vh-100 d-flex flex-column justify-content-between position-relative">
+
+  <!-- Ambient Glows -->
+  <div class="ambient-glow-primary" style="top: -120px; left: 10%;"></div>
+  <div class="ambient-glow-yellow" style="top: 40%; right: -80px;"></div>
+
+  <!-- Header da Aplicação -->
+  <header class="w-100 border-bottom border-secondary-subtle bg-dark bg-opacity-75 py-3 position-relative z-2">
+    <div class="container d-flex justify-content-between align-items-center">
+      <a href="index.html" class="d-flex align-items-center gap-2 text-decoration-none">
+        <span class="brand-logo-dot"></span>
+        <span class="font-title fs-5 text-white fw-bold tracking-tight">SONORA <span class="text-secondary fw-normal font-mono fs-6">FM</span></span>
+      </a>
+
+      <div class="d-flex align-items-center gap-3">
+        <div class="d-none d-md-flex align-items-center gap-2 font-mono small text-secondary">
+          <span class="status-dot-yellow"></span>
+          <span>DSP_CORE // 44.1kHz</span>
+        </div>
+        <a href="login.html" class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1 font-mono">
+          <span class="material-symbols-outlined fs-6 text-primary">login</span>
+          <span>Já tem conta? Entrar</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container Principal do Cadastro -->
+  <main class="container auth-card-container my-auto py-4 position-relative z-1">
+    <!-- Barra de Status Estilo Handheld Console (Inspirado no 3DS / Stitch) -->
+    <div class="terminal-status-bar d-flex justify-content-between align-items-center mb-0">
+      <div class="d-flex align-items-center gap-2">
+        <span class="spinner-grow spinner-grow-sm text-success" role="status"></span>
+        <span class="text-white">LINK: CONNECTED</span>
+        <span>//</span>
+        <span class="text-warning">REGISTRATION PROTOCOL</span>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <span class="d-none d-sm-inline">SYS_REV: v2.4</span>
+        <span class="text-white">120 BPM</span>
+      </div>
+    </div>
+
+    <!-- Card Principal de Formulário -->
+    <div class="card-sonora auth-card p-4 p-sm-5 rounded-bottom border-top-0">
+      <!-- Header do Formulário com Visualizador Gráfico -->
+      <div class="pb-3 mb-4 border-bottom border-secondary-subtle">
+        <div class="d-flex justify-content-between align-items-center gap-3">
+          <div class="d-flex align-items-center gap-3">
+            <div class="p-2 rounded-3 bg-primary bg-opacity-25 border border-primary text-primary d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+              <span class="material-symbols-outlined fs-3">activity_zone</span>
+            </div>
+            <div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge-synth">NOVO TERMINAL</span>
+                <span class="font-mono text-warning" style="font-size: 11px;">ID://SIGNUP_INIT</span>
+              </div>
+              <h1 class="font-title fs-4 text-white fw-bold mb-0 mt-1">Criar Conta Sonora FM</h1>
+            </div>
+          </div>
+          <!-- Mini Espectro de Frequência -->
+          <div class="d-none d-sm-flex align-items-end gap-1 p-2 bg-dark rounded border border-secondary-subtle" style="height: 35px;">
+            <div class="spectrum-bar" style="height: 12px;"></div>
+            <div class="spectrum-bar" style="height: 22px;"></div>
+            <div class="spectrum-bar" style="height: 15px;"></div>
+            <div class="spectrum-bar" style="height: 28px; background-color: var(--sf-tertiary);"></div>
+            <div class="spectrum-bar" style="height: 18px;"></div>
+          </div>
+        </div>
+        <p class="font-mono text-secondary small mt-2 mb-0">
+          Sincronize faixas, coleções e avaliações musicais com o motor Sonora FM Engine.
+        </p>
+      </div>
+
+      <!-- Formulário com Validação Bootstrap 5.3 -->
+      <form class="needs-validation" novalidate onsubmit="event.preventDefault(); alert('Conta criada com sucesso no Sonora FM! Redirecionando...'); window.location.href = 'index.html';">
+        <!-- Campo: Nome Completo / Nickname -->
+        <div class="mb-3">
+          <label for="regName" class="form-label font-label text-white small text-uppercase">Identificador / Nome</label>
+          <div class="input-group">
+            <span class="input-group-text bg-dark border-secondary-subtle text-secondary">
+              <span class="material-symbols-outlined fs-6">badge</span>
+            </span>
+            <input type="text" class="form-control form-control-sonora" id="regName" placeholder="Ex: Alex Rivera" required minlength="3">
+            <div class="invalid-feedback font-mono small">Informe um nome com pelo menos 3 caracteres.</div>
+          </div>
+        </div>
+
+        <!-- Campo: E-mail -->
+        <div class="mb-3">
+          <label for="regEmail" class="form-label font-label text-white small text-uppercase">E-mail de Acesso</label>
+          <div class="input-group">
+            <span class="input-group-text bg-dark border-secondary-subtle text-secondary">
+              <span class="material-symbols-outlined fs-6">mail</span>
+            </span>
+            <input type="email" class="form-control form-control-sonora" id="regEmail" placeholder="alex@sonorafm.io" required>
+            <div class="invalid-feedback font-mono small">Informe um endereço de e-mail válido.</div>
+          </div>
+        </div>
+
+        <!-- Campo: Senha -->
+        <div class="mb-3">
+          <label for="regPassword" class="form-label font-label text-white small text-uppercase">Chave de Acesso / Senha</label>
+          <div class="input-group">
+            <span class="input-group-text bg-dark border-secondary-subtle text-secondary">
+              <span class="material-symbols-outlined fs-6">key</span>
+            </span>
+            <input type="password" class="form-control form-control-sonora" id="regPassword" placeholder="Mínimo 8 caracteres" required minlength="8">
+            <button class="btn btn-outline-secondary border-secondary-subtle" type="button" onclick="togglePasswordVisibility('regPassword', 'pwdRegIcon')">
+              <span class="material-symbols-outlined fs-6" id="pwdRegIcon">visibility</span>
+            </button>
+            <div class="invalid-feedback font-mono small">A senha deve ter no mínimo 8 caracteres.</div>
+          </div>
+        </div>
+
+        <!-- Seleção de Plataforma Favorita (Chips interativos) -->
+        <div class="mb-3">
+          <label class="form-label font-label text-white small text-uppercase">Plataforma Principal de Streaming</label>
+          <div class="row g-2">
+            <div class="col-6 col-sm-4">
+              <input type="radio" class="btn-check" name="streamPlatform" id="platformSpotify" checked>
+              <label class="btn btn-outline-secondary w-100 font-mono small py-1 text-start d-flex align-items-center gap-1" for="platformSpotify">
+                <span class="material-symbols-outlined fs-6 text-success">graphic_eq</span> Spotify
+              </label>
+            </div>
+            <div class="col-6 col-sm-4">
+              <input type="radio" class="btn-check" name="streamPlatform" id="platformApple">
+              <label class="btn btn-outline-secondary w-100 font-mono small py-1 text-start d-flex align-items-center gap-1" for="platformApple">
+                <span class="material-symbols-outlined fs-6 text-danger">music_note</span> Apple
+              </label>
+            </div>
+            <div class="col-6 col-sm-4">
+              <input type="radio" class="btn-check" name="streamPlatform" id="platformSoundcloud">
+              <label class="btn btn-outline-secondary w-100 font-mono small py-1 text-start d-flex align-items-center gap-1" for="platformSoundcloud">
+                <span class="material-symbols-outlined fs-6 text-warning">cloud</span> SoundCloud
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Termos de Uso e Consentimento -->
+        <div class="form-check mb-4 font-mono small">
+          <input class="form-check-input" type="checkbox" id="termsConsent" required>
+          <label class="form-check-label text-secondary" for="termsConsent">
+            Concordo com os <a href="#" class="text-primary text-decoration-none">Termos de Serviço</a> e protocolo de sincronização do Sonora FM.
+          </label>
+          <div class="invalid-feedback font-mono small">Você deve concordar antes de prosseguir.</div>
+        </div>
+
+        <!-- Botão de Submissão -->
+        <button type="submit" class="btn btn-sonora-primary w-100 py-2 d-flex align-items-center justify-content-center gap-2">
+          <span class="material-symbols-outlined fs-5">power_settings_new</span>
+          <span class="fs-6">INICIALIZAR CONTA &amp; SINCRONIZAR</span>
+        </button>
+      </form>
+
+      <!-- Rodapé do Card -->
+      <div class="text-center font-mono small pt-3 mt-4 border-top border-secondary-subtle">
+        <span class="text-secondary">Já possui um terminal cadastrado?</span>
+        <a href="login.html" class="text-primary fw-bold text-decoration-none ms-1">Fazer login</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-3 border-top border-secondary-subtle bg-dark bg-opacity-75 font-mono text-secondary small">
+    Sonora FM &copy; 2026 // Hub Musical Multiplataforma
+  </footer>
+
+  <!-- Bootstrap 5.3 JS Bundle (via NPM) -->
+  <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Main Script -->
+  <script src="js/main.js"></script>
+</body>
+</html>
+

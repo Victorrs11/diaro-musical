@@ -1,0 +1,153 @@
+// ==========================================================================
+// Sonora FM - Estilos Base, Design System CSS Vars e Tipografia Fluida (ID 05, ID 06, ID 08)
+// ==========================================================================
+
+:root {
+  --sf-primary: #{$sf-primary};
+  --sf-primary-light: #{$sf-primary-light};
+  --sf-primary-glow: #{sf-alpha($sf-primary, 0.4)};
+  --sf-secondary: #{$sf-secondary};
+  --sf-secondary-light: #{$sf-secondary-light};
+  --sf-tertiary: #{$sf-tertiary};
+  --sf-tertiary-cream: #{$sf-tertiary-cream};
+  --sf-background: #{$sf-bg-canvas};
+  --sf-surface-container: #{$sf-surface};
+  --sf-surface-container-low: #{$sf-surface-low};
+  --sf-surface-container-high: #{$sf-surface-high};
+  --sf-surface-container-highest: #{$sf-surface-highest};
+  --sf-on-surface: #{$sf-on-surface};
+  --sf-on-surface-variant: #{$sf-on-surface-variant};
+  --sf-on-primary: #{$sf-on-primary};
+  --sf-outline: #{$sf-outline};
+  --sf-outline-variant: #{$sf-outline-variant};
+  --sf-font-title: #{$sf-font-title};
+  --sf-font-body: #{$sf-font-body};
+  --sf-font-label: #{$sf-font-label};
+  --sf-radius-sm: #{$sf-radius-sm};
+  --sf-radius-md: #{$sf-radius-md};
+  --sf-radius-lg: #{$sf-radius-lg};
+  --sf-radius-xl: #{$sf-radius-xl};
+  --sf-radius-pill: #{$sf-radius-pill};
+}
+
+body {
+  background-color: $sf-bg-canvas;
+  color: $sf-on-surface;
+  font-family: $sf-font-body;
+  font-size: 0.875rem;
+  min-height: 100vh;
+  overflow-x: hidden;
+
+  // Tipografia mobile-first: cresce em telas >= 768px (48rem)
+  @include respond-min(48rem) {
+    font-size: 0.9375rem;
+  }
+}
+
+// Tipografia Fluida com clamp() (ID 08)
+h1, h2, h3, h4, h5, h6, .font-title {
+  font-family: $sf-font-title;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.sonora-hero-title {
+  font-size: clamp(1.5rem, 2.5vw + 1rem, 2.5rem);
+  line-height: 1.15;
+}
+
+.sonora-section-title {
+  font-size: clamp(1.05rem, 1vw + 0.8rem, 1.35rem);
+  line-height: 1.25;
+}
+
+.sonora-lead-text {
+  font-size: clamp(0.85rem, 0.4vw + 0.75rem, 1rem);
+  line-height: 1.6;
+}
+
+.font-mono {
+  font-family: $sf-font-body;
+}
+
+.font-label {
+  font-family: $sf-font-label;
+}
+
+// Alinhamento de Ícones (Google Material Symbols)
+.material-symbols-outlined {
+  vertical-align: middle;
+  font-size: 1.25rem;
+  line-height: 1;
+
+  &.fill {
+    font-variation-settings: 'FILL' 1;
+  }
+}
+
+// Grade Retrô-Tech de Fundo
+.grid-bg {
+  background-size: 2rem 2rem;
+  background-image:
+    linear-gradient(to right, sf-alpha($sf-primary, 0.08) 0.0625rem, transparent 0.0625rem),
+    linear-gradient(to bottom, sf-alpha($sf-primary, 0.08) 0.0625rem, transparent 0.0625rem);
+}
+
+// Orbes Atmosféricos
+.ambient-glow-primary {
+  position: absolute;
+  width: 28rem;
+  height: 28rem;
+  background: radial-gradient(circle, sf-alpha($sf-primary, 0.15) 0%, sf-alpha($sf-bg-canvas, 0) 70%);
+  filter: blur(3.75rem);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambient-glow-yellow {
+  position: absolute;
+  width: 25rem;
+  height: 25rem;
+  background: radial-gradient(circle, sf-alpha($sf-tertiary, 0.08) 0%, sf-alpha($sf-bg-canvas, 0) 70%);
+  filter: blur(3.75rem);
+  pointer-events: none;
+  z-index: 0;
+}
+
+// Pontos de Status & Logo
+.brand-logo-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background-color: $sf-primary;
+  box-shadow: 0 0 0.625rem $sf-primary;
+  display: inline-block;
+}
+
+.status-dot-primary {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background-color: $sf-primary;
+  display: inline-block;
+}
+
+.status-dot-yellow {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: $sf-tertiary;
+  display: inline-block;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.max-w-650 {
+  max-width: 40.625rem;
+}
+
+.hover-text-white:hover {
+  color: $sf-on-primary !important;
+}

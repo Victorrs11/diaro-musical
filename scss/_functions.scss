@@ -1,0 +1,13 @@
+// ==========================================================================
+// Sonora FM - Funções Sass Utilitárias (ID 07)
+// ==========================================================================
+
+// Escala modular de espaçamento baseada em rem (múltiplos de 0.5rem)
+@function sf-space($step) {
+  @return $step * 0.5rem;
+}
+
+// Aplica transparência controlada a qualquer token de cor do Design System
+@function sf-alpha($color, $alpha) {
+  @return rgba($color, $alpha);
+}

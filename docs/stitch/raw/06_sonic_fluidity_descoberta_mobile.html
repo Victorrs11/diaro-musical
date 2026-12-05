@@ -1,0 +1,305 @@
+<!DOCTYPE html><html class="dark" lang="pt-BR"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><title>Sonora FM - Descoberta</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Outfit:wght@400;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "primary-fixed": "#e7deff", "outline": "#938ea0", "on-background": "#e2e2e2", "primary-fixed-dim": "#ccbdff", "secondary-fixed-dim": "#b9c3ff", "surface-bright": "#38393a", "tertiary": "#d0c98a", "on-tertiary-fixed": "#1f1c00", "secondary-container": "#384377", "surface-variant": "#333535", "on-primary": "#350097", "tertiary-fixed": "#ece5a3", "on-secondary-fixed-variant": "#384377", "on-tertiary-fixed-variant": "#4c4816", "on-surface-variant": "#94a3b8", "background": "#12131a", "inverse-on-surface": "#2f3131", "surface-container-low": "#161722", "on-tertiary": "#353102", "outline-variant": "#484554", "on-secondary-container": "#a7b2ed", "on-surface": "#ffffff", "on-secondary-fixed": "#091649", "primary-container": "#7c5aed", "error-container": "#93000a", "on-primary-fixed": "#1f0060", "inverse-surface": "#e2e2e2", "on-secondary": "#212d5f", "surface-container-high": "#222533", "surface-tint": "#ccbdff", "on-error": "#690005", "surface": "#12131a", "surface-container-lowest": "#0f1016", "surface-container": "#1a1c26", "inverse-primary": "#6540d5", "tertiary-fixed-dim": "#d0c889", "on-primary-fixed-variant": "#4d20bc", "primary": "#ccbdff", "on-error-container": "#ffdad6", "on-tertiary-container": "#45410f", "surface-dim": "#12131a", "secondary": "#b9c3ff", "on-primary-container": "#fffcff", "tertiary-container": "#b4ad71", "surface-container-highest": "#2c2f40", "secondary-fixed": "#dde1ff", "error": "#ffb4ab", "accent-yellow": "#F3F4B5" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" }, spacing: { "gutter": "12px", "margin-mobile": "16px", "screen-gap": "24px", "unit": "4px", "margin-desktop": "32px" }, fontFamily: { "title-md": ["Outfit"], "body-sm": ["JetBrains Mono"], "headline-lg-mobile": ["Outfit"], "button-text": ["Outfit"], "headline-lg": ["Outfit"], "label-bold": ["Comfortaa"], "body-lg": ["JetBrains Mono"] }, fontSize: { "title-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-lg-mobile": ["20px", { "lineHeight": "28px", "fontWeight": "700" }], "button-text": ["14px", { "lineHeight": "16px", "fontWeight": "600" }], "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }], "label-bold": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }] } } } };</script><style>
+    @layer base {
+      html, body {
+        width: 100vw;
+        margin: 0;
+        padding: 0;
+        background-color: #12131a;
+        color: #ffffff;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      .pt-safe {
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .grid-bg {
+      background-image: 
+        linear-gradient(to right, rgba(140, 120, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(140, 120, 255, 0.05) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .glass-card {
+      background: rgba(26, 28, 38, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style></head><body class="bg-[#12131a] grid-bg font-body-sm text-on-surface antialiased flex flex-col min-h-screen selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 w-full z-50 pt-safe bg-[#12131a]/85 backdrop-blur-xl border-b border-white/5 shadow-[0_1px_12px_rgba(0,0,0,0.6)]"><div class="px-margin-mobile pt-unit pb-1 flex items-center justify-between text-slate-400 font-body-sm text-[11px] select-none"><div class="flex items-center gap-2"><span class="flex items-center gap-0.5"><span class="w-1.5 h-1.5 rounded-full bg-[#F3F4B5] animate-pulse"></span><span class="font-label-bold text-label-bold tracking-wider text-[#F3F4B5] uppercase">DS-WIFI</span></span><span class="opacity-30">|</span><span class="font-body-sm text-slate-400">CH-01</span></div><div class="flex items-center gap-3"><span class="font-body-sm tracking-widest text-white">12:48</span><div class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-[#F3F4B5]">battery_charging_full</span><span class="font-body-sm text-[10px] text-[#F3F4B5]">84%</span></div></div></div><div class="h-14 px-margin-mobile flex items-center justify-between"><div class="flex items-center gap-gutter"><div class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center"><span class="material-symbols-outlined text-primary text-[20px]">graphic_eq</span></div><div><span class="font-headline-lg-mobile text-headline-lg-mobile tracking-tight text-white uppercase block leading-none">SONORA FM</span><span class="font-label-bold text-[10px] text-[#F3F4B5] tracking-widest uppercase block mt-1">Descoberta</span></div></div><div class="flex items-center gap-2"><button aria-label="Ajustes" class="w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 active:bg-white/10 transition-colors"><span class="material-symbols-outlined text-slate-300 text-[20px]">tune</span></button><div class="w-8 h-8 rounded-full bg-primary-container border border-primary/40 flex items-center justify-center shadow-[0_0_10px_rgba(124,90,237,0.5)]"><span class="material-symbols-outlined text-white text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-20 pb-28 px-margin-mobile"><div class="flex flex-col w-full space-y-4 select-none">
+<!-- Search Module -->
+<div class="glass-card p-3 rounded-2xl flex flex-col gap-2">
+<div class="flex items-center justify-between px-1">
+<span class="font-label-bold text-label-bold uppercase tracking-wider text-[#F3F4B5] flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#F3F4B5] animate-ping"></span>
+        Radar de Frequência
+      </span>
+<span class="font-body-sm text-slate-400 text-[11px]">DS.MOD-v2</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex-1 relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-slate-400 text-[18px]">search</span>
+<input class="w-full h-10 bg-[#0f1016]/90 text-white placeholder:text-slate-500 pl-9 pr-3 rounded-xl border border-white/10 font-body-sm text-body-sm focus:outline-none focus:border-primary-container transition-colors" id="music-search" placeholder="O que você quer ouvir?" type="text">
+</div>
+<button aria-label="Buscar" class="h-10 px-4 bg-primary-container hover:bg-[#8b5cf6] text-white rounded-xl font-button-text text-button-text tracking-wide flex items-center justify-center gap-1 active:scale-95 transition-transform shadow-[0_0_12px_rgba(124,90,237,0.4)] border border-primary/30" id="search-btn">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span class="">BUSCAR</span>
+</button>
+</div>
+<!-- Category / Filter Chips -->
+<div class="flex items-center gap-2 overflow-x-auto pt-1 pb-0.5 no-scrollbar">
+<button class="filter-chip px-3 py-1.5 rounded-lg bg-primary-container text-white font-label-bold text-[11px] whitespace-nowrap active:scale-95 transition-all shadow-sm flex items-center gap-1 border border-primary/30" data-genre="all">
+<span class="material-symbols-outlined text-[13px] text-[#F3F4B5]">auto_awesome</span>
+        TODOS
+      </button>
+<button class="filter-chip px-3 py-1.5 rounded-lg bg-[#1a1c26] text-slate-300 font-label-bold text-[11px] whitespace-nowrap active:scale-95 transition-all flex items-center gap-1.5 border border-white/5 hover:border-white/20" data-genre="synthwave">
+<span class="w-1.5 h-1.5 rounded-full bg-[#ccbdff]"></span>
+        SYNTHWAVE
+      </button>
+<button class="filter-chip px-3 py-1.5 rounded-lg bg-[#1a1c26] text-slate-300 font-label-bold text-[11px] whitespace-nowrap active:scale-95 transition-all flex items-center gap-1.5 border border-white/5 hover:border-white/20" data-genre="electronic">
+<span class="w-1.5 h-1.5 rounded-full bg-[#b9c3ff]"></span>
+        ELECTRONIC
+      </button>
+<button class="filter-chip px-3 py-1.5 rounded-lg bg-[#1a1c26] text-slate-300 font-label-bold text-[11px] whitespace-nowrap active:scale-95 transition-all flex items-center gap-1.5 border border-white/5 hover:border-white/20" data-genre="ambient">
+<span class="w-1.5 h-1.5 rounded-full bg-[#F3F4B5]"></span>
+        AMBIENT
+      </button>
+<button class="filter-chip px-3 py-1.5 rounded-lg bg-[#1a1c26] text-slate-300 font-label-bold text-[11px] whitespace-nowrap active:scale-95 transition-all flex items-center gap-1.5 border border-white/5 hover:border-white/20" data-genre="idm">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+        IDM
+      </button>
+</div>
+</div>
+<!-- Interactive Turntable / Hero Carousel Module -->
+<div class="glass-card rounded-2xl p-4 flex flex-col gap-3 relative overflow-hidden shadow-2xl border border-white/10"><div class="absolute -top-16 left-1/2 -translate-x-1/2 w-48 h-48 bg-primary-container/20 rounded-full blur-3xl pointer-events-none"></div><div class="w-full flex items-center justify-between text-slate-400 z-10"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[#F3F4B5] text-[18px]">star</span><span class="font-label-bold text-label-bold text-white uppercase tracking-wider">New Discoveries</span></div><span class="font-body-sm text-[11px] text-[#F3F4B5] tracking-widest bg-white/5 border border-white/10 px-2 py-0.5 rounded-md">DSP-CH 01</span></div><div class="flex items-center gap-3.5 z-10 p-2.5 rounded-xl bg-[#0f1016]/90 border border-white/10"><div class="relative w-20 h-20 rounded-xl overflow-hidden flex-shrink-0 border border-primary-container/50 shadow-[0_0_15px_rgba(124,90,237,0.4)]"><img alt="Neon Horizons Album Art" class="w-full h-full object-cover" id="deck-cover-art" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBk4WAr4-vjCsA4FK1nEQunMHpPSIBHJxKuA5k2oTEE9WYMkJLdWO-UI3y3YmcPRImlKO8gaDZrbheOBeOzko_X_HcCvAPU7fvpZviMPpAR4VLz_wZjVNaYX2bZrPUfqIc2mXhi2j1pQdB5BPbc52QgStO5NdrOIXisONPkBsV2NYI3oc-sGNfNWgt4so4sM2WKcSZ_Ylu_YhjPG_WIZJz1yeC9gyhlquChMKyLl2MXtnUjioNrM39"><div class="absolute top-1 right-1 w-2 h-2 rounded-full bg-[#F3F4B5] animate-ping"></div></div><div class="flex flex-col min-w-0 flex-1 justify-between py-0.5"><div class="min-w-0"><div class="flex items-center gap-1.5"><span class="font-label-bold text-[10px] text-[#F3F4B5] uppercase tracking-wider">NOW PLAYING</span></div><h3 class="font-headline-lg-mobile text-[18px] text-white truncate leading-tight mt-0.5" id="deck-title">Neon Horizons</h3><p class="font-body-sm text-body-sm text-[#b9c3ff] truncate" id="deck-artist">Synthwave Cartel</p></div><div class="flex items-center gap-1.5 mt-2"><span class="material-symbols-outlined text-primary text-[15px]">graphic_eq</span><div class="flex items-end gap-1 h-3 flex-1"><div class="w-1 bg-[#ccbdff] h-3 rounded-full animate-pulse"></div><div class="w-1 bg-[#b9c3ff] h-2 rounded-full"></div><div class="w-1 bg-primary-container h-3 rounded-full animate-pulse"></div><div class="w-1 bg-[#F3F4B5] h-1.5 rounded-full"></div><div class="w-1 bg-[#ccbdff] h-2.5 rounded-full animate-pulse"></div><div class="w-1 bg-[#b9c3ff] h-1.5 rounded-full"></div><div class="w-1 bg-primary-container h-3 rounded-full animate-pulse"></div><div class="w-1 bg-[#F3F4B5] h-2 rounded-full"></div></div><span class="font-body-sm text-[11px] text-slate-400">FLAC</span></div></div></div><div class="w-full flex flex-col gap-1 z-10 px-0.5"><div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-primary-container to-[#b9c3ff] rounded-full w-[45%]"></div></div><div class="flex justify-between text-[11px] font-body-sm text-slate-400"><span id="deck-time-current" class="">01:24</span><span class="">03:10</span></div></div><div class="w-full flex items-center justify-between pt-1 z-10"><div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-[#F3F4B5]"></div><div class="w-2 h-2 rounded-full bg-white/20"></div><div class="w-2 h-2 rounded-full bg-white/20"></div><div class="w-2 h-2 rounded-full bg-white/20"></div></div><div class="flex items-center gap-3"><button aria-label="Faixa anterior" class="w-9 h-9 rounded-full bg-[#222533] border border-white/10 text-slate-300 flex items-center justify-center active:scale-90 hover:text-white transition-all shadow-sm" id="btn-prev"><span class="material-symbols-outlined text-[18px]">skip_previous</span></button><button aria-label="Tocar ou Pausar" class="w-11 h-11 rounded-full bg-primary-container text-white flex items-center justify-center shadow-[0_0_15px_rgba(124,90,237,0.6)] active:scale-95 hover:bg-[#8b5cf6] transition-all border border-primary/40" id="btn-play-pause"><span class="material-symbols-outlined text-[22px]" id="play-icon">play_arrow</span></button><button aria-label="Próxima faixa" class="w-9 h-9 rounded-full bg-[#222533] border border-white/10 text-slate-300 flex items-center justify-center active:scale-90 hover:text-white transition-all shadow-sm" id="btn-next"><span class="material-symbols-outlined text-[18px]">skip_next</span></button></div></div></div>
+<!-- Em Alta / Trending Now Section -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">local_fire_department</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-white">Trending Now</span>
+</div>
+<span class="font-label-bold text-label-bold text-secondary hover:text-primary transition-colors tracking-wider uppercase cursor-pointer">VER TUDO</span>
+</div>
+<!-- List of Trending Tracks (styled identically to desktop track rows) -->
+<div class="flex flex-col gap-2">
+<!-- Track Item 1 -->
+<div class="track-row p-2.5 rounded-xl glass-card hover:bg-white/5 transition-all flex items-center justify-between cursor-pointer active:scale-[0.99]" data-artist="Logic Gates" data-genre="Synthwave" data-title="Data Stream Protocol">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-lg overflow-hidden flex-shrink-0 relative bg-surface-container-highest border border-white/10">
+<img alt="Data Stream Protocol" class="w-full h-full object-cover" data-alt="A minimalist abstract geometric pattern in dark indigo and pale yellow. The shapes interlock precisely, creating a sense of digital rhythm and structure." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAPCxaz1ewQLkyo22VimFXlolmP2umKmy-NPpraXnVp3On_alG9xdZ7rjn05ww33NFWtvzdRCqpofJVmt3Tg9zkNeiIvsxy48D6LMFrWcfUEJWJvAZmRcqksnMwvGVswQZFuQJ0tovga2L8oxUi5w6JJO2Uz_ZB6QxCIYfimLhGVDXUlZz2kz09Fr4tHG5H7voBTi8Zq_ZXSR6Ff5h3LJoCGfl9_gSYiQdl5wEiQKi1gsOAZRz8Ci2">
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-button-text text-button-text text-white truncate">Data Stream Protocol</span>
+<span class="font-body-sm text-body-sm text-slate-400 truncate">Logic Gates</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-body-sm text-slate-400 text-[12px]">3:42</span>
+<span class="material-symbols-outlined text-slate-400 text-[18px]">more_vert</span>
+</div>
+</div>
+<!-- Track Item 2 (Active highlighted track like desktop) -->
+<div class="track-row p-2.5 rounded-xl bg-[#222533]/90 border border-primary-container shadow-[0_0_12px_rgba(124,90,237,0.25)] flex items-center justify-between cursor-pointer active:scale-[0.99] relative overflow-hidden" data-artist="The Developers" data-genre="Synthwave" data-title="Midnight Compile">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary-container"></div>
+<div class="flex items-center gap-3 min-w-0 pl-1">
+<div class="w-11 h-11 rounded-lg overflow-hidden flex-shrink-0 relative bg-surface-container-low border border-primary/30">
+<img alt="Midnight Compile" class="w-full h-full object-cover" data-alt="A digital representation of a glowing periwinkle blue sphere levitating over a dark metallic grid. The sphere emits a soft, cool light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAv7ecrdowrsVNsJzbZKgGEnnnJ9rjpDsJaoo0P9hmYo6GMMT8OHB8ReC0mqLACtDsvgnhCzvUzFYz4svKe2G6gbjL-82PZ5M7aFgwY0UbN7kruuBBGIjbmDPYrIIhrcTZhul_VEmJHU2PEOYfeWI_2Xcvgi4kKv6NNs1M34TpgQBw95B5adYmpe9CnImgikVrQnhM963CtHNZHidB7tsb2ShFKDvR3xQkWcZG7t74_VgO64mXIHFn-">
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-button-text text-button-text text-primary truncate">Midnight Compile</span>
+<span class="font-body-sm text-body-sm text-secondary truncate">The Developers</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[15px]">graphic_eq</span>
+</div>
+<span class="material-symbols-outlined text-slate-300 text-[18px]">more_vert</span>
+</div>
+</div>
+<!-- Track Item 3 -->
+<div class="track-row p-2.5 rounded-xl glass-card hover:bg-white/5 transition-all flex items-center justify-between cursor-pointer active:scale-[0.99]" data-artist="Voltage Control" data-genre="Ambient" data-title="Analog Dreams">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-lg overflow-hidden flex-shrink-0 relative bg-surface-container-highest border border-white/10">
+<img alt="Analog Dreams" class="w-full h-full object-cover" data-alt="A close-up of a sleek, dark synthesizer keyboard lit by a single, sharp beam of electric violet light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOIBcWN4EhTCVFrJMaT6cIg_3F24cLyInq7E3HwwX2TtAl7C2nRzCdEofeqg4vchpTqkb6d-u9I6K3VukCGO1iAcnEC0C7oL8MPXPiC6c0SDkQXDYmn18D-ME6sTMHaE15VzkjUGN1IKtWrdfpaLrRsYPLfGpoDmy6S_ngXYuMkUrC7JkskmzCNdHYawoijBs_w_W0jQ5WyF_4S0fI0mh_G9mABHNPzPr1pADAm12XW7icNBoCG764">
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-button-text text-button-text text-white truncate">Analog Dreams</span>
+<span class="font-body-sm text-body-sm text-slate-400 truncate">Voltage Control</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-body-sm text-slate-400 text-[12px]">5:18</span>
+<span class="material-symbols-outlined text-slate-400 text-[18px]">more_vert</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Genre Exploration (2x2 Glass Tile Grid matching Desktop Cards) -->
+<div class="flex flex-col gap-2.5 pt-1">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[20px]">grid_view</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-white">Genre Exploration</span>
+</div>
+<span class="font-label-bold text-label-bold text-[#F3F4B5] tracking-widest uppercase">4 CATEGORIAS</span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<!-- Synthwave Tile -->
+<div class="h-28 rounded-2xl bg-[#1a1c26] border border-white/10 p-3 flex flex-col justify-end relative overflow-hidden group shadow-md active:scale-95 transition-transform cursor-pointer">
+<div class="absolute inset-0 bg-gradient-to-t from-[#0f1016] via-[#0f1016]/60 to-transparent z-10"></div>
+<img alt="Synthwave" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:scale-105 transition-transform duration-300 z-0" data-alt="A stylized digital illustration of a retro-futuristic city skyline at night, rendered in deep purples and bright neon yellows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkhoLvXvmlvPEp8bDoycIEHggMJbqUDDqGKEkeXdlHN3IhfqVFsqmGbrHPzQ8H81kCg_VMt86onXRyXh1onzfCGkyyVRjoUz5wtBDE_oPciW79ccOWAKjo_9kCA8CvorU96ACMbBr5Uv1YUE2G5mQsQ-RLerTWq9fQOqbn7y3DxsoT-rnWIMSEMq0NbmQOoeegtOXE96yIEXisMqMd9ZClExptFSFb2S3RewoBS047lIrgoplcWL2z">
+<span class="font-button-text text-button-text z-20 text-[#F3F4B5] block leading-tight">Synthwave</span>
+</div>
+<!-- IDM Tile -->
+<div class="h-28 rounded-2xl bg-[#1a1c26] border border-white/10 p-3 flex flex-col justify-end relative overflow-hidden group shadow-md active:scale-95 transition-transform cursor-pointer">
+<div class="absolute inset-0 bg-gradient-to-t from-[#0f1016] via-[#0f1016]/60 to-transparent z-10"></div>
+<img alt="IDM" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:scale-105 transition-transform duration-300 z-0" data-alt="A complex array of digital cables and glowing optical fibers in a dark server room setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHTnUvNi7fTEM8Mh-Iq-S7muRPSU3BgbYQcoz3ouFVxxRuMlFaFFHX8PtYezLq06rs8x7P_wVvRnaRKNduHmMBIeTDXtNAHCoxBzR5fuhHD78ooDKGzzUduXoFh4o8Gqf2moAHJytgKF_6JEDFj7c98bBo101avYupVtt_EMCuYpNhm-ie5f5qAWOJmubXYDFlDEagUppW9D4_S6VL0DwL8F9_x1D9rTBg58Lbt3TbJjq0FkDSFV_x">
+<span class="font-button-text text-button-text z-20 text-white block leading-tight">IDM</span>
+</div>
+<!-- Ambient Tile -->
+<div class="h-28 rounded-2xl bg-[#1a1c26] border border-white/10 p-3 flex flex-col justify-end relative overflow-hidden group shadow-md active:scale-95 transition-transform cursor-pointer">
+<div class="absolute inset-0 bg-gradient-to-t from-[#0f1016] via-[#0f1016]/60 to-transparent z-10"></div>
+<img alt="Ambient" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:scale-105 transition-transform duration-300 z-0" data-alt="An abstract visualization of sound waves echoing outward in concentric rings." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5UYLsBA4leFkCd3UUZM_yLZK93v9s4LOH1dDpPCF5z_-3zdbXZbiX_CSsHJycQhdpimt4VRzHk--XTZFVy-5UZEu2sELHz3dJKbgvOtGOrpVAYPFRz7q6vlVH1WTdwtv7qeU7dfsJ3frt7Cv5wEP2iZfYya_maBC4SUR13-cTS1a7o3s5a5A9H56CunE5GlWY7EV6hVGl3gUy7G0vHJaA5ZYRPD9x79xDDRxixY-VxsN6GlXJ_zYX">
+<span class="font-button-text text-button-text z-20 text-[#F3F4B5] block leading-tight">Ambient</span>
+</div>
+<!-- All Genres Tile -->
+<div class="h-28 rounded-2xl bg-[#1a1c26] border border-white/10 p-3 flex flex-col items-center justify-center relative overflow-hidden shadow-md active:scale-95 transition-transform cursor-pointer group hover:bg-[#222533]">
+<span class="material-symbols-outlined text-[28px] text-secondary group-hover:text-primary transition-colors mb-1.5">grid_view</span>
+<span class="font-label-bold text-label-bold text-secondary group-hover:text-primary tracking-wider uppercase">ALL GENRES</span>
+</div>
+</div>
+</div>
+<!-- Interactive Client-side Script -->
+<script>
+    (function initTurntable() {
+      const playlist = [
+        {
+          title: "Neon Horizons",
+          artist: "Synthwave Cartel",
+          genre: "synthwave",
+          cover: "https://lh3.googleusercontent.com/aida-public/AB6AXuCBk4WAr4-vjCsA4FK1nEQunMHpPSIBHJxKuA5k2oTEE9WYMkJLdWO-UI3y3YmcPRImlKO8gaDZrbheOBeOzko_X_HcCvAPU7fvpZviMPpAR4VLz_wZjVNaYX2bZrPUfqIc2mXhi2j1pQdB5BPbc52QgStO5NdrOIXisONPkBsV2NYI3oc-sGNfNWgt4so4sM2WKcSZ_Ylu_YhjPG_WIZJz1yeC9gyhlquChMKyLl2MXtnUjioNrM39"
+        },
+        {
+          title: "Data Stream Protocol",
+          artist: "Logic Gates",
+          genre: "synthwave",
+          cover: "https://lh3.googleusercontent.com/aida-public/AB6AXuCAPCxaz1ewQLkyo22VimFXlolmP2umKmy-NPpraXnVp3On_alG9xdZ7rjn05ww33NFWtvzdRCqpofJVmt3Tg9zkNeiIvsxy48D6LMFrWcfUEJWJvAZmRcqksnMwvGVswQZFuQJ0tovga2L8oxUi5w6JJO2Uz_ZB6QxCIYfimLhGVDXUlZz2kz09Fr4tHG5H7voBTi8Zq_ZXSR6Ff5h3LJoCGfl9_gSYiQdl5wEiQKi1gsOAZRz8Ci2"
+        },
+        {
+          title: "Midnight Compile",
+          artist: "The Developers",
+          genre: "electronic",
+          cover: "https://lh3.googleusercontent.com/aida-public/AB6AXuAv7ecrdowrsVNsJzbZKgGEnnnJ9rjpDsJaoo0P9hmYo6GMMT8OHB8ReC0mqLACtDsvgnhCzvUzFYz4svKe2G6gbjL-82PZ5M7aFgwY0UbN7kruuBBGIjbmDPYrIIhrcTZhul_VEmJHU2PEOYfeWI_2Xcvgi4kKv6NNs1M34TpgQBw95B5adYmpe9CnImgikVrQnhM963CtHNZHidB7tsb2ShFKDvR3xQkWcZG7t74_VgO64mXIHFn-"
+        },
+        {
+          title: "Analog Dreams",
+          artist: "Voltage Control",
+          genre: "ambient",
+          cover: "https://lh3.googleusercontent.com/aida-public/AB6AXuDOIBcWN4EhTCVFrJMaT6cIg_3F24cLyInq7E3HwwX2TtAl7C2nRzCdEofeqg4vchpTqkb6d-u9I6K3VukCGO1iAcnEC0C7oL8MPXPiC6c0SDkQXDYmn18D-ME6sTMHaE15VzkjUGN1IKtWrdfpaLrRsYPLfGpoDmy6S_ngXYuMkUrC7JkskmzCNdHYawoijBs_w_W0jQ5WyF_4S0fI0mh_G9mABHNPzPr1pADAm12XW7icNBoCG764"
+        }
+      ];
+
+      let currentIndex = 0;
+      let isPlaying = false;
+      let rotationAngle = 0;
+      let animationFrameId = null;
+
+      const vinylDisc = document.getElementById("vinyl-disc");
+      const vinylCover = document.getElementById("vinyl-cover");
+      const tonearm = document.getElementById("tonearm");
+      const playBtn = document.getElementById("btn-play-pause");
+      const playIcon = document.getElementById("play-icon");
+      const deckTitle = document.getElementById("deck-title");
+      const deckArtist = document.getElementById("deck-artist");
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+
+      function updateTrack(index) {
+        currentIndex = (index + playlist.length) % playlist.length;
+        const track = playlist[currentIndex];
+        deckTitle.textContent = track.title;
+        deckArtist.textContent = track.artist;
+        if (track.cover && vinylCover) {
+          vinylCover.src = track.cover;
+        }
+      }
+
+      function spinVinyl() {
+        if (isPlaying) {
+          rotationAngle = (rotationAngle + 2) % 360;
+          vinylDisc.style.transform = `rotate(${rotationAngle}deg)`;
+          animationFrameId = requestAnimationFrame(spinVinyl);
+        }
+      }
+
+      function togglePlayState() {
+        isPlaying = !isPlaying;
+        if (isPlaying) {
+          tonearm.classList.remove("rotate-[-18deg]");
+          tonearm.classList.add("rotate-[12deg]");
+          playIcon.textContent = "pause";
+          spinVinyl();
+        } else {
+          tonearm.classList.remove("rotate-[12deg]");
+          tonearm.classList.add("rotate-[-18deg]");
+          playIcon.textContent = "play_arrow";
+          if (animationFrameId) cancelAnimationFrame(animationFrameId);
+        }
+      }
+
+      playBtn.addEventListener("click", togglePlayState);
+
+      btnPrev.addEventListener("click", () => {
+        updateTrack(currentIndex - 1);
+      });
+
+      btnNext.addEventListener("click", () => {
+        updateTrack(currentIndex + 1);
+      });
+
+      // Filter chips interactivity
+      const chips = document.querySelectorAll(".filter-chip");
+      chips.forEach(chip => {
+        chip.addEventListener("click", () => {
+          chips.forEach(c => {
+            c.classList.remove("bg-primary-container", "text-white");
+            c.classList.add("bg-[#1a1c26]", "text-slate-300");
+          });
+          chip.classList.remove("bg-[#1a1c26]", "text-slate-300");
+          chip.classList.add("bg-primary-container", "text-white");
+        });
+      });
+
+      // Row track click triggers track in player
+      const trackRows = document.querySelectorAll(".track-row");
+      trackRows.forEach(row => {
+        row.addEventListener("click", () => {
+          const title = row.getAttribute("data-title");
+          const foundIndex = playlist.findIndex(p => p.title === title);
+          if (foundIndex !== -1) {
+            updateTrack(foundIndex);
+            if (!isPlaying) togglePlayState();
+          }
+        });
+      });
+    })();
+  </script>
+</div></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-[#12131a]/90 backdrop-blur-xl border-t border-white/5 shadow-[0_-2px_16px_rgba(0,0,0,0.6)]"><div class="h-20 px-gutter flex items-center justify-around gap-2"><a class="flex-1 h-12 rounded-xl flex items-center justify-center gap-2 bg-[#1a1c26] border border-white/5 text-slate-300 hover:text-white transition-all duration-200 active:scale-95" data-path="avaliados" href="#"><span class="material-symbols-outlined text-[20px]">star</span><span class="font-button-text text-button-text tracking-wide">Avaliados</span></a><a class="flex-1 h-12 rounded-xl flex items-center justify-center gap-2 bg-[#1a1c26] border border-white/5 text-slate-300 hover:text-white transition-all duration-200 active:scale-95" data-path="perfil" href="#"><span class="material-symbols-outlined text-[20px]">person</span><span class="font-button-text text-button-text tracking-wide">Perfil</span></a><a aria-current="page" class="flex-1 h-12 rounded-xl flex items-center justify-center gap-2 transition-all duration-200 active:scale-95 bg-primary-container text-white font-button-text shadow-[0_0_15px_rgba(124,90,237,0.4)] border border-primary/40" data-path="descoberta" href="#"><span class="material-symbols-outlined text-[20px]">explore</span><span class="font-button-text text-button-text tracking-wide">Descoberta</span></a></div></nav>
+
+
+
+
+
+
+
+</body></html>

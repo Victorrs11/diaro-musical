@@ -1,0 +1,344 @@
+<!DOCTYPE html><html class="dark" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Sonora FM</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#1f0060",
+                        "surface-container": "#211e27",
+                        "tertiary-fixed-dim": "#d1c97a",
+                        "surface-container-high": "#2b2932",
+                        "on-tertiary-fixed-variant": "#4d4804",
+                        "primary-fixed": "#e7deff",
+                        "on-error-container": "#ffdad6",
+                        "on-error": "#690005",
+                        "on-primary-fixed-variant": "#4d20bc",
+                        "outline": "#938ea0",
+                        "surface-bright": "#3a3841",
+                        "on-primary-container": "#fffcff",
+                        "surface-container-highest": "#36333d",
+                        "on-surface-variant": "#cac3d7",
+                        "inverse-on-surface": "#322f38",
+                        "on-secondary-fixed-variant": "#384377",
+                        "tertiary": "#d1c97a",
+                        "error-container": "#93000a",
+                        "surface-dim": "#14121b",
+                        "on-secondary-fixed": "#091649",
+                        "secondary-fixed-dim": "#b9c3ff",
+                        "background": "#14121b",
+                        "on-surface": "#e6e0ed",
+                        "primary-container": "#7c5aed",
+                        "on-tertiary-fixed": "#1f1c00",
+                        "surface": "#14121b",
+                        "surface-variant": "#36333d",
+                        "surface-container-low": "#1c1a23",
+                        "tertiary-container": "#b5ae62",
+                        "error": "#ffb4ab",
+                        "primary-fixed-dim": "#ccbdff",
+                        "outline-variant": "#484554",
+                        "inverse-surface": "#e6e0ed",
+                        "tertiary-fixed": "#eee593",
+                        "secondary": "#b9c3ff",
+                        "on-tertiary": "#353100",
+                        "on-tertiary-container": "#464100",
+                        "surface-tint": "#ccbdff",
+                        "primary": "#ccbdff",
+                        "on-secondary-container": "#a7b2ed",
+                        "on-background": "#e6e0ed",
+                        "inverse-primary": "#6540d5",
+                        "on-secondary": "#212d5f",
+                        "on-primary": "#350097",
+                        "surface-container-lowest": "#0f0d15",
+                        "secondary-container": "#384377",
+                        "secondary-fixed": "#dde1ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "screen-gap": "24px",
+                        "gutter": "12px",
+                        "margin-desktop": "32px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "title-md": ["Outfit"],
+                        "headline-lg": ["Outfit"],
+                        "headline-lg-mobile": ["Outfit"],
+                        "body-sm": ["Jetbrains Mono"],
+                        "body-lg": ["Jetbrains Mono"],
+                        "button-text": ["Outfit"],
+                        "label-bold": ["Comfortaa"]
+                    },
+                    "fontSize": {
+                        "title-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["20px", { "lineHeight": "28px", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "button-text": ["14px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "label-bold": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;family=JetBrains+Mono:wght@400&amp;family=Comfortaa:wght@700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .grid-bg {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(124, 90, 237, 0.1) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(124, 90, 237, 0.1) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-lg flex overflow-hidden">
+<!-- Side Navigation Shell (Hidden on Mobile) -->
+<nav class="hidden md:flex flex-col fixed left-0 top-0 bottom-0 py-gutter h-full w-64 border-r border-outline-variant bg-surface-container-low border-outline-variant z-50">
+<div class="px-6 mb-8 flex flex-col gap-2">
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Sonora FM</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Connected</p>
+</div>
+<div class="flex flex-col gap-2 flex-grow"><a class="flex items-center gap-3 bg-primary-container text-on-primary-container rounded-xl px-4 py-3 mx-2 border border-primary active:scale-95 transition-all shadow-[0_4px_14px_0_rgba(124,90,237,0.39)] cursor-pointer group" href="#">
+  <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+    <span class="material-symbols-outlined text-sm" style="font-variation-settings: &quot;FILL&quot; 1; font-size: 18px;">star</span>
+  </div>
+  <span class="font-button-text text-button-text font-bold tracking-wide">Avaliados</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high hover:text-on-surface rounded-xl active:scale-95 transition-all cursor-pointer group" href="#">
+  <div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center flex-shrink-0 group-hover:bg-surface-bright transition-colors">
+    <span class="material-symbols-outlined text-sm text-on-surface-variant group-hover:text-on-surface" style="font-size: 18px;">person</span>
+  </div>
+  <span class="font-button-text text-button-text">Perfil</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high hover:text-on-surface rounded-xl active:scale-95 transition-all cursor-pointer group" href="#">
+  <div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center flex-shrink-0 group-hover:bg-surface-bright transition-colors">
+    <span class="material-symbols-outlined text-sm text-on-surface-variant group-hover:text-on-surface" style="font-size: 18px;">explore</span>
+  </div>
+  <span class="font-button-text text-button-text">Descoberta</span>
+</a></div>
+<div class="mx-4 mb-4 p-2.5 rounded-lg border border-dashed border-primary bg-primary/20 flex flex-col gap-1 text-xs"><div class="flex items-center gap-1.5 text-primary font-bold"><span class="material-symbols-outlined text-sm" style="font-size: 16px;">code</span><span class="font-label-bold tracking-wide uppercase">DEV TODO</span></div><p class="font-body-sm text-body-sm text-on-surface-variant" style="font-size: 11px; line-height: 14px;">Migrar para Bootstrap CSS futuramente (substituir sidebar por componentes Bootstrap).</p></div><div class="px-6 mt-auto">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="A stylized digital avatar of a tech-forward music producer in a dark studio setting. Moody indigo lighting highlights sharp geometric features. High contrast, professional digital art style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiZm1P5TRdcveUEuVQnwAbAAE8UispQU56WfiXRI8tTAPp6of0hFWA-63T5M_g3bnly1Dp3je70FLW7GCsj4Txzdz9E91q1AMayTAZg7zr1pWCw4O635c_pprysEd-DderA5AHElo7iDjTJO_XX9rTahp7qEC0l-PAlRXqqrdN-pdPmA-CoXefwsNSLyAOLEiekTs7g20YiQ0PNZiIaHP_OC06H35Lj0i_RDsIOUaCMYKFylGiWHG2">
+</div>
+</div>
+</nav>
+<!-- Main Canvas -->
+<main class="flex-1 md:ml-64 relative h-screen overflow-y-auto grid-bg p-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-screen-gap"><div class="lg:col-span-12 flex flex-col gap-6">
+  <!-- Header Banner -->
+  <div class="bg-surface-container-low border border-outline-variant rounded-xl p-8 flex flex-col gap-4 relative overflow-hidden">
+    <div class="flex flex-wrap items-center justify-between gap-4 z-10">
+      <div class="flex items-center gap-3">
+        <span class="font-label-bold text-label-bold text-tertiary px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant flex items-center gap-2" style="color: rgb(204, 255, 0);">
+          <span class="w-2 h-2 rounded-full" style="background-color: #ccff00;"></span>
+          COLEÇÃO CLASSIFICADA
+        </span>
+        <span class="font-label-bold text-label-bold text-on-surface-variant bg-surface-container px-3 py-1 rounded-full border border-outline-variant">24 FAIXAS</span>
+      </div>
+    </div>
+    <div class="z-10">
+      <h2 class="font-headline-lg text-headline-lg text-primary font-bold tracking-tight mb-2">Músicas Avaliadas</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Suas faixas favoritas classificadas por estrelas e reprodução DSP em alta fidelidade.</p>
+    </div>
+    <!-- Filter Pills -->
+    <div class="flex flex-wrap items-center gap-3 mt-2 z-10">
+      <button class="font-button-text text-button-text px-4 py-2 rounded-full bg-primary-container text-on-primary-container border border-primary flex items-center gap-1.5 shadow-[0_4px_14px_0_rgba(124,90,237,0.39)] cursor-pointer active:scale-95 transition-all">
+        <span class="material-symbols-outlined text-sm font-label-bold" style="font-variation-settings: &quot;FILL&quot; 1; font-size: 16px;">star</span>
+        Todas
+      </button>
+      <button class="font-button-text text-button-text px-4 py-2 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest border border-outline-variant flex items-center gap-1.5 cursor-pointer active:scale-95 transition-all">
+        <span class="material-symbols-outlined text-sm font-label-bold" style="font-variation-settings: &quot;FILL&quot; 1; font-size: 16px; color: rgb(204, 255, 0);">star</span>
+        5.0
+      </button>
+      <button class="font-button-text text-button-text px-4 py-2 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest border border-outline-variant flex items-center gap-1.5 cursor-pointer active:scale-95 transition-all">
+        <span class="material-symbols-outlined text-sm font-label-bold" style="font-variation-settings: &quot;FILL&quot; 1; font-size: 16px; color: rgb(204, 255, 0);">star</span>
+        4.0+
+      </button>
+      <button class="font-button-text text-button-text px-4 py-2 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest border border-outline-variant flex items-center gap-1.5 cursor-pointer active:scale-95 transition-all">
+        <span class="material-symbols-outlined text-sm font-label-bold" style="font-variation-settings: &quot;FILL&quot; 1; font-size: 16px; color: rgb(255, 180, 171);">favorite</span>
+        Favoritas
+      </button>
+    </div>
+  </div>
+
+  <!-- Track Grid -->
+  <div class="p-3 rounded-lg border border-dashed border-primary bg-primary/20 flex flex-wrap items-center justify-between gap-3 text-xs shadow-[0_4px_14px_0_rgba(124,90,237,0.25)]"><div class="flex items-center gap-2 text-primary font-bold"><span class="material-symbols-outlined text-sm" style="font-size: 18px;">grid_view</span><span class="font-label-bold tracking-wide uppercase">TODO // DEV MIGRATION:</span><span class="text-on-surface font-body-sm font-normal">Migrar Grid System global e layout de colunas para Bootstrap Grid (container / row / col-*)</span></div><span class="font-label-bold text-label-bold px-2.5 py-1 rounded bg-surface-container-highest text-secondary border border-outline-variant uppercase text-xs flex-shrink-0">Bootstrap Grid Migration</span></div><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <!-- Card 1 -->
+    <div class="bg-surface-container border border-outline-variant rounded-xl p-5 flex flex-col justify-between hover:border-primary transition-all group">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-12 h-12 rounded-lg bg-surface-bright flex-shrink-0 border border-outline-variant overflow-hidden flex items-center justify-center text-primary group-hover:scale-105 transition-transform">
+            <span class="material-symbols-outlined" style="font-size: 28px;">graphic_eq</span>
+          </div>
+          <div class="min-w-0">
+            <p class="font-headline-lg text-title-md text-on-surface truncate group-hover:text-primary transition-colors">Neon Horizon</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant truncate">CyberPulse // 03:42</p>
+          </div>
+        </div>
+        <button class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface hover:text-primary hover:border-primary active:scale-95 transition-all flex-shrink-0">
+          <span class="material-symbols-outlined">play_arrow</span>
+        </button>
+      </div>
+      <div class="flex items-center justify-between pt-3 border-t border-outline-variant">
+        <span class="font-label-bold text-label-bold px-2.5 py-0.5 rounded bg-surface-container-highest text-secondary border border-outline-variant">SYNTHWAVE</span>
+        <div class="flex items-center gap-1.5 text-tertiary" style="color: #ccff00;">
+          <span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1; font-size: 16px;">star</span>
+          <span class="font-label-bold text-label-bold">5.0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 (Active / Now Playing) -->
+    <div class="bg-surface-container-high border-2 border-primary rounded-xl p-5 flex flex-col justify-between shadow-[0_4px_14px_0_rgba(124,90,237,0.25)] group relative">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-12 h-12 rounded-lg bg-primary-container flex-shrink-0 border border-primary flex items-center justify-center text-on-primary-container group-hover:scale-105 transition-transform">
+            <span class="material-symbols-outlined" style="font-size: 28px;">equalizer</span>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <p class="font-headline-lg text-title-md text-primary truncate">Digital Drift</p>
+              <span class="w-2 h-2 rounded-full animate-pulse" style="background-color: #ccff00;"></span>
+            </div>
+            <p class="font-body-sm text-body-sm text-on-surface-variant truncate">Vapor Fox // 04:18</p>
+          </div>
+        </div>
+        <button class="w-10 h-10 rounded-full bg-primary-container border border-primary flex items-center justify-center text-on-primary-container active:scale-95 transition-all flex-shrink-0">
+          <span class="material-symbols-outlined">pause</span>
+        </button>
+      </div>
+      <div class="flex items-center justify-between pt-3 border-t border-outline-variant">
+        <span class="font-label-bold text-label-bold px-2.5 py-0.5 rounded bg-surface-container-highest text-secondary border border-outline-variant">VAPORWAVE</span>
+        <div class="flex items-center gap-1.5 text-tertiary" style="color: #ccff00;">
+          <span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1; font-size: 16px;">star</span>
+          <span class="font-label-bold text-label-bold">4.9</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="bg-surface-container border border-outline-variant rounded-xl p-5 flex flex-col justify-between hover:border-primary transition-all group">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-12 h-12 rounded-lg bg-surface-bright flex-shrink-0 border border-outline-variant flex items-center justify-center text-primary group-hover:scale-105 transition-transform">
+            <span class="material-symbols-outlined" style="font-size: 28px;">surround_sound</span>
+          </div>
+          <div class="min-w-0">
+            <p class="font-headline-lg text-title-md text-on-surface truncate group-hover:text-primary transition-colors">Crystal Matrix</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant truncate">8-Bit Hero // 02:55</p>
+          </div>
+        </div>
+        <button class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface hover:text-primary hover:border-primary active:scale-95 transition-all flex-shrink-0">
+          <span class="material-symbols-outlined">play_arrow</span>
+        </button>
+      </div>
+      <div class="flex items-center justify-between pt-3 border-t border-outline-variant">
+        <span class="font-label-bold text-label-bold px-2.5 py-0.5 rounded bg-surface-container-highest text-secondary border border-outline-variant">CHIPTUNE</span>
+        <div class="flex items-center gap-1.5 text-tertiary" style="color: #ccff00;">
+          <span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1; font-size: 16px;">star</span>
+          <span class="font-label-bold text-label-bold">5.0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="bg-surface-container border border-outline-variant rounded-xl p-5 flex flex-col justify-between hover:border-primary transition-all group">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-12 h-12 rounded-lg bg-surface-bright flex-shrink-0 border border-outline-variant flex items-center justify-center text-primary group-hover:scale-105 transition-transform">
+            <span class="material-symbols-outlined" style="font-size: 28px;">tune</span>
+          </div>
+          <div class="min-w-0">
+            <p class="font-headline-lg text-title-md text-on-surface truncate group-hover:text-primary transition-colors">Glitch Sanctuary</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant truncate">Null Pointer // 03:15</p>
+          </div>
+        </div>
+        <button class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface hover:text-primary hover:border-primary active:scale-95 transition-all flex-shrink-0">
+          <span class="material-symbols-outlined">play_arrow</span>
+        </button>
+      </div>
+      <div class="flex items-center justify-between pt-3 border-t border-outline-variant">
+        <span class="font-label-bold text-label-bold px-2.5 py-0.5 rounded bg-surface-container-highest text-secondary border border-outline-variant">CYBERPUNK</span>
+        <div class="flex items-center gap-1.5 text-tertiary" style="color: #ccff00;">
+          <span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1; font-size: 16px;">star</span>
+          <span class="font-label-bold text-label-bold">4.7</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="bg-surface-container border border-outline-variant rounded-xl p-5 flex flex-col justify-between hover:border-primary transition-all group">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-12 h-12 rounded-lg bg-surface-bright flex-shrink-0 border border-outline-variant flex items-center justify-center text-primary group-hover:scale-105 transition-transform">
+            <span class="material-symbols-outlined" style="font-size: 28px;">waves</span>
+          </div>
+          <div class="min-w-0">
+            <p class="font-headline-lg text-title-md text-on-surface truncate group-hover:text-primary transition-colors">Chrono Drift</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant truncate">Aura Wave // 05:10</p>
+          </div>
+        </div>
+        <button class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface hover:text-primary hover:border-primary active:scale-95 transition-all flex-shrink-0">
+          <span class="material-symbols-outlined">play_arrow</span>
+        </button>
+      </div>
+      <div class="flex items-center justify-between pt-3 border-t border-outline-variant">
+        <span class="font-label-bold text-label-bold px-2.5 py-0.5 rounded bg-surface-container-highest text-secondary border border-outline-variant">AMBIENT</span>
+        <div class="flex items-center gap-1.5 text-tertiary" style="color: #ccff00;">
+          <span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1; font-size: 16px;">star</span>
+          <span class="font-label-bold text-label-bold">5.0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="bg-surface-container border border-outline-variant rounded-xl p-5 flex flex-col justify-between hover:border-primary transition-all group">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-12 h-12 rounded-lg bg-surface-bright flex-shrink-0 border border-outline-variant flex items-center justify-center text-primary group-hover:scale-105 transition-transform">
+            <span class="material-symbols-outlined" style="font-size: 28px;">headphones</span>
+          </div>
+          <div class="min-w-0">
+            <p class="font-headline-lg text-title-md text-on-surface truncate group-hover:text-primary transition-colors">Deep Sea Matrix</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant truncate">Sub Mod // 03:50</p>
+          </div>
+        </div>
+        <button class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface hover:text-primary hover:border-primary active:scale-95 transition-all flex-shrink-0">
+          <span class="material-symbols-outlined">play_arrow</span>
+        </button>
+      </div>
+      <div class="flex items-center justify-between pt-3 border-t border-outline-variant">
+        <span class="font-label-bold text-label-bold px-2.5 py-0.5 rounded bg-surface-container-highest text-secondary border border-outline-variant">LO-FI</span>
+        <div class="flex items-center gap-1.5 text-tertiary" style="color: #ccff00;">
+          <span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1; font-size: 16px;">star</span>
+          <span class="font-label-bold text-label-bold">4.8</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></main>
+
+
+
+
+
+
+
+
+
+
+
+
+</body></html>

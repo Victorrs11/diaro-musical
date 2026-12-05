@@ -14,17 +14,17 @@ O **Sonora FM** segue o padrão de arquitetura em camadas (ou Web/API desacoplad
 A interface da aplicação adota o tema **Digital Synth**, com um visual dark moderno inspirado em sintetizadores e equipamentos de áudio[cite: 1].
 
 ### 2.1. Cores (Color Tokens)
-* **Primary (Roxo / Lavanda principal):** `#7E5CEF`[cite: 1]
+* **Primary (Roxo / Lavanda principal):** `#7C5AED` (Digital Synth)
   * *Uso:* Botões principais, estados ativos, destaques da marca e badges[cite: 1].
-* **Secondary (Azul pastel / Periwinkle):** `#A6B1EC`[cite: 1]
+* **Secondary (Azul pastel / Periwinkle):** `#A6B1EC`
   * *Uso:* Elementos secundários, bordas interativas, ícones e estados de hover[cite: 1].
-* **Tertiary (Amarelo suave / Cream):** `#FFF7B4`[cite: 1]
+* **Tertiary (Neon Limão / Cream):** `#CCFF00` / `#FFF7B4`
   * *Uso:* Avaliações (estrelas de 1 a 5), avisos e elementos de destaque especial[cite: 1].
-* **Neutral (Cinza claro):** `#DADADA`[cite: 1]
+* **Neutral (Cinza claro):** `#E6E0ED` / `#CAC3D7`
   * *Uso:* Textos de corpo, rótulos e bordas neutras em superfícies escuras[cite: 1].
 * **Background & Surfaces (Tema Dark):**
-  * **Dark Canvas:** `#121214` (Fundo principal da aplicação)[cite: 1]
-  * **Dark Card / Surface:** `#1E1E22` (Superfície dos cards de álbuns, campos de busca e modais)[cite: 1]
+  * **Dark Canvas:** `#14121B` (Fundo principal da aplicação)
+  * **Dark Card / Surface:** `#211E27` (Superfície dos cards de álbuns, campos de busca e modais)
 
 ### 2.2. Tipografia (Typography Tokens)
 * **Headline / Títulos:** `Outfit`[cite: 1]

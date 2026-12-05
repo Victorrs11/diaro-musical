@@ -1,0 +1,362 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Sonora FM - Discovery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;family=Comfortaa:wght@700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#1f0060",
+                        "surface-container": "#211e27",
+                        "tertiary-fixed-dim": "#d1c97a",
+                        "surface-container-high": "#2b2932",
+                        "on-tertiary-fixed-variant": "#4d4804",
+                        "primary-fixed": "#e7deff",
+                        "on-error-container": "#ffdad6",
+                        "on-error": "#690005",
+                        "on-primary-fixed-variant": "#4d20bc",
+                        "outline": "#938ea0",
+                        "surface-bright": "#3a3841",
+                        "on-primary-container": "#fffcff",
+                        "surface-container-highest": "#36333d",
+                        "on-surface-variant": "#cac3d7",
+                        "inverse-on-surface": "#322f38",
+                        "on-secondary-fixed-variant": "#384377",
+                        "tertiary": "#d1c97a",
+                        "error-container": "#93000a",
+                        "surface-dim": "#14121b",
+                        "on-secondary-fixed": "#091649",
+                        "secondary-fixed-dim": "#b9c3ff",
+                        "background": "#14121b",
+                        "on-surface": "#e6e0ed",
+                        "primary-container": "#7c5aed",
+                        "on-tertiary-fixed": "#1f1c00",
+                        "surface": "#14121b",
+                        "surface-variant": "#36333d",
+                        "surface-container-low": "#1c1a23",
+                        "tertiary-container": "#b5ae62",
+                        "error": "#ffb4ab",
+                        "primary-fixed-dim": "#ccbdff",
+                        "outline-variant": "#484554",
+                        "inverse-surface": "#e6e0ed",
+                        "tertiary-fixed": "#eee593",
+                        "secondary": "#b9c3ff",
+                        "on-tertiary": "#353100",
+                        "on-tertiary-container": "#464100",
+                        "surface-tint": "#ccbdff",
+                        "primary": "#ccbdff",
+                        "on-secondary-container": "#a7b2ed",
+                        "on-background": "#e6e0ed",
+                        "inverse-primary": "#6540d5",
+                        "on-secondary": "#212d5f",
+                        "on-primary": "#350097",
+                        "surface-container-lowest": "#0f0d15",
+                        "secondary-container": "#384377",
+                        "secondary-fixed": "#dde1ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "screen-gap": "24px",
+                        "gutter": "12px",
+                        "margin-desktop": "32px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "title-md": ["Outfit"],
+                        "headline-lg": ["Outfit"],
+                        "headline-lg-mobile": ["Outfit"],
+                        "body-sm": ["JetBrains Mono"],
+                        "body-lg": ["JetBrains Mono"],
+                        "button-text": ["Outfit"],
+                        "label-bold": ["Comfortaa"]
+                    },
+                    "fontSize": {
+                        "title-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["20px", { "lineHeight": "28px", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "button-text": ["14px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "label-bold": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .grid-bg {
+            background-image: 
+                linear-gradient(to right, #2b2932 1px, transparent 1px),
+                linear-gradient(to bottom, #2b2932 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        
+        .spin-slow {
+            animation: spin 8s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .glass-card {
+            background: rgba(33, 30, 39, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid #484554;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background grid-bg min-h-screen font-body-lg">
+<!-- TopAppBar -->
+<header class="bg-surface-container-highest flex justify-between items-center w-full px-margin-desktop h-16 border-b border-outline-variant fixed top-0 z-50">
+<div class="font-headline-lg text-headline-lg font-bold text-primary tracking-tight">Sonora FM</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">signal_cellular_4_bar</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">battery_full</span>
+<span class="material-symbols-outlined text-primary">schedule</span>
+</div>
+</header>
+<div class="flex h-screen pt-16">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-low border-r border-outline-variant fixed left-0 top-16 bottom-0 flex flex-col py-gutter h-full w-64 hidden md:flex z-40"><div class="px-4 mb-8">
+<div class="font-title-md text-title-md text-primary">Sonora FM</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Connected</div>
+</div>
+<a class="flex items-center gap-4 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-highest rounded-xl transition-all active:translate-y-0.5 duration-100" href="#">
+<span class="material-symbols-outlined">star</span>
+<span class="font-button-text text-button-text">Avaliados</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-highest rounded-xl transition-all active:translate-y-0.5 duration-100" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-button-text text-button-text">Perfil</span>
+</a>
+<a class="flex items-center gap-4 bg-primary-container text-on-primary-container rounded-xl px-4 py-3 mx-2 border border-primary active:translate-y-0.5 transition-transform duration-100" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span class="font-button-text text-button-text">Descoberta</span>
+</a><div class="mt-auto mx-3 mb-20 p-3 rounded-lg border border-dashed border-primary/60 bg-surface-container-highest/80 flex flex-col gap-1.5"><div class="flex items-center gap-1.5 text-primary font-bold text-xs font-mono"><span class="material-symbols-outlined text-sm text-tertiary">build</span><span class="">DEV REMINDER</span></div><p class="text-[11px] font-mono leading-tight text-on-surface-variant"><strong class="text-primary">TODO:</strong> Migrar para <span class="text-secondary font-semibold">Bootstrap CSS</span> futuramente.</p></div></nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 p-margin-desktop overflow-y-auto">
+<!-- Hero Carousel: Spinning Vinyls -->
+<div class="mb-6 p-4 rounded-xl border-2 border-dashed border-tertiary bg-surface-container-low/90 backdrop-blur-md flex flex-col md:flex-row md:items-center justify-between gap-3 text-body-sm font-mono relative overflow-hidden"><div class="flex items-start md:items-center gap-3"><div class="w-9 h-9 rounded-lg bg-tertiary/10 border border-tertiary/40 flex items-center justify-center text-tertiary shrink-0"><span class="material-symbols-outlined text-xl">grid_view</span></div><div><div class="flex items-center gap-2 mb-0.5"><span class="px-2 py-0.5 rounded text-[10px] font-bold tracking-wider bg-tertiary text-on-tertiary uppercase">DEV MIGRATION NOTE</span><span class="text-[11px] text-tertiary font-semibold">TODO // ARCHITECTURE REFRACTOR</span></div><p class="text-xs text-on-surface leading-relaxed">Substituir CSS Grid / Layout customizado pelo <span class="text-tertiary font-bold">Bootstrap Grid System</span> (<code class="text-secondary bg-surface-container-highest px-1.5 py-0.5 rounded text-[11px]">.col-*</code>, <code class="text-secondary bg-surface-container-highest px-1.5 py-0.5 rounded text-[11px]">.row</code>, <code class="text-secondary bg-surface-container-highest px-1.5 py-0.5 rounded text-[11px]">.container-fluid</code>).</p></div></div><div class="flex items-center gap-2 self-end md:self-center"><span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant/60 text-[10px] text-on-surface-variant"><span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-ping"></span>STATUS: PENDING</span></div></div><section class="mb-screen-gap">
+<div class="glass-card rounded-xl p-6 relative overflow-hidden flex flex-col items-center justify-center min-h-[400px]"><div class="absolute inset-0 bg-gradient-to-br from-primary-container/20 to-surface-container-lowest/80 z-0"></div>
+<div class="w-full flex justify-between items-center mb-6 z-10">
+  <h2 class="font-title-md text-title-md text-primary flex items-center gap-2">
+    <span class="material-symbols-outlined" style="color: #ccff00; font-variation-settings: 'FILL' 1;">star</span>
+    New Discoveries
+  </h2>
+  <div class="flex items-center gap-2">
+    <span class="font-label-bold text-label-bold px-2 py-0.5 rounded bg-primary-container/20 text-primary border border-primary/30">VISUALIZER DECK 01</span>
+  </div>
+</div>
+
+<div class="w-full z-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-surface-container-low/70 border border-outline-variant/50 rounded-xl p-6 relative overflow-hidden backdrop-blur-md">
+  <!-- Retro Tech Album Art Box -->
+  <div class="md:col-span-4 flex flex-col items-center justify-center">
+    <div class="relative w-44 h-44 rounded-xl overflow-hidden border-2 border-primary/60 shadow-[0_0_20px_rgba(124,90,237,0.35)] group">
+      <img class="w-full h-full object-cover" data-alt="A macro shot of a glowing neon violet and periwinkle digital audio waveform, designed in a modern tech-art style. The waveform curves sharply against a deep charcoal background, resembling a high-end synthesizer visualization. Sharp focus, brilliant contrast, luminous aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBk4WAr4-vjCsA4FK1nEQunMHpPSIBHJxKuA5k2oTEE9WYMkJLdWO-UI3y3YmcPRImlKO8gaDZrbheOBeOzko_X_HcCvAPU7fvpZviMPpAR4VLz_wZjVNaYX2bZrPUfqIc2mXhi2j1pQdB5BPbc52QgStO5NdrOIXisONPkBsV2NYI3oc-sGNfNWgt4so4sM2WKcSZ_Ylu_YhjPG_WIZJz1yeC9gyhlquChMKyLl2MXtnUjioNrM39">
+      <div class="absolute inset-0 bg-primary/10 group-hover:bg-transparent transition-colors"></div>
+      <div class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-background/80 text-[10px] font-mono text-primary border border-primary/40">STEREO</div>
+    </div>
+  </div>
+
+  <!-- Visualizer & Track Console -->
+  <div class="md:col-span-8 flex flex-col justify-between h-full space-y-4">
+    <!-- Title & Artist -->
+    <div class="flex justify-between items-start">
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="w-2 h-2 rounded-full animate-ping" style="background-color: #ccff00;"></span>
+          <span class="text-[11px] font-mono tracking-wider text-secondary">CHANNEL ACTIVE • 48.0 kHz</span>
+        </div>
+        <h3 class="font-headline-lg text-headline-lg text-on-surface">Neon Horizons</h3>
+        <p class="font-body-sm text-body-sm text-secondary">Synthwave Cartel</p>
+      </div>
+      <div class="flex gap-2 text-on-surface-variant">
+        <button class="hover:text-primary transition-colors p-1.5 rounded bg-surface-container-high/60 border border-outline-variant/40">
+          <span class="material-symbols-outlined text-sm">equalizer</span>
+        </button>
+        <button class="hover:text-primary transition-colors p-1.5 rounded bg-surface-container-high/60 border border-outline-variant/40">
+          <span class="material-symbols-outlined text-sm">favorite</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Handheld Digital Oscilloscope / Spectrum Bars Screen -->
+    <div class="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-3 relative overflow-hidden">
+      <div class="flex items-end justify-between h-20 gap-1 px-1">
+        <div class="w-full bg-primary/30 rounded-t h-[42%]"></div>
+        <div class="w-full bg-primary/50 rounded-t h-[65%]"></div>
+        <div class="w-full bg-primary rounded-t h-[88%]"></div>
+        <div class="w-full bg-primary/70 rounded-t h-[55%]"></div>
+        <div class="w-full bg-secondary rounded-t h-[76%]"></div>
+        <div class="w-full bg-primary rounded-t h-[94%]"></div>
+        <div class="w-full bg-primary-container rounded-t h-[82%]"></div>
+        <div class="w-full rounded-t h-[98%]" style="background-color: #ccff00;"></div>
+        <div class="w-full bg-primary rounded-t h-[85%]"></div>
+        <div class="w-full bg-secondary rounded-t h-[68%]"></div>
+        <div class="w-full bg-primary/70 rounded-t h-[78%]"></div>
+        <div class="w-full bg-primary rounded-t h-[92%]"></div>
+        <div class="w-full bg-primary/40 rounded-t h-[60%]"></div>
+        <div class="w-full bg-primary/60 rounded-t h-[74%]"></div>
+        <div class="w-full bg-primary rounded-t h-[52%]"></div>
+        <div class="w-full bg-primary/30 rounded-t h-[35%]"></div>
+      </div>
+      <div class="mt-2 pt-2 border-t border-outline-variant/20 flex justify-between items-center text-[10px] font-mono text-on-surface-variant">
+        <span class="">FREQ 20Hz - 20kHz</span>
+        <span class="text-primary">PEAK -1.2 dB</span>
+        <span class="">DSP FILTER: PASS</span>
+      </div>
+    </div>
+
+    <!-- Timeline / Progress Scrubber -->
+    <div>
+      <div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden relative cursor-pointer group">
+        <div class="bg-primary h-full rounded-full w-[48%] relative group-hover:bg-primary-fixed transition-all">
+          <div class="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-on-primary-container shadow-md"></div>
+        </div>
+      </div>
+      <div class="flex justify-between font-mono text-xs text-on-surface-variant mt-1.5">
+        <span class="">01:46</span>
+        <span class="">03:42</span>
+      </div>
+    </div>
+
+    <!-- Playback Controls -->
+    <div class="flex items-center justify-between pt-1">
+      <div class="flex items-center gap-2">
+        <div class="w-2 h-2 rounded-full" style="background-color: #ccff00;"></div>
+        <div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+        <div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+        <div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <button class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center hover:bg-surface-bright transition-colors text-on-surface-variant hover:text-primary">
+          <span class="material-symbols-outlined text-xl">skip_previous</span>
+        </button>
+        <button class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center hover:bg-inverse-primary transition-colors shadow-[0_0_15px_rgba(124,90,237,0.5)]">
+          <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">pause</span>
+        </button>
+        <button class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center hover:bg-surface-bright transition-colors text-on-surface-variant hover:text-primary">
+          <span class="material-symbols-outlined text-xl">skip_next</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 text-on-surface-variant">
+        <span class="material-symbols-outlined text-sm">volume_up</span>
+        <div class="w-16 bg-surface-container-highest h-1 rounded-full overflow-hidden">
+          <div class="bg-secondary h-full w-[70%]"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div>
+</section>
+<!-- Bento Grid: Trending & Genres -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Trending Now -->
+<div class="lg:col-span-2 glass-card rounded-xl p-6">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-title-md text-title-md text-primary">Trending Now</h2>
+<button class="font-label-bold text-label-bold text-secondary hover:text-primary transition-colors">VIEW ALL</button>
+</div>
+<div class="space-y-4">
+<!-- Track Item 1 -->
+<div class="flex items-center p-3 rounded-lg hover:bg-surface-container-highest border border-transparent hover:border-outline-variant transition-all cursor-pointer group">
+<div class="w-12 h-12 rounded bg-surface-container-low overflow-hidden mr-4 border border-outline-variant group-hover:border-primary">
+<img class="w-full h-full object-cover" data-alt="A minimalist abstract geometric pattern in dark indigo and pale yellow. The shapes interlock precisely, creating a sense of digital rhythm and structure. The lighting is soft but high-contrast, fitting a professional dark-mode tech environment. Clean lines, vector-like quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAPCxaz1ewQLkyo22VimFXlolmP2umKmy-NPpraXnVp3On_alG9xdZ7rjn05ww33NFWtvzdRCqpofJVmt3Tg9zkNeiIvsxy48D6LMFrWcfUEJWJvAZmRcqksnMwvGVswQZFuQJ0tovga2L8oxUi5w6JJO2Uz_ZB6QxCIYfimLhGVDXUlZz2kz09Fr4tHG5H7voBTi8Zq_ZXSR6Ff5h3LJoCGfl9_gSYiQdl5wEiQKi1gsOAZRz8Ci2">
+</div>
+<div class="flex-1">
+<h4 class="font-button-text text-button-text text-on-surface">Data Stream Protocol</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Logic Gates</p>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mr-4">3:42</div>
+<button class="text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<!-- Track Item 2 -->
+<div class="flex items-center p-3 rounded-lg bg-surface-container-highest border border-primary cursor-pointer group relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="w-12 h-12 rounded bg-surface-container-low overflow-hidden mr-4 border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A digital representation of a glowing periwinkle blue sphere levitating over a dark metallic grid. The sphere emits a soft, cool light that reflects off the structured surface below. The scene is precise, technical, and slightly futuristic, matching a digital synth theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAv7ecrdowrsVNsJzbZKgGEnnnJ9rjpDsJaoo0P9hmYo6GMMT8OHB8ReC0mqLACtDsvgnhCzvUzFYz4svKe2G6gbjL-82PZ5M7aFgwY0UbN7kruuBBGIjbmDPYrIIhrcTZhul_VEmJHU2PEOYfeWI_2Xcvgi4kKv6NNs1M34TpgQBw95B5adYmpe9CnImgikVrQnhM963CtHNZHidB7tsb2ShFKDvR3xQkWcZG7t74_VgO64mXIHFn-">
+</div>
+<div class="flex-1">
+<h4 class="font-button-text text-button-text text-primary">Midnight Compile</h4>
+<p class="font-body-sm text-body-sm text-secondary">The Developers</p>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary-container/20 flex items-center justify-center mr-4">
+<span class="material-symbols-outlined text-primary text-sm">graphic_eq</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<!-- Track Item 3 -->
+<div class="flex items-center p-3 rounded-lg hover:bg-surface-container-highest border border-transparent hover:border-outline-variant transition-all cursor-pointer group">
+<div class="w-12 h-12 rounded bg-surface-container-low overflow-hidden mr-4 border border-outline-variant group-hover:border-primary">
+<img class="w-full h-full object-cover" data-alt="A close-up of a sleek, dark synthesizer keyboard lit by a single, sharp beam of electric violet light. The keys are matte black and white, contrasting sharply with the luminous accent. Professional, high-fidelity audio equipment aesthetic, moody and modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOIBcWN4EhTCVFrJMaT6cIg_3F24cLyInq7E3HwwX2TtAl7C2nRzCdEofeqg4vchpTqkb6d-u9I6K3VukCGO1iAcnEC0C7oL8MPXPiC6c0SDkQXDYmn18D-ME6sTMHaE15VzkjUGN1IKtWrdfpaLrRsYPLfGpoDmy6S_ngXYuMkUrC7JkskmzCNdHYawoijBs_w_W0jQ5WyF_4S0fI0mh_G9mABHNPzPr1pADAm12XW7icNBoCG764">
+</div>
+<div class="flex-1">
+<h4 class="font-button-text text-button-text text-on-surface">Analog Dreams</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Voltage Control</p>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mr-4">5:18</div>
+<button class="text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Genre Exploration -->
+<div class="glass-card rounded-xl p-6 flex flex-col">
+<h2 class="font-title-md text-title-md text-primary mb-6">Genre Exploration</h2>
+<div class="grid grid-cols-2 gap-4 flex-1">
+<div class="rounded-lg bg-surface-container-highest border border-outline-variant p-4 flex flex-col justify-end relative overflow-hidden group cursor-pointer hover:border-primary transition-colors">
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent z-10"></div>
+<img class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-70 transition-opacity z-0" data-alt="A stylized digital illustration of a retro-futuristic city skyline at night, rendered in deep purples and bright neon yellows. The buildings are sharp, geometric monoliths. The style is reminiscent of 80s synthwave but updated for a clean, modern interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkhoLvXvmlvPEp8bDoycIEHggMJbqUDDqGKEkeXdlHN3IhfqVFsqmGbrHPzQ8H81kCg_VMt86onXRyXh1onzfCGkyyVRjoUz5wtBDE_oPciW79ccOWAKjo_9kCA8CvorU96ACMbBr5Uv1YUE2G5mQsQ-RLerTWq9fQOqbn7y3DxsoT-rnWIMSEMq0NbmQOoeegtOXE96yIEXisMqMd9ZClExptFSFb2S3RewoBS047lIrgoplcWL2z">
+<span class="font-button-text text-button-text z-20" style="color: #ccff00;">Synthwave</span>
+</div>
+<div class="rounded-lg bg-surface-container-highest border border-outline-variant p-4 flex flex-col justify-end relative overflow-hidden group cursor-pointer hover:border-secondary transition-colors">
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent z-10"></div>
+<img class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-70 transition-opacity z-0" data-alt="A complex array of digital cables and glowing optical fibers in a dark server room setting. The fibers pulse with periwinkle blue and electric violet light. High technical precision, conveying a sense of complex data flow and electronic rhythm." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHTnUvNi7fTEM8Mh-Iq-S7muRPSU3BgbYQcoz3ouFVxxRuMlFaFFHX8PtYezLq06rs8x7P_wVvRnaRKNduHmMBIeTDXtNAHCoxBzR5fuhHD78ooDKGzzUduXoFh4o8Gqf2moAHJytgKF_6JEDFj7c98bBo101avYupVtt_EMCuYpNhm-ie5f5qAWOJmubXYDFlDEagUppW9D4_S6VL0DwL8F9_x1D9rTBg58Lbt3TbJjq0FkDSFV_x">
+<span class="font-button-text text-button-text text-on-surface z-20">IDM</span>
+</div>
+<div class="rounded-lg bg-surface-container-highest border border-outline-variant p-4 flex flex-col justify-end relative overflow-hidden group cursor-pointer hover:border-tertiary transition-colors">
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent z-10"></div>
+<img class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-70 transition-opacity z-0" data-alt="An abstract visualization of sound waves echoing outward in concentric rings. The rings are constructed from small, precise glowing dots in a pale buttery yellow, contrasting with a deep charcoal void. Minimalist, scientific, and elegant." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5UYLsBA4leFkCd3UUZM_yLZK93v9s4LOH1dDpPCF5z_-3zdbXZbiX_CSsHJycQhdpimt4VRzHk--XTZFVy-5UZEu2sELHz3dJKbgvOtGOrpVAYPFRz7q6vlVH1WTdwtv7qeU7dfsJ3frt7Cv5wEP2iZfYya_maBC4SUR13-cTS1a7o3s5a5A9H56CunE5GlWY7EV6hVGl3gUy7G0vHJaA5ZYRPD9x79xDDRxixY-VxsN6GlXJ_zYX">
+<span class="font-button-text text-button-text z-20" style="color: #ccff00;">Ambient</span>
+</div>
+<div class="rounded-lg bg-surface-container-highest border border-outline-variant p-4 flex flex-col justify-center items-center group cursor-pointer hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-3xl text-secondary mb-2 group-hover:text-primary transition-colors">grid_view</span>
+<span class="font-label-bold text-label-bold text-secondary group-hover:text-primary transition-colors">ALL GENRES</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+
+
+
+
+
+
+
+
+
+
+</body></html>

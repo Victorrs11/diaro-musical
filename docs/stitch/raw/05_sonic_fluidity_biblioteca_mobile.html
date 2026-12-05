@@ -1,0 +1,234 @@
+<!DOCTYPE html><html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "on-primary-fixed": "#1f0060",
+        "surface-container": "#1e2029",
+        "tertiary-fixed-dim": "#d0c889",
+        "surface-container-high": "#282a36",
+        "on-tertiary-fixed-variant": "#4c4816",
+        "primary-fixed": "#e7deff",
+        "on-error-container": "#ffdad6",
+        "on-error": "#690005",
+        "on-primary-fixed-variant": "#4d20bc",
+        "outline": "#938ea0",
+        "surface-bright": "#383945",
+        "on-primary-container": "#fffcff",
+        "surface-container-highest": "#333543",
+        "on-surface-variant": "#cac3d7",
+        "inverse-on-surface": "#2f3131",
+        "on-secondary-fixed-variant": "#384377",
+        "tertiary": "#d0c98a",
+        "error-container": "#93000a",
+        "surface-dim": "#12131a",
+        "on-secondary-fixed": "#091649",
+        "secondary-fixed-dim": "#b9c3ff",
+        "background": "#12131a",
+        "on-surface": "#e2e2e2",
+        "primary-container": "#7c5aed",
+        "on-tertiary-fixed": "#1f1c00",
+        "surface": "#12131a",
+        "surface-variant": "#333543",
+        "surface-container-low": "#161821",
+        "tertiary-container": "#b4ad71",
+        "error": "#ffb4ab",
+        "primary-fixed-dim": "#ccbdff",
+        "outline-variant": "#484554",
+        "inverse-surface": "#e2e2e2",
+        "tertiary-fixed": "#ece5a3",
+        "secondary": "#b9c3ff",
+        "on-tertiary": "#353102",
+        "on-tertiary-container": "#45410f",
+        "surface-tint": "#ccbdff",
+        "primary": "#ccbdff",
+        "on-secondary-container": "#a7b2ed",
+        "on-background": "#e2e2e2",
+        "inverse-primary": "#6540d5",
+        "on-secondary": "#212d5f",
+        "on-primary": "#350097",
+        "surface-container-lowest": "#0b0c12",
+        "secondary-container": "#384377",
+        "secondary-fixed": "#dde1ff"
+      },
+      borderRadius: {
+        "DEFAULT": "0.25rem",
+        "lg": "0.5rem",
+        "xl": "0.75rem",
+        "2xl": "1rem",
+        "full": "9999px"
+      },
+      spacing: {
+        "margin-mobile": "16px",
+        "margin-desktop": "32px",
+        "gutter": "12px",
+        "screen-gap": "24px",
+        "unit": "4px"
+      },
+      fontFamily: {
+        "title-md": ["Outfit"],
+        "button-text": ["Outfit"],
+        "label-bold": ["Comfortaa"],
+        "headline-lg-mobile": ["Outfit"],
+        "body-lg": ["JetBrains Mono"],
+        "headline-lg": ["Outfit"],
+        "body-sm": ["JetBrains Mono"]
+      },
+      fontSize: {
+        "title-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+        "button-text": ["14px", { "lineHeight": "16px", "fontWeight": "600" }],
+        "label-bold": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+        "headline-lg-mobile": ["20px", { "lineHeight": "28px", "fontWeight": "700" }],
+        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+      }
+    }
+  }
+};
+</script>
+<style>
+  @layer base {
+    html, body {
+      width: 100vw;
+      margin: 0;
+      padding: 0;
+      background-color: #12131a;
+      color: #e2e2e2;
+    }
+    body {
+      overscroll-behavior: none;
+    }
+    .pb-safe {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .pt-safe {
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+  }
+  ::-webkit-scrollbar {
+    display: none;
+  }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  .tech-grid-bg {
+    background-color: #12131a;
+    background-image: 
+      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-attachment: fixed;
+  }
+</style>
+</head>
+<body class="tech-grid-bg font-body-sm text-on-surface antialiased flex flex-col min-h-screen selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Fixed Header & Status Bar -->
+<header class="fixed top-0 w-full z-50 pt-safe bg-[#12131a]/85 backdrop-blur-xl border-b border-white/10 shadow-lg">
+<div class="px-margin-mobile pt-unit pb-1 flex items-center justify-between text-on-surface-variant font-body-sm text-[11px] select-none">
+<div class="flex items-center gap-2">
+<span class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse shadow-[0_0_6px_rgba(124,90,237,0.7)]"></span>
+<span class="font-label-bold text-[10px] tracking-wider text-primary uppercase">Sonora FM</span>
+</span>
+<span class="opacity-30">|</span>
+<span class="text-tertiary-fixed text-[10px] font-semibold tracking-wider uppercase">Connected</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-body-sm tracking-widest text-on-surface">12:48</span>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[15px]">battery_full</span>
+<span class="font-body-sm text-[10px]">84%</span>
+</div>
+</div>
+</div>
+<div class="h-14 px-margin-mobile flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-[#1a1c26] border border-white/10 flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-primary text-[20px]">library_music</span>
+</div>
+<div>
+<span class="font-headline-lg-mobile text-headline-lg-mobile tracking-tight text-white uppercase block leading-tight font-bold">SONORA FM</span>
+<span class="font-label-bold text-[10px] text-tertiary-fixed tracking-widest uppercase block">Perfil</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-xl bg-[#1a1c26] border border-white/10 hover:border-primary/50 text-on-surface-variant active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[19px]">tune</span>
+</button>
+<div class="w-9 h-9 rounded-full bg-gradient-to-br from-primary-container to-[#4d20bc] border border-primary/50 flex items-center justify-center shadow-[0_0_10px_rgba(124,90,237,0.4)]">
+<span class="material-symbols-outlined text-white text-[18px]">person</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Scroll Area -->
+<main class="flex-1 flex flex-col relative w-full pt-28 pb-36 px-margin-mobile"><div class="flex flex-col w-full space-y-4 select-none"><section class="bg-[#1a1c26]/90 backdrop-blur-md p-4 rounded-2xl border border-white/10 shadow-[0_4px_20px_rgba(0,0,0,0.3)] relative overflow-hidden"><div class="flex items-start justify-between"><div class="flex items-center gap-3.5"><div class="relative"><div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary-container to-[#4d20bc] border-2 border-primary/50 flex items-center justify-center shadow-[0_0_16px_rgba(124,90,237,0.4)] overflow-hidden"><span class="material-symbols-outlined text-[36px] text-white">person</span></div><span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-[#1a1c26] shadow-[0_0_6px_rgba(52,211,153,0.8)]"></span></div><div class="flex flex-col"><div class="flex items-center gap-1.5 mb-0.5"><span class="w-2 h-2 rounded-full bg-primary-container shadow-[0_0_8px_rgba(124,90,237,0.8)]"></span><span class="font-label-bold text-[10px] uppercase tracking-wider text-primary">NÍVEL 42 • PRO</span></div><h1 class="font-headline-lg text-[20px] font-bold text-white tracking-tight leading-tight">Alex Rivera</h1><p class="font-body-sm text-[12px] text-on-surface-variant font-medium">@vibe_navigator</p></div></div><div class="bg-[#12131a] px-2.5 py-1.5 rounded-lg border border-white/10 flex items-center gap-1.5 shadow-sm"><span class="material-symbols-outlined text-[15px] text-tertiary-fixed">verified</span><span class="font-body-sm text-[11px] text-tertiary-fixed font-semibold">SYNC OK</span></div></div><p class="font-body-sm text-[12px] text-on-surface-variant mt-3 leading-relaxed">Colecionador de sintetizadores modulares e explorador sonoro de retro-futurismo espacial.</p><div class="mt-3 pt-3 flex items-center gap-2 border-t border-white/5"><button class="flex-1 h-9 px-3 rounded-xl bg-primary-container hover:bg-inverse-primary text-white font-button-text text-[12px] uppercase tracking-wider flex items-center justify-center gap-1.5 border border-primary/40 shadow-[0_0_12px_rgba(124,90,237,0.3)] active:scale-[0.98] transition-all"><span class="material-symbols-outlined text-[16px]">edit</span><span class="">Editar Perfil</span></button><button class="h-9 px-3 rounded-xl bg-[#12131a] border border-white/10 text-on-surface hover:text-primary hover:border-primary/40 active:scale-95 transition-all flex items-center justify-center gap-1.5 text-[12px] font-button-text"><span class="material-symbols-outlined text-[16px]">share</span><span class="">Compartilhar</span></button></div></section><div class="grid grid-cols-2 gap-2.5"><div class="bg-[#1a1c26]/85 backdrop-blur-md p-3 rounded-xl border border-white/10 flex items-center gap-3 shadow-sm"><div class="w-9 h-9 rounded-lg bg-[#12131a] border border-white/10 flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[20px]">album</span></div><div><span class="font-headline-lg text-[18px] font-bold text-white block leading-tight">48</span><span class="font-body-sm text-[11px] text-on-surface-variant uppercase tracking-wider block">Álbuns</span></div></div><div class="bg-[#1a1c26]/85 backdrop-blur-md p-3 rounded-xl border border-white/10 flex items-center gap-3 shadow-sm"><div class="w-9 h-9 rounded-lg bg-[#12131a] border border-white/10 flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[20px]">music_note</span></div><div><span class="font-headline-lg text-[18px] font-bold text-white block leading-tight">1.2k</span><span class="font-body-sm text-[11px] text-on-surface-variant uppercase tracking-wider block">Faixas</span></div></div><div class="bg-[#1a1c26]/85 backdrop-blur-md p-3 rounded-xl border border-white/10 flex items-center gap-3 shadow-sm"><div class="w-9 h-9 rounded-lg bg-[#12131a] border border-white/10 flex items-center justify-center text-tertiary-fixed"><span class="material-symbols-outlined text-[20px]">schedule</span></div><div><span class="font-headline-lg text-[18px] font-bold text-white block leading-tight">340 h</span><span class="font-body-sm text-[11px] text-on-surface-variant uppercase tracking-wider block">Horas Ouvidas</span></div></div><div class="bg-[#1a1c26]/85 backdrop-blur-md p-3 rounded-xl border border-white/10 flex items-center gap-3 shadow-sm"><div class="w-9 h-9 rounded-lg bg-[#12131a] border border-white/10 flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[20px]">graphic_eq</span></div><div><span class="font-headline-lg text-[15px] font-bold text-white block leading-tight truncate">Synthwave</span><span class="font-body-sm text-[11px] text-on-surface-variant uppercase tracking-wider block">Gênero Top</span></div></div></div><section class="bg-[#1a1c26]/85 backdrop-blur-md rounded-2xl border border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.35)] p-3 flex flex-col space-y-3"><div class="flex items-center justify-between border-b border-white/5 pb-2"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-tertiary-fixed shadow-[0_0_6px_rgba(208,201,138,0.7)]"></span><span class="font-label-bold text-[11px] uppercase tracking-wider text-white">Álbuns Favoritos</span></div><span class="font-body-sm text-[11px] text-on-surface-variant font-medium">Ver todos (12)</span></div><div class="grid grid-cols-2 gap-3"><div class="bg-[#12131a] p-2.5 rounded-xl border border-white/5 flex flex-col space-y-2 group cursor-pointer active:scale-[0.98] transition-all"><div class="relative aspect-square w-full rounded-lg overflow-hidden bg-surface-container-highest border border-white/10"><img class="w-full h-full object-cover" data-alt="Cyberpunk synthwave album artwork" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaFab_K37xLtvg-fV1TqGz43Kb2LH290c3Jw3u0YOg-PY1PDO10YU7Q0abCHOnBklfUhRaeVM7lMBwvXclupC5jIGjMRaMSjoul0H6i2qv2VtsuIs8ZSd20ZJtwrGba8__q53RwER5PLi6cvma-yg9aoSsL4WAb9JiUS2Pn9HsMBGmPlrNs2Hr9N0Dzwq0Ke3TwGB42s7jWgPNrbYOO4xdVNAvzye594vw0MmGdahOkoCcTzpH2Xzw"><div class="absolute top-1.5 right-1.5 bg-[#12131a]/85 backdrop-blur-md px-1.5 py-0.5 rounded-md flex items-center gap-1 border border-white/10"><span class="material-symbols-outlined text-[12px] text-tertiary-fixed">star</span><span class="font-body-sm text-[10px] text-white font-bold">5.0</span></div></div><div><p class="font-title-md text-[13px] text-white font-semibold truncate">Neon Overture</p><p class="font-body-sm text-[11px] text-on-surface-variant truncate">The Synthweavers</p></div></div><div class="bg-[#12131a] p-2.5 rounded-xl border border-white/5 flex flex-col space-y-2 group cursor-pointer active:scale-[0.98] transition-all"><div class="relative aspect-square w-full rounded-lg overflow-hidden bg-surface-container-highest border border-white/10"><img class="w-full h-full object-cover" data-alt="Vector pixel art landscape of a glowing digital city" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyyK5EATmnz0dsmZFen6I2TVzTUoR66HK66B3WbzvdNyCaP-M_erAyBQxz7wP0WBkGce9rMG3xZDr2lsPN5W5rEzXIPLLLE__pfd__7M-B3I3u-CG-yzxkrqohP3r1HktJRZ1i4yM5d-oSIHbi7vLbKHTHxBwR4rhwsEQwvkQ4_3yzg_YiFnkqM3weRucPaW7mfbIREZiRMTGGeAsYIIHeMQ-pkUxQj3hCilVHt4jA-9nxrzkxlgni"><div class="absolute top-1.5 right-1.5 bg-[#12131a]/85 backdrop-blur-md px-1.5 py-0.5 rounded-md flex items-center gap-1 border border-white/10"><span class="material-symbols-outlined text-[12px] text-tertiary-fixed">star</span><span class="font-body-sm text-[10px] text-white font-bold">4.9</span></div></div><div><p class="font-title-md text-[13px] text-white font-semibold truncate">Luminous Grid</p><p class="font-body-sm text-[11px] text-on-surface-variant truncate">DataStream</p></div></div></div></section><section class="bg-[#1a1c26]/85 backdrop-blur-md rounded-2xl border border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.35)] p-3 flex flex-col space-y-2.5"><div class="flex items-center justify-between border-b border-white/5 pb-2"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary-container shadow-[0_0_6px_rgba(124,90,237,0.7)]"></span><span class="font-label-bold text-[11px] uppercase tracking-wider text-white">Badges do Sistema</span></div><span class="font-body-sm text-[11px] text-tertiary-fixed font-semibold">4 / 12</span></div><div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1"><div class="bg-[#12131a] px-3 py-1.5 rounded-full border border-primary/30 flex items-center gap-1.5 shrink-0"><span class="material-symbols-outlined text-[14px] text-primary">terminal</span><span class="font-body-sm text-[11px] text-white font-medium">Early Adopter</span></div><div class="bg-[#12131a] px-3 py-1.5 rounded-full border border-tertiary-fixed/30 flex items-center gap-1.5 shrink-0"><span class="material-symbols-outlined text-[14px] text-tertiary-fixed">headphones</span><span class="font-body-sm text-[11px] text-white font-medium">Audiofilo Hi-Res</span></div><div class="bg-[#12131a] px-3 py-1.5 rounded-full border border-white/10 flex items-center gap-1.5 shrink-0"><span class="material-symbols-outlined text-[14px] text-primary">sd_storage</span><span class="font-body-sm text-[11px] text-on-surface-variant font-medium">SD Card 64GB</span></div></div></section></div></main>
+<!-- Bottom Navigation Bar (Fixed Handheld Shell) -->
+<nav class="fixed bottom-0 w-full z-50 pb-safe bg-[#0f1016]/95 backdrop-blur-xl border-t border-white/10 shadow-[0_-4px_20px_rgba(0,0,0,0.6)]">
+<div class="h-16 px-margin-mobile flex items-center justify-around gap-2">
+<!-- Inactive: Player -->
+<a class="flex-1 h-11 rounded-xl flex items-center justify-center gap-2 bg-[#1a1c26] text-on-surface-variant hover:text-white border border-transparent hover:border-white/10 transition-all duration-200 active:scale-95" data-path="avaliados" href="#">
+<span class="material-symbols-outlined text-[20px]">star</span>
+<span class="font-button-text text-button-text tracking-wide">Avaliados</span>
+</a>
+<!-- Active: Biblioteca -->
+<a aria-current="page" class="flex-1 h-11 rounded-xl flex items-center justify-center gap-2 transition-all duration-200 active:scale-95 bg-primary-container text-white font-button-text border border-primary/40 shadow-[0_0_16px_rgba(124,90,237,0.4)]" data-path="perfil" href="#"><span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">account_circle</span><span class="font-button-text text-button-text tracking-wide">Perfil</span></a>
+<!-- Inactive: Descoberta -->
+<a class="flex-1 h-11 rounded-xl flex items-center justify-center gap-2 bg-[#1a1c26] text-on-surface-variant hover:text-white border border-transparent hover:border-white/10 transition-all duration-200 active:scale-95" data-path="descoberta" href="#">
+<span class="material-symbols-outlined text-[20px]">explore</span>
+<span class="font-button-text text-button-text tracking-wide">Descoberta</span>
+</a>
+</div>
+</nav>
+<script>
+  (function() {
+    const tabs = document.querySelectorAll('.filter-tab');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => {
+          t.className = 'filter-tab px-4 py-1.5 rounded-full bg-[#1a1c26] text-on-surface-variant font-label-bold text-label-bold border border-white/10 hover:border-white/20 whitespace-nowrap transition-all';
+        });
+        tab.className = 'filter-tab px-4 py-1.5 rounded-full bg-surface-bright text-white font-label-bold text-label-bold border border-tertiary-fixed whitespace-nowrap shadow-[0_0_10px_rgba(204,189,255,0.25)] transition-all';
+      });
+    });
+
+    const rows = document.querySelectorAll('.track-row');
+    rows.forEach(row => {
+      row.addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        rows.forEach(r => {
+          r.className = 'track-row group relative p-2.5 rounded-xl bg-transparent hover:bg-[#212330]/60 border border-transparent hover:border-white/5 flex items-center justify-between cursor-pointer active:scale-[0.99] transition-all';
+          const indicator = r.querySelector('.bg-primary-container.w-1');
+          if (indicator) indicator.remove();
+          const title = r.querySelector('.font-title-md');
+          if (title) title.className = 'font-title-md text-[16px] text-on-surface group-hover:text-primary truncate tracking-tight font-medium';
+          const duration = r.querySelector('.font-body-sm:last-child');
+          if (duration) duration.className = 'font-body-sm text-[12px] text-outline';
+        });
+
+        row.className = 'track-row group relative p-2.5 rounded-xl bg-[#212330] border border-primary/40 flex items-center justify-between cursor-pointer active:scale-[0.99] transition-all shadow-[0_0_15px_rgba(124,90,237,0.18)]';
+        const activeTitle = row.querySelector('.font-title-md');
+        if (activeTitle) activeTitle.className = 'font-title-md text-[16px] text-white font-semibold truncate tracking-tight';
+        const duration = row.querySelector('.font-body-sm:last-child');
+        if (duration) duration.className = 'font-body-sm text-[12px] text-primary font-semibold';
+      });
+    });
+  })();
+</script>
+
+
+
+
+
+
+</body></html>

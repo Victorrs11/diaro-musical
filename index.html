@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sonora FM - Músicas Avaliadas // Menu Principal</title>
+
+  <!-- Google Fonts: Outfit, JetBrains Mono, Comfortaa -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Google Material Symbols Outlined -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet">
+
+  <!-- Sonora FM: Bootstrap 5.3 customizado via Sass + Design System Digital Synth -->
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="grid-bg">
+
+  <!-- Mobile Top App Bar (Visível apenas em telas menores que lg) -->
+  <header class="d-lg-none d-flex justify-content-between items-center px-3 py-3 border-bottom border-secondary-subtle bg-dark fixed-top z-3">
+    <div class="d-flex align-items-center gap-2">
+      <span class="status-dot-primary"></span>
+      <span class="font-title fs-5 text-white fw-bold">Sonora FM</span>
+    </div>
+    <div class="d-flex align-items-center gap-3 text-secondary">
+      <span class="material-symbols-outlined text-primary fill">signal_cellular_4_bar</span>
+      <span class="material-symbols-outlined text-primary fill">battery_full</span>
+      <a href="login.html" class="text-decoration-none text-white">
+        <span class="material-symbols-outlined">account_circle</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Sidebar Lateral Fixa (Desktop) -->
+  <aside class="sidebar-sonora">
+    <div class="px-3 mb-4">
+      <h1 class="font-title fs-4 text-white fw-bold tracking-tight mb-1 d-flex align-items-center gap-2">
+        <span class="brand-logo-dot"></span>
+        Sonora FM
+      </h1>
+      <div class="d-flex align-items-center gap-2 text-secondary font-mono small">
+        <span class="spinner-grow spinner-grow-sm text-primary" role="status"></span>
+        Connected // DSP 48kHz
+      </div>
+    </div>
+
+    <!-- Navegação Principal -->
+    <nav class="nav flex-column mb-auto">
+      <a href="index.html" class="nav-pill-sonora active">
+        <div class="icon-box">
+          <span class="material-symbols-outlined fill">star</span>
+        </div>
+        <span>Avaliados</span>
+      </a>
+      <a href="biblioteca.html" class="nav-pill-sonora">
+        <div class="icon-box">
+          <span class="material-symbols-outlined">person</span>
+        </div>
+        <span>Perfil & Biblioteca</span>
+      </a>
+      <a href="descoberta.html" class="nav-pill-sonora">
+        <div class="icon-box">
+          <span class="material-symbols-outlined">explore</span>
+        </div>
+        <span>Descoberta</span>
+      </a>
+    </nav>
+
+    <!-- Perfil do Usuário na Sidebar -->
+    <div class="d-flex align-items-center gap-3 pt-3 border-top border-secondary-subtle">
+      <img src="assets/img/avatar-alex-400w.webp" srcset="assets/img/avatar-alex-400w.webp 400w, assets/img/avatar-alex-800w.webp 800w" sizes="2.5rem" alt="Avatar de Alex Rivera" class="sidebar-avatar-img" width="40" height="40">
+      <div class="d-flex flex-column">
+        <span class="font-title text-white fw-bold small">Alex Rivera</span>
+        <span class="font-mono text-secondary" style="font-size: 0.6875rem;">@alex_synth</span>
+      </div>
+      <a href="login.html" class="ms-auto text-secondary hover-text-white" data-bs-toggle="tooltip" data-bs-placement="top" title="Sair / Trocar de conta">
+        <span class="material-symbols-outlined fs-5">logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Conteúdo Principal -->
+  <main class="main-content-layout pt-lg-4 pt-5">
+    <div class="container-fluid px-0">
+
+      <!-- Header Banner (Sonic Fluidity com Yellow Accents) -->
+      <section class="card-sonora p-4 p-md-5 mb-4 position-relative overflow-hidden bg-opacity-75">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3 position-relative z-1">
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge-yellow-accent">
+              <span class="status-dot-yellow"></span>
+              COLEÇÃO CLASSIFICADA
+            </span>
+            <span class="badge-synth">24 FAIXAS</span>
+          </div>
+          <button class="btn btn-sonora-primary d-inline-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#ratingModal">
+            <span class="material-symbols-outlined fs-5">add</span>
+            <span>Nova Avaliação</span>
+          </button>
+        </div>
+
+        <div class="position-relative z-1 mb-4">
+          <h2 class="font-title sonora-hero-title text-white fw-bold mb-2">Músicas Avaliadas</h2>
+          <p class="text-secondary font-mono sonora-lead-text mb-0 max-w-650">
+            Suas faixas favoritas classificadas por estrelas e reprodução DSP em alta fidelidade com sincronização Sonora FM.
+          </p>
+        </div>
+
+        <!-- Pílulas de Filtro (Todas, 5.0, 4.0+, Favoritas) -->
+        <div class="d-flex flex-wrap align-items-center gap-2 position-relative z-1">
+          <button class="btn btn-sonora-pill active" data-filter="all">
+            <span class="material-symbols-outlined fill fs-6">star</span>
+            Todas
+          </button>
+          <button class="btn btn-sonora-pill" data-filter="5.0">
+            <span class="material-symbols-outlined fill fs-6 text-warning">star</span>
+            5.0
+          </button>
+          <button class="btn btn-sonora-pill" data-filter="4.0+">
+            <span class="material-symbols-outlined fill fs-6 text-warning">star</span>
+            4.0+
+          </button>
+          <button class="btn btn-sonora-pill" data-filter="fav">
+            <span class="material-symbols-outlined fill fs-6 text-danger">favorite</span>
+            Favoritas
+          </button>
+        </div>
+      </section>
+
+      <!-- Grade de Faixas (Bootstrap 5.3 Grid: row + col-12 col-md-6 col-lg-4) -->
+      <section>
+        <div class="row g-4" id="tracksContainer">
+
+          <!-- Card 1: Neon Horizon -->
+          <div class="col-12 col-md-6 col-lg-4 track-card-item" data-rating="5.0" data-favorite="true">
+            <div class="card-sonora h-100 d-flex flex-column justify-content-between">
+              <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="track-art-box bg-dark border border-secondary-subtle text-primary">
+                    <span class="material-symbols-outlined fs-2">graphic_eq</span>
+                  </div>
+                  <div>
+                    <h3 class="font-title fs-5 text-white mb-0">Neon Horizon</h3>
+                    <p class="font-mono text-secondary small mb-0">CyberPulse // 03:42</p>
+                  </div>
+                </div>
+                <button class="btn-play-circle btn-play-trigger" data-track="Neon Horizon" data-artist="CyberPulse">
+                  <span class="material-symbols-outlined">play_arrow</span>
+                </button>
+              </div>
+              <div class="d-flex align-items-center justify-content-between pt-3 border-top border-secondary-subtle">
+                <span class="badge-synth">SYNTHWAVE</span>
+                <div class="rating-star-yellow">
+                  <span class="material-symbols-outlined fill fs-6">star</span>
+                  <span>5.0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Digital Drift (Now Playing) -->
+          <div class="col-12 col-md-6 col-lg-4 track-card-item" data-rating="4.9" data-favorite="true">
+            <div class="card-sonora active-track h-100 d-flex flex-column justify-content-between">
+              <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="track-art-box bg-primary text-white">
+                    <span class="material-symbols-outlined fs-2">equalizer</span>
+                  </div>
+                  <div>
+                    <div class="d-flex align-items-center gap-2">
+                      <h3 class="font-title fs-5 text-primary mb-0">Digital Drift</h3>
+                      <span class="spinner-grow spinner-grow-sm text-warning" role="status"></span>
+                    </div>
+                    <p class="font-mono text-secondary small mb-0">Vapor Fox // 04:18</p>
+                  </div>
+                </div>
+                <button class="btn-play-circle playing btn-play-trigger" data-track="Digital Drift" data-artist="Vapor Fox">
+                  <span class="material-symbols-outlined">pause</span>
+                </button>
+              </div>
+              <div class="d-flex align-items-center justify-content-between pt-3 border-top border-secondary-subtle">
+                <span class="badge-synth">VAPORWAVE</span>
+                <div class="rating-star-yellow">
+                  <span class="material-symbols-outlined fill fs-6">star</span>
+                  <span>4.9</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Crystal Matrix -->
+          <div class="col-12 col-md-6 col-lg-4 track-card-item" data-rating="5.0" data-favorite="false">
+            <div class="card-sonora h-100 d-flex flex-column justify-content-between">
+              <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="track-art-box bg-dark border border-secondary-subtle text-primary">
+                    <span class="material-symbols-outlined fs-2">surround_sound</span>
+                  </div>
+                  <div>
+                    <h3 class="font-title fs-5 text-white mb-0">Crystal Matrix</h3>
+                    <p class="font-mono text-secondary small mb-0">8-Bit Hero // 02:55</p>
+                  </div>
+                </div>
+                <button class="btn-play-circle btn-play-trigger" data-track="Crystal Matrix" data-artist="8-Bit Hero">
+                  <span class="material-symbols-outlined">play_arrow</span>
+                </button>
+              </div>
+              <div class="d-flex align-items-center justify-content-between pt-3 border-top border-secondary-subtle">
+                <span class="badge-synth">CHIPTUNE</span>
+                <div class="rating-star-yellow">
+                  <span class="material-symbols-outlined fill fs-6">star</span>
+                  <span>5.0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4: Glitch Sanctuary -->
+          <div class="col-12 col-md-6 col-lg-4 track-card-item" data-rating="4.7" data-favorite="false">
+            <div class="card-sonora h-100 d-flex flex-column justify-content-between">
+              <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="track-art-box bg-dark border border-secondary-subtle text-primary">
+                    <span class="material-symbols-outlined fs-2">tune</span>
+                  </div>
+                  <div>
+                    <h3 class="font-title fs-5 text-white mb-0">Glitch Sanctuary</h3>
+                    <p class="font-mono text-secondary small mb-0">Null Pointer // 03:15</p>
+                  </div>
+                </div>
+                <button class="btn-play-circle btn-play-trigger" data-track="Glitch Sanctuary" data-artist="Null Pointer">
+                  <span class="material-symbols-outlined">play_arrow</span>
+                </button>
+              </div>
+              <div class="d-flex align-items-center justify-content-between pt-3 border-top border-secondary-subtle">
+                <span class="badge-synth">CYBERPUNK</span>
+                <div class="rating-star-yellow">
+                  <span class="material-symbols-outlined fill fs-6">star</span>
+                  <span>4.7</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5: Chrono Drift -->
+          <div class="col-12 col-md-6 col-lg-4 track-card-item" data-rating="5.0" data-favorite="true">
+            <div class="card-sonora h-100 d-flex flex-column justify-content-between">
+              <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="track-art-box bg-dark border border-secondary-subtle text-primary">
+                    <span class="material-symbols-outlined fs-2">waves</span>
+                  </div>
+                  <div>
+                    <h3 class="font-title fs-5 text-white mb-0">Chrono Drift</h3>
+                    <p class="font-mono text-secondary small mb-0">Aura Wave // 05:10</p>
+                  </div>
+                </div>
+                <button class="btn-play-circle btn-play-trigger" data-track="Chrono Drift" data-artist="Aura Wave">
+                  <span class="material-symbols-outlined">play_arrow</span>
+                </button>
+              </div>
+              <div class="d-flex align-items-center justify-content-between pt-3 border-top border-secondary-subtle">
+                <span class="badge-synth">AMBIENT</span>
+                <div class="rating-star-yellow">
+                  <span class="material-symbols-outlined fill fs-6">star</span>
+                  <span>5.0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6: Deep Sea Matrix -->
+          <div class="col-12 col-md-6 col-lg-4 track-card-item" data-rating="4.8" data-favorite="false">
+            <div class="card-sonora h-100 d-flex flex-column justify-content-between">
+              <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="track-art-box bg-dark border border-secondary-subtle text-primary">
+                    <span class="material-symbols-outlined fs-2">headphones</span>
+                  </div>
+                  <div>
+                    <h3 class="font-title fs-5 text-white mb-0">Deep Sea Matrix</h3>
+                    <p class="font-mono text-secondary small mb-0">Sub Mod // 03:50</p>
+                  </div>
+                </div>
+                <button class="btn-play-circle btn-play-trigger" data-track="Deep Sea Matrix" data-artist="Sub Mod">
+                  <span class="material-symbols-outlined">play_arrow</span>
+                </button>
+              </div>
+              <div class="d-flex align-items-center justify-content-between pt-3 border-top border-secondary-subtle">
+                <span class="badge-synth">LO-FI</span>
+                <div class="rating-star-yellow">
+                  <span class="material-symbols-outlined fill fs-6">star</span>
+                  <span>4.8</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <footer class="sonora-footer font-mono">
+        <span>Sonora FM &copy; 2026 // Digital Synth Backlog</span>
+        <span>Audio Engine: DSP 48kHz // Bootstrap 5.3 + Sass</span>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Navigation (Visível apenas em telas menores que lg) -->
+  <nav class="mobile-bottom-nav d-lg-none">
+    <a href="index.html" class="mobile-nav-item active">
+      <span class="material-symbols-outlined fill">star</span>
+      <span>Avaliados</span>
+    </a>
+    <a href="biblioteca.html" class="mobile-nav-item">
+      <span class="material-symbols-outlined">person</span>
+      <span>Perfil</span>
+    </a>
+    <a href="descoberta.html" class="mobile-nav-item">
+      <span class="material-symbols-outlined">explore</span>
+      <span>Descoberta</span>
+    </a>
+  </nav>
+
+  <!-- Modal Bootstrap 5.3: Avaliar Música / Álbum -->
+  <div class="modal fade" id="ratingModal" tabindex="-1" aria-labelledby="ratingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content card-sonora border-primary">
+        <div class="modal-header border-secondary-subtle">
+          <h1 class="modal-title fs-5 font-title text-white" id="ratingModalLabel">Avaliar Faixa // Sonora FM</h1>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form class="needs-validation" novalidate onsubmit="event.preventDefault(); alert('Avaliação salva com sucesso no Sonora FM!'); bootstrap.Modal.getInstance(document.getElementById('ratingModal')).hide();">
+          <div class="modal-body font-mono">
+            <div class="mb-3">
+              <label for="trackTitleInput" class="form-label small text-secondary">Título da Faixa / Música</label>
+              <input type="text" class="form-control form-control-sonora" id="trackTitleInput" placeholder="Ex: Neon Horizon" required>
+            </div>
+            <div class="mb-3">
+              <label for="artistInput" class="form-label small text-secondary">Artista / Produtor</label>
+              <input type="text" class="form-control form-control-sonora" id="artistInput" placeholder="Ex: CyberPulse" required>
+            </div>
+            <div class="mb-3">
+              <label for="ratingSelect" class="form-label small text-secondary">Nota (1 a 5 Estrelas)</label>
+              <select class="form-select form-control-sonora" id="ratingSelect" required>
+                <option value="5" selected>★★★★★ - 5.0 (Obra Prima)</option>
+                <option value="4">★★★★☆ - 4.0 (Excelente)</option>
+                <option value="3">★★★☆☆ - 3.0 (Bom)</option>
+                <option value="2">★★☆☆☆ - 2.0 (Regular)</option>
+                <option value="1">★☆☆☆☆ - 1.0 (Fraco)</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="commentInput" class="form-label small text-secondary">Comentário / Resenha Sonora</label>
+              <textarea class="form-control form-control-sonora" id="commentInput" rows="3" placeholder="Impressões sobre timbre, sintetizadores e produção..."></textarea>
+            </div>
+          </div>
+          <div class="modal-footer border-secondary-subtle">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-sonora-primary">Registrar Avaliação</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle (via NPM) -->
+  <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Main Script -->
+  <script src="js/main.js"></script>
+</body>
+</html>
+

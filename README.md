@@ -18,7 +18,7 @@ O **Sonora FM** é uma aplicação web responsiva projetada para amantes de mús
 
 ## 🛠️ Tecnologias e Dependências
 * **Estruturação:** HTML5 Semântico
-* **Estilização:** Bootstrap
+* **Estilização:** Bootstrap 5.3 + Sass (SCSS)
 * **Lógica / DOM:** JavaScript Vanilla (ES6+)
 * **Bibliotecas JS:** jQuery (com plugin de máscara/interatividade)
 * **API Pública:** API REST do Last.fm (Justificativa:A escolha da API pública do Last.fm justifica-se por oferecer acesso gratuito a um acervo completo de metadados de músicas, álbuns e artistas em formato JSON. Ela permite consultar faixas populares em tempo real, realizar buscas instantâneas e explorar gêneros musicais, viabilizando o consumo assíncrono via fetch/async-await para enriquecer a experiência do Sonora FM e manter o backlog dinâmico sem requerer autenticação complexa (OAuth).)  (`chart.gettoptracks`, `track.search`, `tag.gettoptracks`) 
@@ -27,34 +27,60 @@ O **Sonora FM** é uma aplicação web responsiva projetada para amantes de mús
 ---
 
 ## 🚀 Link para o Site em Produção
-* **GitHub Pages:** [https://github.com/Victorrs11/diaro-musical]
+* **GitHub Pages:** a partir da Entrega 3
 
 ---
 
 ## ⚙️ Instruções de Execução
 
 ### Pré-requisitos
-* Node.js instalado (para execução da API Fake via JSON Server)
-* Navegador web moderno
+* Node.js e NPM instalados
+* Navegador web moderno (extensão **Live Server** no VS Code para execução local)
 
 ### Passos para rodar localmente
 1. **Clonar o repositório:**
    ```bash
-   git clone [https://github.com/seu-usuario/sonora-fm.git](https://github.com/seu-usuario/sonora-fm.git)
-   cd sonora-fm
+   git clone https://github.com/Victorrs11/diaro-musical.git
+   cd diaro-musical
+   ```
+2. **Instalar as dependências:**
+   ```bash
+   npm install
+   ```
+3. **Executar a aplicação:**
+   * Abra a pasta `diaro-musical` no VS Code e inicie o `index.html` com o **Live Server**.
+   * *(Opcional)* Caso edite algum arquivo em `scss/`, recompile o CSS com `npm run build:css`.
+
+---
+
+## 📱 Telas da Aplicação
+
+> Referências visuais (desktop e mobile) catalogadas em [`docs/stitch/images/`](docs/stitch/images/):
+
+| Página | Desktop | Mobile |
+| :--- | :--- | :--- |
+| **Menu Principal / Avaliados** (`index.html`) | [Desktop](docs/stitch/images/01_sonic_fluidity_menu_principal_desktop.jpg) | [Mobile](docs/stitch/images/04_sonic_fluidity_musicas_avaliadas_mobile.jpg) |
+| **Perfil & Biblioteca** (`biblioteca.html`) | [Desktop](docs/stitch/images/02_sonic_fluidity_biblioteca_desktop.jpg) | [Mobile](docs/stitch/images/05_sonic_fluidity_biblioteca_mobile.jpg) |
+| **Descoberta** (`descoberta.html`) | [Desktop](docs/stitch/images/03_sonic_fluidity_descoberta_desktop.jpg) | [Mobile](docs/stitch/images/06_sonic_fluidity_descoberta_mobile.jpg) |
+| **Login** (`login.html`) | [Desktop](docs/stitch/images/08_sonic_fluidity_login_desktop.jpg) | [Mobile](docs/stitch/images/07_sonic_fluidity_login_mobile.jpg) |
+| **Cadastro** (`cadastro.html`) | [Desktop](docs/stitch/images/09_sonora_fm_cadastro_desktop.jpg) | [Mobile](docs/stitch/images/10_sonora_fm_cadastro_mobile.jpg) |
+
+---
+
+## ✅ Checklist de Indicadores
 
 #### RA1 - Utilizar Frameworks CSS para estilização de elementos HTML e criação de layouts responsivos.
 
 - [x] ID 01 - Prototipa interfaces adaptáveis para no mínimo os tamanhos de tela mobile e desktop, usando ferramentas de design tradicionais (Figma, Quant UX ou Sketch) ou IA (Stitch).
-- [ ] ID 02 - Implementa layout responsivo com Framework CSS (Bootstrap, Materialize, Tailwind + DaisyUI) usando Flexbox ou Grid do próprio framework.
-- [ ] ID 03 - Implementa layout responsivo com CSS puro, usando Flexbox ou Grid Layout.
-- [ ] ID 04 - Utiliza componentes prontos de um Framework CSS (ex.: card, button) e componentes JavaScript do framework (ex.: modal, carousel).
-- [ ] ID 05 - Cria layout fluido usando unidades relativas (vw, vh, %, em, rem) no lugar de unidades fixas (px).
-- [ ] ID 06 - Aplica um Design System consistente (cores, tipografia, padrões de componentes) em toda a aplicação.
-- [ ] ID 07 - Utiliza Sass (SCSS) com ou sem framework, aplicando variáveis, mixins e funções para modularizar o código.
-- [ ] ID 08 - Aplica tipografia responsiva (media queries mobile first) ou tipografia fluida (função clamp() + unidades relativas).
-- [ ] ID 09 - Aplica técnicas de responsividade de imagens usando CSS (object-fit, containers com unidades relativas).
-- [ ] ID 10 - Otimiza imagens usando formatos modernos (WebP) e carregamento adaptativo (srcset, picture, ou parâmetros do Cloudinary).
+- [x] ID 02 - Implementa layout responsivo com Framework CSS (Bootstrap, Materialize, Tailwind + DaisyUI) usando Flexbox ou Grid do próprio framework.
+- [x] ID 03 - Implementa layout responsivo com CSS puro, usando Flexbox ou Grid Layout.
+- [x] ID 04 - Utiliza componentes prontos de um Framework CSS (ex.: card, button) e componentes JavaScript do framework (ex.: modal, carousel).
+- [x] ID 05 - Cria layout fluido usando unidades relativas (vw, vh, %, em, rem) no lugar de unidades fixas (px).
+- [x] ID 06 - Aplica um Design System consistente (cores, tipografia, padrões de componentes) em toda a aplicação.
+- [x] ID 07 - Utiliza Sass (SCSS) com ou sem framework, aplicando variáveis, mixins e funções para modularizar o código.
+- [x] ID 08 - Aplica tipografia responsiva (media queries mobile first) ou tipografia fluida (função clamp() + unidades relativas).
+- [x] ID 09 - Aplica técnicas de responsividade de imagens usando CSS (object-fit, containers com unidades relativas).
+- [x] ID 10 - Otimiza imagens usando formatos modernos (WebP) e carregamento adaptativo (srcset, picture, ou parâmetros do Cloudinary).
 
 #### RA2 - Realizar tratamento de formulários e aplicar validações customizadas no lado cliente.
 
@@ -67,7 +93,7 @@ O **Sonora FM** é uma aplicação web responsiva projetada para amantes de mús
 
 - [x] ID 15 - Configura ambiente com Node.js e NPM para gerenciamento de pacotes e dependências.
 - [x] ID 16 - Utiliza boas práticas de versionamento no Git/GitHub (branch main ou branches específicos, uso de .gitignore).
-- [x] ID 17 - Mantém um README.md padronizado, conforme template da disciplina, com checklist preenchido.
+- [ ] ID 17 - Mantém um README.md padronizado, conforme template da disciplina, com checklist preenchido.
 - [ ] ID 18 - Organiza arquivos do projeto de forma modular, seguindo padrão de exemplo fornecido.
 - [ ] ID 19 - Configura linters e formatadores (ESLint, Prettier) para manter qualidade e padronização do código.
 
