@@ -588,13 +588,79 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  async function explorarPorGenero(rotulo, consultaGenero) {
+    const gradeRecs = document.getElementById('gradeRecomendacoes');
+    const textoMotivo = document.getElementById('motivoRecomendacoes');
+
+    if (consultaGenero === 'para-voce') {
+      await carregarRecomendacoes();
+      return;
+    }
+
+    if (!carregarPerfilLocal()) {
+      if (textoMotivo) {
+        textoMotivo.textContent =
+          'Faça login ou crie uma conta no Sonora FM antes de explorar gêneros no Spotify.';
+      }
+      exibirAvisoGlobal(
+        'Faça login ou crie uma conta no Sonora FM antes de conectar e explorar gêneros no Spotify.',
+        'warning',
+        'areaFeedbackSpotify'
+      );
+      return;
+    }
+
+    if (!SpotifyService.estaConectado()) {
+      if (textoMotivo) {
+        textoMotivo.textContent = `Conecte sua conta Spotify para explorar músicas de ${rotulo}.`;
+      }
+      exibirAvisoGlobal(
+        `Conecte sua conta Spotify para explorar músicas de "${rotulo}".`,
+        'warning',
+        'areaFeedbackSpotify'
+      );
+      return;
+    }
+
+    if (textoMotivo) {
+      textoMotivo.textContent = `Carregando músicas de ${rotulo} no Spotify...`;
+    }
+
+    try {
+      let dados = await SpotifyService.buscarCatalogo(`genre:"${consultaGenero}"`, 'track', 9);
+      let faixas = (dados && dados.tracks && dados.tracks.items) || [];
+
+      if (faixas.length === 0) {
+        dados = await SpotifyService.buscarCatalogo(consultaGenero, 'track', 9);
+        faixas = (dados && dados.tracks && dados.tracks.items) || [];
+      }
+
+      if (textoMotivo) {
+        textoMotivo.textContent = `Explorando gênero: ${rotulo} (${faixas.length} faixas do Spotify)`;
+      }
+
+      if (faixas.length === 0) {
+        if (gradeRecs) {
+          gradeRecs.innerHTML =
+            '<div class="col-12"><article class="card-sonora font-mono small text-secondary text-center">Nenhuma faixa encontrada para este gênero.</article></div>';
+        }
+        return;
+      }
+
+      renderizarGradeRecomendacoes(faixas);
+    } catch (erro) {
+      if (textoMotivo) textoMotivo.textContent = erro.message;
+      exibirAvisoGlobal(erro.message, 'danger', 'areaFeedbackSpotify');
+    }
+  }
+
   botoesGenero.forEach((botao) => {
     botao.addEventListener('click', () => {
       botoesGenero.forEach((b) => b.classList.remove('active'));
       botao.classList.add('active');
-      const genero = botao.textContent.trim();
-      if (campoBusca) campoBusca.value = genero;
-      buscarNoSpotify(genero);
+      const rotulo = botao.textContent.trim();
+      const consultaGenero = botao.getAttribute('data-genero') || rotulo.toLowerCase();
+      explorarPorGenero(rotulo, consultaGenero);
     });
   });
 
