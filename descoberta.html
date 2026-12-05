@@ -3,172 +3,163 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sonora FM - Descoberta // New Discoveries & Audio Deck</title>
+  <title>Sonora FM - Descoberta</title>
 
-  <!-- Google Fonts: Outfit, JetBrains Mono, Comfortaa -->
+  <!-- Fontes do Design System -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Google Material Symbols Outlined -->
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet">
 
-  <!-- Sonora FM: Bootstrap 5.3 customizado via Sass + Design System Digital Synth -->
+  <!-- CSS compilado via Sass -->
   <link rel="stylesheet" href="css/main.css">
 </head>
 <body class="grid-bg">
 
-  <!-- Mobile Top App Bar -->
-  <header class="d-lg-none d-flex justify-content-between items-center px-3 py-3 border-bottom border-secondary-subtle bg-dark fixed-top z-3">
-    <div class="d-flex align-items-center gap-2">
+  <!-- Barra Superior Mobile -->
+  <header class="d-lg-none d-flex justify-content-between align-items-center px-3 py-3 border-bottom border-secondary-subtle bg-dark fixed-top z-3">
+    <section class="d-flex align-items-center gap-2">
       <span class="status-dot-primary"></span>
       <span class="font-title fs-5 text-white fw-bold">Sonora FM</span>
-    </div>
-    <div class="d-flex align-items-center gap-3 text-secondary">
+    </section>
+    <nav class="d-flex align-items-center gap-3 text-secondary" aria-label="Acesso rápido mobile">
       <span class="material-symbols-outlined text-primary fill">signal_cellular_4_bar</span>
-      <span class="material-symbols-outlined text-primary fill">battery_full</span>
-      <a href="login.html" class="text-decoration-none text-white">
+      <a href="login.html" class="text-decoration-none text-white" aria-label="Entrar na conta">
         <span class="material-symbols-outlined">account_circle</span>
       </a>
-    </div>
+    </nav>
   </header>
 
-  <!-- Sidebar Lateral Fixa (Desktop) -->
+  <!-- Barra Lateral Desktop -->
   <aside class="sidebar-sonora">
-    <div class="px-3 mb-4">
+    <header class="px-3 mb-4">
       <h1 class="font-title fs-4 text-white fw-bold tracking-tight mb-1 d-flex align-items-center gap-2">
         <span class="brand-logo-dot"></span>
         Sonora FM
       </h1>
-      <div class="d-flex align-items-center gap-2 text-secondary font-mono small">
+      <p class="d-flex align-items-center gap-2 text-secondary font-mono small mb-0">
         <span class="spinner-grow spinner-grow-sm text-primary" role="status"></span>
-        Connected // DSP 48kHz
-      </div>
-    </div>
+        <span>Connected // Discovery</span>
+      </p>
+    </header>
 
-    <!-- Navegação Principal -->
-    <nav class="nav flex-column mb-auto">
+    <nav class="nav flex-column mb-auto" aria-label="Navegação principal">
       <a href="index.html" class="nav-pill-sonora">
-        <div class="icon-box">
+        <span class="icon-box">
           <span class="material-symbols-outlined">star</span>
-        </div>
+        </span>
         <span>Avaliados</span>
       </a>
       <a href="biblioteca.html" class="nav-pill-sonora">
-        <div class="icon-box">
+        <span class="icon-box">
           <span class="material-symbols-outlined">person</span>
-        </div>
-        <span>Perfil & Biblioteca</span>
+        </span>
+        <span>Perfil &amp; Biblioteca</span>
       </a>
       <a href="descoberta.html" class="nav-pill-sonora active">
-        <div class="icon-box">
+        <span class="icon-box">
           <span class="material-symbols-outlined fill">explore</span>
-        </div>
+        </span>
         <span>Descoberta</span>
       </a>
     </nav>
 
-    <!-- Conexão Spotify -->
-    <div class="mb-3">
-      <button type="button" id="sidebarSpotifyConnectBtn" data-spotify-login class="btn btn-sm btn-sonora-primary w-100 d-flex align-items-center justify-content-center gap-2 font-mono">
+    <section class="mb-3" aria-label="Conexão Spotify">
+      <button type="button" id="btnConectarSpotify" data-conectar-spotify class="btn btn-sm btn-sonora-primary w-100 d-none align-items-center justify-content-center gap-2 font-mono">
         <span class="material-symbols-outlined fs-6">graphic_eq</span>
         <span>Conectar Spotify</span>
       </button>
-      <button type="button" id="sidebarSpotifyLogoutBtn" data-spotify-logout class="btn btn-sm btn-outline-secondary w-100 d-none align-items-center justify-content-center gap-2 font-mono">
+      <button type="button" id="btnDesconectarSpotify" data-desconectar-spotify class="btn btn-sm btn-outline-secondary w-100 d-none align-items-center justify-content-center gap-2 font-mono">
         <span class="material-symbols-outlined fs-6">link_off</span>
         <span>Desconectar Spotify</span>
       </button>
-    </div>
+    </section>
 
-    <!-- Perfil do Usuário na Sidebar -->
-    <div class="d-flex align-items-center gap-3 pt-3 border-top border-secondary-subtle">
-      <img id="sidebarUserAvatar" src="assets/img/avatar-alex-400w.webp" srcset="assets/img/avatar-alex-400w.webp 400w, assets/img/avatar-alex-800w.webp 800w" sizes="2.5rem" alt="Avatar do usuário" class="sidebar-avatar-img" width="40" height="40">
-      <div class="d-flex flex-column min-w-0">
-        <span id="sidebarUserName" class="font-title text-white fw-bold small text-truncate">Visitante</span>
-        <span id="sidebarUserHandle" class="font-mono text-secondary text-truncate" style="font-size: 0.6875rem;">Crie sua conta</span>
-      </div>
-      <a id="sidebarAccountAction" href="login.html" class="ms-auto text-secondary hover-text-white" data-bs-toggle="tooltip" data-bs-placement="top" title="Entrar / Sair">
+    <footer class="d-flex align-items-center gap-3 pt-3 border-top border-secondary-subtle">
+      <img id="barraFotoUsuario" src="assets/img/avatar-alex-400w.webp" srcset="assets/img/avatar-alex-400w.webp 400w, assets/img/avatar-alex-800w.webp 800w" sizes="2.5rem" alt="Avatar do usuário" class="sidebar-avatar-img" width="40" height="40">
+      <section class="d-flex flex-column min-w-0">
+        <span id="barraNomeUsuario" class="font-title text-white fw-bold small text-truncate">Visitante</span>
+        <span id="barraEmailUsuario" class="font-mono text-secondary text-truncate" style="font-size: 0.6875rem;">Faça login para conectar</span>
+      </section>
+      <a id="barraAcaoConta" href="login.html" class="ms-auto text-secondary hover-text-white" data-bs-toggle="tooltip" data-bs-placement="top" title="Entrar ou sair">
         <span class="material-symbols-outlined fs-5">logout</span>
       </a>
-    </div>
+    </footer>
   </aside>
 
   <!-- Conteúdo Principal -->
   <main class="main-content-layout pt-lg-4 pt-5">
-    <div class="container-fluid px-0">
+    <section class="container-fluid px-0">
 
-      <!-- Barra de Busca Instantânea Sonora FM (Spotify Web API) -->
-      <section class="card-sonora p-3 mb-4" style="background-color: var(--sf-surface-container-low);">
-        <form id="discoverySearchForm" class="d-flex flex-wrap flex-sm-nowrap align-items-center gap-2">
+      <!-- Barra de Busca na Spotify Web API -->
+      <article class="card-sonora p-3 mb-4" style="background-color: var(--sf-surface-container-low);">
+        <form id="formBuscaDescoberta" class="d-flex flex-wrap flex-sm-nowrap align-items-center gap-2">
           <span class="material-symbols-outlined text-secondary fs-4 d-none d-sm-inline">search</span>
-          <input type="search" class="form-control form-control-sonora border-0 bg-transparent py-1 text-white font-mono" id="discoverySearchInput" placeholder="Buscar música, álbum ou artista no Spotify..." style="box-shadow: none;" required>
+          <input type="search" class="form-control form-control-sonora border-0 bg-transparent py-1 text-white font-mono" id="campoBuscaDescoberta" placeholder="Buscar música, álbum ou artista no Spotify..." style="box-shadow: none;" required>
           <span class="spotify-attribution-pill d-none d-lg-inline-flex">SPOTIFY WEB API</span>
           <button type="submit" class="btn btn-sm btn-sonora-primary px-3">Buscar</button>
         </form>
-      </section>
+      </article>
 
-      <!-- Feedback e Avisos da Spotify Web API -->
-      <div id="spotifyFeedbackArea"></div>
+      <!-- Avisos e Feedback da API -->
+      <section id="areaFeedbackSpotify" aria-live="polite"></section>
 
-      <!-- Resultados em Tempo Real da Spotify Web API -->
-      <section id="spotifyResultsSection" class="mb-5 d-none">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-          <div>
+      <!-- Resultados da Busca -->
+      <section id="secaoResultadosSpotify" class="mb-5 d-none" aria-label="Resultados no Spotify">
+        <header class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <section>
             <h2 class="font-title sonora-section-title text-white mb-0 d-flex align-items-center gap-2">
               <span class="material-symbols-outlined text-primary">travel_explore</span>
               Resultados no Spotify
             </h2>
-            <p id="spotifySearchQueryLabel" class="font-mono text-secondary small mb-0"></p>
-          </div>
+            <p id="resumoBuscaSpotify" class="font-mono text-secondary small mb-0"></p>
+          </section>
           <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="spotify-attribution-pill">
             Dados fornecidos por Spotify ↗
           </a>
-        </div>
+        </header>
 
-        <h3 class="font-label text-secondary small text-uppercase mb-3">Faixas (Capas, Artistas &amp; Biblioteca)</h3>
-        <div id="spotifyTracksGrid" class="row g-3 mb-4"></div>
+        <h3 class="font-label text-secondary small text-uppercase mb-3">Faixas</h3>
+        <div id="gradeFaixasSpotify" class="row g-3 mb-4"></div>
 
         <h3 class="font-label text-secondary small text-uppercase mb-3">Álbuns</h3>
-        <div id="spotifyAlbumsGrid" class="row g-3"></div>
+        <div id="gradeAlbunsSpotify" class="row g-3"></div>
       </section>
 
-      <!-- Hero Deck: Destaque Personalizado via Spotify Web API -->
-      <section class="glass-panel p-4 p-md-5 mb-5 position-relative overflow-hidden">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+      <!-- Destaque Personalizado via Spotify -->
+      <article class="glass-panel p-4 p-md-5 mb-5 position-relative overflow-hidden">
+        <header class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
           <h2 class="font-title fs-4 text-white fw-bold mb-0 d-flex align-items-center gap-2">
             <span class="material-symbols-outlined fill text-warning">auto_awesome</span>
             Destaque Moldado para Você // Spotify
           </h2>
           <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="spotify-attribution-pill">SPOTIFY WEB API ↗</a>
-        </div>
+        </header>
 
-        <!-- Layout do Deck com CSS Grid Puro (.sonora-discovery-deck) -->
-        <div id="heroDiscoveryDeck" class="sonora-discovery-deck">
-          <div class="text-center">
-            <div class="discovery-art-box">
-              <picture>
-                <source type="image/webp" srcset="assets/img/album-neon-horizons-400w.webp 400w, assets/img/album-neon-horizons-800w.webp 800w" sizes="(max-width: 767px) 70vw, 14rem">
-                <img src="assets/img/album-neon-horizons-400w.webp" alt="Capa ilustrativa Sonora FM">
-              </picture>
-            </div>
-          </div>
-          <div>
-            <h3 class="font-title sonora-hero-title text-white fw-bold mb-2">Conecte o Spotify</h3>
+        <section id="destaqueDescoberta" class="sonora-discovery-deck">
+          <figure class="discovery-art-box mb-0">
+            <picture>
+              <source type="image/webp" srcset="assets/img/album-neon-horizons-400w.webp 400w, assets/img/album-neon-horizons-800w.webp 800w" sizes="(max-width: 767px) 70vw, 14rem">
+              <img src="assets/img/album-neon-horizons-400w.webp" alt="Capa ilustrativa Sonora FM">
+            </picture>
+          </figure>
+          <section>
+            <h3 class="font-title sonora-hero-title text-white fw-bold mb-2">Entre para descobrir</h3>
             <p class="font-mono text-secondary sonora-lead-text mb-3">
-              Conecte sua conta Spotify para exibir músicas reais e recomendações que evoluem conforme você cadastra e avalia novas faixas.
+              Faça login no Sonora FM e conecte o Spotify para receber recomendações reais moldadas ao seu histórico musical.
             </p>
-            <button type="button" data-spotify-login class="btn btn-sonora-primary btn-sm">Conectar Spotify</button>
-          </div>
-        </div>
-      </section>
+            <a href="login.html" class="btn btn-sonora-primary btn-sm">Entrar na conta</a>
+          </section>
+        </section>
+      </article>
 
-      <!-- Seção de Gêneros & Tags Musicais (CSS Grid Puro: .sonora-genre-grid) -->
-      <section class="mb-4">
+      <!-- Explorar por Gêneros (CSS Grid Puro) -->
+      <section class="mb-4" aria-label="Explorar por gêneros">
         <h3 class="font-title sonora-section-title text-white mb-3 d-flex align-items-center gap-2">
           <span class="material-symbols-outlined text-primary">label</span>
           Explorar por Gêneros no Spotify
         </h3>
-        <div class="sonora-genre-grid">
+        <nav class="sonora-genre-grid" aria-label="Gêneros musicais">
           <button type="button" class="btn btn-sonora-pill active">Synthwave</button>
           <button type="button" class="btn btn-sonora-pill">Pop</button>
           <button type="button" class="btn btn-sonora-pill">Rock</button>
@@ -177,34 +168,34 @@
           <button type="button" class="btn btn-sonora-pill">Indie</button>
           <button type="button" class="btn btn-sonora-pill">MPB</button>
           <button type="button" class="btn btn-sonora-pill">Eletrônica</button>
-        </div>
+        </nav>
       </section>
 
-      <!-- Recomendações Personalizadas do Spotify -->
-      <section class="mb-4">
-        <div class="mb-3">
+      <!-- Recomendações Personalizadas -->
+      <section class="mb-4" aria-label="Recomendações personalizadas">
+        <header class="mb-3">
           <h3 class="font-title fs-5 text-white mb-1 d-flex align-items-center gap-2">
             <span class="material-symbols-outlined text-warning">trending_up</span>
             Recomendações para Você (Spotify)
           </h3>
-          <p id="recommendationsReasonLabel" class="font-mono text-secondary small mb-0">
+          <p id="motivoRecomendacoes" class="font-mono text-secondary small mb-0">
             Conecte sua conta Spotify para carregar recomendações dinâmicas.
           </p>
-        </div>
+        </header>
 
-        <div id="spotifyRecommendationsGrid" class="row g-4"></div>
+        <div id="gradeRecomendacoes" class="row g-4"></div>
       </section>
 
       <footer class="sonora-footer font-mono">
-        <span>Sonora FM &copy; 2026 // Discovery Deck</span>
+        <span>Sonora FM &copy; 2026 // Descoberta</span>
         <span>CSS Grid + Flexbox // Bootstrap 5.3 + Sass</span>
       </footer>
 
-    </div>
+    </section>
   </main>
 
-  <!-- Mobile Bottom Navigation -->
-  <nav class="mobile-bottom-nav d-lg-none">
+  <!-- Navegação Inferior Mobile -->
+  <nav class="mobile-bottom-nav d-lg-none" aria-label="Navegação mobile">
     <a href="index.html" class="mobile-nav-item">
       <span class="material-symbols-outlined">star</span>
       <span>Avaliados</span>
@@ -219,20 +210,20 @@
     </a>
   </nav>
 
-  <!-- Modal: Avaliar música/álbum a partir da Descoberta -->
-  <div class="modal fade" id="discoveryRateModal" tabindex="-1" aria-labelledby="discoveryRateModalLabel" aria-hidden="true">
+  <!-- Modal: Avaliar música ou álbum -->
+  <section class="modal fade" id="modalAvaliacaoDescoberta" tabindex="-1" aria-labelledby="tituloModalDescoberta" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content card-sonora border-primary">
-        <div class="modal-header border-secondary-subtle">
-          <h2 class="modal-title fs-5 font-title text-white" id="discoveryRateModalLabel">Avaliar &amp; Salvar na Biblioteca</h2>
+      <article class="modal-content card-sonora border-primary">
+        <header class="modal-header border-secondary-subtle">
+          <h2 class="modal-title fs-5 font-title text-white" id="tituloModalDescoberta">Avaliar &amp; Salvar na Biblioteca</h2>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
-        </div>
-        <form id="discoveryRateForm">
-          <div class="modal-body font-mono">
-            <p id="discoveryRateItemLabel" class="text-primary small fw-bold mb-3"></p>
+        </header>
+        <form id="formAvaliacaoDescoberta" class="needs-validation" novalidate>
+          <section class="modal-body font-mono">
+            <p id="descobertaTituloItem" class="text-primary small fw-bold mb-3"></p>
             <div class="mb-3">
-              <label for="discoveryRateNota" class="form-label small text-secondary">Nota (1 a 5)</label>
-              <select id="discoveryRateNota" class="form-select form-control-sonora" required>
+              <label for="descobertaNota" class="form-label small text-secondary">Nota (1 a 5)</label>
+              <select id="descobertaNota" class="form-select form-control-sonora" required>
                 <option value="5" selected>★★★★★ - 5.0</option>
                 <option value="4">★★★★☆ - 4.0</option>
                 <option value="3">★★★☆☆ - 3.0</option>
@@ -241,42 +232,34 @@
               </select>
             </div>
             <div class="mb-3">
-              <label for="discoveryRateGenero" class="form-label small text-secondary">Gênero</label>
-              <select id="discoveryRateGenero" class="form-select form-control-sonora" required>
-                <option value="SYNTHWAVE">Synthwave</option>
-                <option value="POP">Pop</option>
-                <option value="ROCK">Rock</option>
-                <option value="HIP-HOP">Hip-Hop</option>
-                <option value="ELETRÔNICA">Eletrônica</option>
-                <option value="LO-FI">Lo-Fi</option>
-                <option value="INDIE">Indie</option>
-                <option value="MPB">MPB</option>
-              </select>
+              <label for="descobertaDataEscuta" class="form-label small text-secondary">Data em que ouviu (DD/MM/AAAA)</label>
+              <input type="text" id="descobertaDataEscuta" class="form-control form-control-sonora" placeholder="Ex: 05/12/2026" required>
+              <div class="invalid-feedback font-mono small">Informe uma data válida no formato DD/MM/AAAA.</div>
             </div>
             <div class="mb-3">
-              <label for="discoveryRateComment" class="form-label small text-secondary">Comentário</label>
-              <textarea id="discoveryRateComment" class="form-control form-control-sonora" rows="3"></textarea>
+              <label for="descobertaComentario" class="form-label small text-secondary">Comentário</label>
+              <textarea id="descobertaComentario" class="form-control form-control-sonora" rows="3"></textarea>
             </div>
             <div class="form-check small">
-              <input id="discoveryRateFav" class="form-check-input" type="checkbox">
-              <label class="form-check-label text-secondary" for="discoveryRateFav">Marcar como favorita</label>
+              <input id="descobertaFavorita" class="form-check-input" type="checkbox">
+              <label class="form-check-label text-secondary" for="descobertaFavorita">Marcar como favorita</label>
             </div>
-          </div>
-          <div class="modal-footer border-secondary-subtle">
+          </section>
+          <footer class="modal-footer border-secondary-subtle">
             <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
             <button type="submit" class="btn btn-sonora-primary">Salvar Avaliação</button>
-          </div>
+          </footer>
         </form>
-      </div>
+      </article>
     </div>
-  </div>
+  </section>
 
-  <!-- Bibliotecas via CDN (compatível com GitHub Pages) -->
+  <!-- Bibliotecas via CDN -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
   <!-- Módulos da Aplicação -->
   <script type="module" src="js/main.js"></script>
   <script type="module" src="js/pages/descoberta.page.js"></script>
 </body>
 </html>
-

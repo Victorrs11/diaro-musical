@@ -8,47 +8,47 @@ import { REGEX_EMAIL, validarComRegex } from '../util/validators.util.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   const $ = window.jQuery;
-  const form = document.getElementById('loginForm');
-  const emailInput = document.getElementById('usernameInput');
-  const passwordInput = document.getElementById('passwordInput');
+  const formulario = document.getElementById('formLogin');
+  const campoEmail = document.getElementById('loginEmail');
+  const campoSenha = document.getElementById('loginSenha');
 
-  if (!form) return;
+  if (!formulario) return;
 
-  function showLoginFeedback(message, type) {
+  function exibirMensagem(texto, tipo) {
     if ($) {
-      $('#loginFeedback')
+      $('#avisoLogin')
         .stop(true, true)
         .hide()
         .html('')
-        .append($('<div>').addClass(`alert alert-${type} font-mono small mb-3`).text(message))
+        .append($('<div>').addClass(`alert alert-${tipo} font-mono small mb-3`).text(texto))
         .fadeIn(250);
     }
   }
 
-  emailInput.addEventListener('input', () => {
-    validarComRegex(emailInput, REGEX_EMAIL, 'Informe um e-mail válido.');
+  campoEmail.addEventListener('input', () => {
+    validarComRegex(campoEmail, REGEX_EMAIL, 'Informe um e-mail válido.');
   });
 
-  $(form).on('submit', async (event) => {
-    event.preventDefault();
-    event.stopPropagation();
+  $(formulario).on('submit', async (evento) => {
+    evento.preventDefault();
+    evento.stopPropagation();
 
-    const emailOk = validarComRegex(emailInput, REGEX_EMAIL, 'Informe um e-mail válido.');
-    form.classList.add('was-validated');
+    const emailOk = validarComRegex(campoEmail, REGEX_EMAIL, 'Informe um e-mail válido.');
+    formulario.classList.add('was-validated');
 
-    if (!emailOk || !form.checkValidity()) {
-      showLoginFeedback('Preencha seu e-mail e senha corretamente.', 'danger');
+    if (!emailOk || !formulario.checkValidity()) {
+      exibirMensagem('Preencha seu e-mail e senha corretamente.', 'danger');
       return;
     }
 
-    const email = emailInput.value.trim().toLowerCase();
-    const senha = passwordInput.value;
+    const email = campoEmail.value.trim().toLowerCase();
+    const senha = campoSenha.value;
 
     try {
       const usuarios = await buscarUsuarioPorEmail(email);
       if (!Array.isArray(usuarios) || usuarios.length === 0) {
-        showLoginFeedback(
-          'Nenhuma conta encontrada com este e-mail. Crie uma conta do zero em "Criar conta".',
+        exibirMensagem(
+          'Nenhuma conta encontrada com este e-mail. Crie uma conta em "Criar conta".',
           'warning'
         );
         return;
@@ -56,19 +56,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const usuario = usuarios[0];
       if (usuario.senha !== senha) {
-        showLoginFeedback('Senha incorreta. Tente novamente.', 'danger');
+        exibirMensagem('Senha incorreta. Tente novamente.', 'danger');
         return;
       }
 
-      // ID 14: Persiste o usuário autenticado no Web Storage
       salvarPerfilLocal(usuario);
-      showLoginFeedback(`Bem-vindo de volta, ${usuario.nome}! Redirecionando...`, 'success');
-
-      setTimeout(() => {
-        window.location.assign('index.html');
-      }, 700);
-    } catch (err) {
-      showLoginFeedback(err.message, 'danger');
+      exibirMensagem(`Bem-vindo de volta, ${usuario.nome}! Redirecionando...`, 'success');
+      window.location.assign('index.html');
+    } catch (erro) {
+      exibirMensagem(erro.message, 'danger');
     }
   });
 });

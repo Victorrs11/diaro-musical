@@ -3,162 +3,158 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sonora FM - Músicas Avaliadas // Menu Principal</title>
+  <title>Sonora FM - Músicas Avaliadas</title>
 
-  <!-- Google Fonts: Outfit, JetBrains Mono, Comfortaa -->
+  <!-- Fontes do Design System (Outfit, JetBrains Mono, Comfortaa) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Google Material Symbols Outlined -->
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet">
 
-  <!-- Sonora FM: Bootstrap 5.3 customizado via Sass + Design System Digital Synth -->
+  <!-- CSS compilado via Sass (Bootstrap 5.3 + Tema Digital Synth) -->
   <link rel="stylesheet" href="css/main.css">
 </head>
 <body class="grid-bg">
 
-  <!-- Mobile Top App Bar (Visível apenas em telas menores que lg) -->
-  <header class="d-lg-none d-flex justify-content-between items-center px-3 py-3 border-bottom border-secondary-subtle bg-dark fixed-top z-3">
-    <div class="d-flex align-items-center gap-2">
+  <!-- Barra Superior Mobile -->
+  <header class="d-lg-none d-flex justify-content-between align-items-center px-3 py-3 border-bottom border-secondary-subtle bg-dark fixed-top z-3">
+    <section class="d-flex align-items-center gap-2">
       <span class="status-dot-primary"></span>
       <span class="font-title fs-5 text-white fw-bold">Sonora FM</span>
-    </div>
-    <div class="d-flex align-items-center gap-3 text-secondary">
+    </section>
+    <nav class="d-flex align-items-center gap-3 text-secondary" aria-label="Acesso rápido mobile">
       <span class="material-symbols-outlined text-primary fill">signal_cellular_4_bar</span>
-      <span class="material-symbols-outlined text-primary fill">battery_full</span>
-      <a href="login.html" class="text-decoration-none text-white">
+      <a href="login.html" class="text-decoration-none text-white" aria-label="Entrar na conta">
         <span class="material-symbols-outlined">account_circle</span>
       </a>
-    </div>
+    </nav>
   </header>
 
-  <!-- Sidebar Lateral Fixa (Desktop) -->
+  <!-- Barra Lateral Desktop -->
   <aside class="sidebar-sonora">
-    <div class="px-3 mb-4">
+    <header class="px-3 mb-4">
       <h1 class="font-title fs-4 text-white fw-bold tracking-tight mb-1 d-flex align-items-center gap-2">
         <span class="brand-logo-dot"></span>
         Sonora FM
       </h1>
-      <div class="d-flex align-items-center gap-2 text-secondary font-mono small">
+      <p class="d-flex align-items-center gap-2 text-secondary font-mono small mb-0">
         <span class="spinner-grow spinner-grow-sm text-primary" role="status"></span>
-        Connected // DSP 48kHz
-      </div>
-    </div>
+        <span>Connected // DSP 48kHz</span>
+      </p>
+    </header>
 
-    <!-- Navegação Principal -->
-    <nav class="nav flex-column mb-auto">
+    <nav class="nav flex-column mb-auto" aria-label="Navegação principal">
       <a href="index.html" class="nav-pill-sonora active">
-        <div class="icon-box">
+        <span class="icon-box">
           <span class="material-symbols-outlined fill">star</span>
-        </div>
+        </span>
         <span>Avaliados</span>
       </a>
       <a href="biblioteca.html" class="nav-pill-sonora">
-        <div class="icon-box">
+        <span class="icon-box">
           <span class="material-symbols-outlined">person</span>
-        </div>
-        <span>Perfil & Biblioteca</span>
+        </span>
+        <span>Perfil &amp; Biblioteca</span>
       </a>
       <a href="descoberta.html" class="nav-pill-sonora">
-        <div class="icon-box">
+        <span class="icon-box">
           <span class="material-symbols-outlined">explore</span>
-        </div>
+        </span>
         <span>Descoberta</span>
       </a>
     </nav>
 
-    <!-- Conexão Spotify -->
-    <div class="mb-3">
-      <button type="button" id="sidebarSpotifyConnectBtn" data-spotify-login class="btn btn-sm btn-sonora-primary w-100 d-flex align-items-center justify-content-center gap-2 font-mono">
+    <!-- Conexão com Spotify (visível apenas quando logado) -->
+    <section class="mb-3" aria-label="Conexão Spotify">
+      <button type="button" id="btnConectarSpotify" data-conectar-spotify class="btn btn-sm btn-sonora-primary w-100 d-none align-items-center justify-content-center gap-2 font-mono">
         <span class="material-symbols-outlined fs-6">graphic_eq</span>
         <span>Conectar Spotify</span>
       </button>
-      <button type="button" id="sidebarSpotifyLogoutBtn" data-spotify-logout class="btn btn-sm btn-outline-secondary w-100 d-none align-items-center justify-content-center gap-2 font-mono">
+      <button type="button" id="btnDesconectarSpotify" data-desconectar-spotify class="btn btn-sm btn-outline-secondary w-100 d-none align-items-center justify-content-center gap-2 font-mono">
         <span class="material-symbols-outlined fs-6">link_off</span>
         <span>Desconectar Spotify</span>
       </button>
-    </div>
+    </section>
 
-    <!-- Perfil do Usuário na Sidebar -->
-    <div class="d-flex align-items-center gap-3 pt-3 border-top border-secondary-subtle">
-      <img id="sidebarUserAvatar" src="assets/img/avatar-alex-400w.webp" srcset="assets/img/avatar-alex-400w.webp 400w, assets/img/avatar-alex-800w.webp 800w" sizes="2.5rem" alt="Avatar do usuário" class="sidebar-avatar-img" width="40" height="40">
-      <div class="d-flex flex-column min-w-0">
-        <span id="sidebarUserName" class="font-title text-white fw-bold small text-truncate">Visitante</span>
-        <span id="sidebarUserHandle" class="font-mono text-secondary text-truncate" style="font-size: 0.6875rem;">Crie sua conta</span>
-      </div>
-      <a id="sidebarAccountAction" href="login.html" class="ms-auto text-secondary hover-text-white" data-bs-toggle="tooltip" data-bs-placement="top" title="Entrar / Sair">
+    <!-- Conta Ativa na Barra Lateral -->
+    <footer class="d-flex align-items-center gap-3 pt-3 border-top border-secondary-subtle">
+      <img id="barraFotoUsuario" src="assets/img/avatar-alex-400w.webp" srcset="assets/img/avatar-alex-400w.webp 400w, assets/img/avatar-alex-800w.webp 800w" sizes="2.5rem" alt="Avatar do usuário" class="sidebar-avatar-img" width="40" height="40">
+      <section class="d-flex flex-column min-w-0">
+        <span id="barraNomeUsuario" class="font-title text-white fw-bold small text-truncate">Visitante</span>
+        <span id="barraEmailUsuario" class="font-mono text-secondary text-truncate" style="font-size: 0.6875rem;">Faça login para conectar</span>
+      </section>
+      <a id="barraAcaoConta" href="login.html" class="ms-auto text-secondary hover-text-white" data-bs-toggle="tooltip" data-bs-placement="top" title="Entrar ou sair">
         <span class="material-symbols-outlined fs-5">logout</span>
       </a>
-    </div>
+    </footer>
   </aside>
 
   <!-- Conteúdo Principal -->
   <main class="main-content-layout pt-lg-4 pt-5">
-    <div class="container-fluid px-0">
+    <section class="container-fluid px-0">
 
-      <!-- Header Banner (Sonic Fluidity com Yellow Accents) -->
-      <section class="card-sonora p-4 p-md-5 mb-4 position-relative overflow-hidden bg-opacity-75">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3 position-relative z-1">
-          <div class="d-flex align-items-center gap-2">
+      <!-- Cabeçalho de Músicas Avaliadas -->
+      <article class="card-sonora p-4 p-md-5 mb-4 position-relative overflow-hidden bg-opacity-75">
+        <header class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3 position-relative z-1">
+          <section class="d-flex align-items-center gap-2">
             <span class="badge-yellow-accent">
               <span class="status-dot-yellow"></span>
               COLEÇÃO CLASSIFICADA
             </span>
-            <span id="ratedCountBadge" class="badge-synth">0 AVALIADAS</span>
-          </div>
-          <button class="btn btn-sonora-primary d-inline-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#ratingModal">
+            <span id="contadorAvaliadas" class="badge-synth">0 AVALIADAS</span>
+          </section>
+          <a href="descoberta.html" class="btn btn-sonora-primary d-inline-flex align-items-center gap-2">
             <span class="material-symbols-outlined fs-5">add</span>
             <span>Nova Avaliação</span>
-          </button>
-        </div>
+          </a>
+        </header>
 
-        <div class="position-relative z-1 mb-4">
+        <section class="position-relative z-1 mb-4">
           <h2 class="font-title sonora-hero-title text-white fw-bold mb-2">Músicas Avaliadas</h2>
           <p class="text-secondary font-mono sonora-lead-text mb-0 max-w-650">
-            Suas faixas favoritas classificadas por estrelas e reprodução DSP em alta fidelidade com sincronização Sonora FM.
+            Apenas músicas e álbuns avaliados aparecem nesta seção. Itens salvos sem nota ficam na sua Biblioteca.
           </p>
-        </div>
+        </section>
 
-        <!-- Pílulas de Filtro (Todas, 5.0, 4.0+, Favoritas) -->
-        <div class="d-flex flex-wrap align-items-center gap-2 position-relative z-1">
-          <button class="btn btn-sonora-pill active" data-filter="all">
+        <!-- Filtros de Avaliação -->
+        <nav class="d-flex flex-wrap align-items-center gap-2 position-relative z-1" aria-label="Filtros de avaliação">
+          <button type="button" class="btn btn-sonora-pill active" data-filtro="all">
             <span class="material-symbols-outlined fill fs-6">star</span>
             Todas
           </button>
-          <button class="btn btn-sonora-pill" data-filter="5.0">
+          <button type="button" class="btn btn-sonora-pill" data-filtro="5.0">
             <span class="material-symbols-outlined fill fs-6 text-warning">star</span>
             5.0
           </button>
-          <button class="btn btn-sonora-pill" data-filter="4.0+">
+          <button type="button" class="btn btn-sonora-pill" data-filtro="4.0+">
             <span class="material-symbols-outlined fill fs-6 text-warning">star</span>
             4.0+
           </button>
-          <button class="btn btn-sonora-pill" data-filter="fav">
+          <button type="button" class="btn btn-sonora-pill" data-filtro="fav">
             <span class="material-symbols-outlined fill fs-6 text-danger">favorite</span>
             Favoritas
           </button>
-        </div>
-      </section>
+        </nav>
+      </article>
 
-      <!-- Feedback dinâmico da API (JSON Server / Spotify) -->
-      <div id="tracksFeedbackArea"></div>
+      <!-- Avisos da API -->
+      <section id="avisoFaixasAvaliadas" aria-live="polite"></section>
 
-      <!-- Grade de Faixas Avaliadas (Renderizada via JSON Server - apenas itens avaliados) -->
-      <section>
-        <div class="row g-4" id="tracksContainer"></div>
+      <!-- Grade de Faixas Avaliadas -->
+      <section aria-label="Lista de músicas avaliadas">
+        <div class="row g-4" id="listaFaixasAvaliadas"></div>
       </section>
 
       <footer class="sonora-footer font-mono">
-        <span>Sonora FM &copy; 2026 // Digital Synth Backlog</span>
-        <span>Audio Engine: DSP 48kHz // Bootstrap 5.3 + Sass</span>
+        <span>Sonora FM &copy; 2026 // Diário Musical</span>
+        <span>Bootstrap 5.3 + Sass + Spotify Web API</span>
       </footer>
 
-    </div>
+    </section>
   </main>
 
-  <!-- Mobile Bottom Navigation (Visível apenas em telas menores que lg) -->
-  <nav class="mobile-bottom-nav d-lg-none">
+  <!-- Navegação Inferior Mobile -->
+  <nav class="mobile-bottom-nav d-lg-none" aria-label="Navegação mobile">
     <a href="index.html" class="mobile-nav-item active">
       <span class="material-symbols-outlined fill">star</span>
       <span>Avaliados</span>
@@ -173,98 +169,11 @@
     </a>
   </nav>
 
-  <!-- Modal Bootstrap 5.3: Pesquisar no Spotify e Avaliar Música / Álbum -->
-  <div class="modal fade" id="ratingModal" tabindex="-1" aria-labelledby="ratingModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content card-sonora border-primary">
-        <div class="modal-header border-secondary-subtle">
-          <h1 class="modal-title fs-5 font-title text-white" id="ratingModalLabel">Avaliar Música ou Álbum via Spotify</h1>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <form id="ratingModalForm" class="needs-validation" novalidate>
-          <div class="modal-body font-mono">
-            <div id="modalFormAlert"></div>
-
-            <!-- Passo 1: Pesquisar no Spotify -->
-            <div class="mb-3">
-              <label for="modalSpotifySearchInput" class="form-label small text-secondary">1. Pesquisar música ou álbum no Spotify</label>
-              <div class="input-group">
-                <input type="search" class="form-control form-control-sonora" id="modalSpotifySearchInput" placeholder="Digite o nome da música, álbum ou artista...">
-                <button type="button" id="modalSpotifySearchBtn" class="btn btn-sonora-primary">Buscar</button>
-              </div>
-            </div>
-
-            <!-- Resultados clicáveis do Spotify -->
-            <div id="modalSpotifyResults" class="mb-3" style="max-height: 14rem; overflow-y: auto;"></div>
-
-            <!-- Item selecionado do Spotify -->
-            <div id="selectedSpotifyItemBox" class="mb-3 d-none"></div>
-
-            <!-- Passo 2: Avaliação -->
-            <div class="row g-3 mb-3">
-              <div class="col-12 col-sm-6">
-                <label for="ratingSelect" class="form-label small text-secondary">2. Nota (1 a 5 Estrelas)</label>
-                <select class="form-select form-control-sonora" id="ratingSelect" required>
-                  <option value="5" selected>★★★★★ - 5.0 (Obra Prima)</option>
-                  <option value="4">★★★★☆ - 4.0 (Excelente)</option>
-                  <option value="3">★★★☆☆ - 3.0 (Bom)</option>
-                  <option value="2">★★☆☆☆ - 2.0 (Regular)</option>
-                  <option value="1">★☆☆☆☆ - 1.0 (Fraco)</option>
-                </select>
-              </div>
-              <div class="col-12 col-sm-6">
-                <label for="ratingGenreSelect" class="form-label small text-secondary">Gênero Musical</label>
-                <select class="form-select form-control-sonora" id="ratingGenreSelect" required>
-                  <option value="SYNTHWAVE">Synthwave</option>
-                  <option value="POP">Pop</option>
-                  <option value="ROCK">Rock</option>
-                  <option value="HIP-HOP">Hip-Hop</option>
-                  <option value="ELETRÔNICA">Eletrônica</option>
-                  <option value="LO-FI">Lo-Fi</option>
-                  <option value="INDIE">Indie</option>
-                  <option value="MPB">MPB</option>
-                  <option value="JAZZ">Jazz</option>
-                  <option value="CHIPTUNE">Chiptune</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="mb-3">
-              <label for="listenDateInput" class="form-label small text-secondary">Data em que ouviu (DD/MM/AAAA)</label>
-              <input type="text" class="form-control form-control-sonora" id="listenDateInput" placeholder="Ex: 05/12/2026" required>
-              <div class="invalid-feedback font-mono small">Informe uma data válida no formato DD/MM/AAAA.</div>
-            </div>
-
-            <div class="mb-3">
-              <label for="commentInput" class="form-label small text-secondary">Comentário / Resenha Sonora</label>
-              <textarea class="form-control form-control-sonora" id="commentInput" rows="3" placeholder="Suas impressões sobre a faixa ou álbum..."></textarea>
-            </div>
-
-            <div class="form-check mb-2 small">
-              <input class="form-check-input" type="checkbox" id="ratingFavoriteCheck">
-              <label class="form-check-label text-secondary" for="ratingFavoriteCheck">Marcar como favorita</label>
-            </div>
-            <div class="form-check small">
-              <input class="form-check-input" type="checkbox" id="syncSpotifyLibraryCheck" checked>
-              <label class="form-check-label text-secondary" for="syncSpotifyLibraryCheck">Também salvar na minha biblioteca do Spotify</label>
-            </div>
-          </div>
-          <div class="modal-footer border-secondary-subtle">
-            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
-            <button type="submit" class="btn btn-sonora-primary">Salvar na Biblioteca &amp; Avaliar</button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- Bibliotecas via CDN (compatível com GitHub Pages) -->
+  <!-- Bibliotecas via CDN -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
   <!-- Módulos da Aplicação -->
   <script type="module" src="js/main.js"></script>
   <script type="module" src="js/pages/avaliados.page.js"></script>
 </body>
 </html>
-

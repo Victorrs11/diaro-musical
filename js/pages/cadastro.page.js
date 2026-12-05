@@ -9,105 +9,101 @@ import { REGEX_EMAIL, validarComRegex } from '../util/validators.util.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   const $ = window.jQuery;
-  const form = document.getElementById('cadastroForm');
-  const nameInput = document.getElementById('regName');
-  const emailInput = document.getElementById('regEmail');
-  const passwordInput = document.getElementById('regPassword');
-  const newsletterCheck = document.getElementById('regNewsletter');
+  const formulario = document.getElementById('formCadastro');
+  const campoNome = document.getElementById('cadastroNome');
+  const campoEmail = document.getElementById('cadastroEmail');
+  const campoSenha = document.getElementById('cadastroSenha');
+  const checkNovidades = document.getElementById('cadastroNovidades');
 
-  if (!form) return;
+  if (!formulario) return;
 
-  function showFormFeedback(message, type) {
+  function exibirMensagem(texto, tipo) {
     if ($) {
-      $('#cadastroFeedback')
+      $('#avisoCadastro')
         .stop(true, true)
         .hide()
         .html('')
-        .append($('<div>').addClass(`alert alert-${type} font-mono small mb-3`).text(message))
+        .append($('<div>').addClass(`alert alert-${tipo} font-mono small mb-3`).text(texto))
         .fadeIn(250);
     }
   }
 
-  function validateCustomFields() {
-    let valid = true;
+  function validarCampos() {
+    let valido = true;
 
-    if (nameInput.value.trim().length < 3) {
-      nameInput.setCustomValidity('Informe um nome com pelo menos 3 caracteres.');
-      valid = false;
+    if (campoNome.value.trim().length < 3) {
+      campoNome.setCustomValidity('Informe um nome com pelo menos 3 caracteres.');
+      valido = false;
     } else {
-      nameInput.setCustomValidity('');
+      campoNome.setCustomValidity('');
     }
 
     if (
-      !validarComRegex(emailInput, REGEX_EMAIL, 'Informe um e-mail válido (ex.: nome@dominio.com).')
+      !validarComRegex(campoEmail, REGEX_EMAIL, 'Informe um e-mail válido (ex.: nome@dominio.com).')
     ) {
-      valid = false;
+      valido = false;
     }
 
-    if (passwordInput.value.length < 8) {
-      passwordInput.setCustomValidity('A senha deve ter pelo menos 8 caracteres.');
-      valid = false;
+    if (campoSenha.value.length < 8) {
+      campoSenha.setCustomValidity('A senha deve ter pelo menos 8 caracteres.');
+      valido = false;
     } else {
-      passwordInput.setCustomValidity('');
+      campoSenha.setCustomValidity('');
     }
 
-    return valid;
+    return valido;
   }
 
-  [nameInput, emailInput, passwordInput].forEach((el) => {
-    el.addEventListener('input', validateCustomFields);
+  [campoNome, campoEmail, campoSenha].forEach((campo) => {
+    campo.addEventListener('input', validarCampos);
   });
 
-  $(form).on('submit', async (event) => {
-    event.preventDefault();
-    event.stopPropagation();
+  $(formulario).on('submit', async (evento) => {
+    evento.preventDefault();
+    evento.stopPropagation();
 
-    const customOk = validateCustomFields();
-    form.classList.add('was-validated');
+    const camposOk = validarCampos();
+    formulario.classList.add('was-validated');
 
-    if (!customOk || !form.checkValidity()) {
-      showFormFeedback('Corrija os campos destacados antes de criar sua conta.', 'danger');
+    if (!camposOk || !formulario.checkValidity()) {
+      exibirMensagem('Corrija os campos destacados antes de criar sua conta.', 'danger');
       return;
     }
 
-    const selectedPlatform =
-      document.querySelector('input[name="streamPlatform"]:checked')?.value || 'Spotify';
+    const plataformaEscolhida =
+      document.querySelector('input[name="plataformaStreaming"]:checked')?.value || 'Spotify';
 
     const novoUsuario = new UsuarioCadastro({
-      nome: nameInput.value.trim(),
-      email: emailInput.value.trim().toLowerCase(),
-      senha: passwordInput.value,
-      plataforma: selectedPlatform,
-      aceitaNovidades: newsletterCheck ? newsletterCheck.checked : false
+      nome: campoNome.value.trim(),
+      email: campoEmail.value.trim().toLowerCase(),
+      senha: campoSenha.value,
+      plataforma: plataformaEscolhida,
+      aceitaNovidades: checkNovidades ? checkNovidades.checked : false
     });
 
-    const submitBtn = form.querySelector('button[type="submit"]');
-    if (submitBtn) submitBtn.disabled = true;
+    const botaoEnviar = formulario.querySelector('button[type="submit"]');
+    if (botaoEnviar) botaoEnviar.disabled = true;
 
     try {
       const existentes = await buscarUsuarioPorEmail(novoUsuario.email);
       if (Array.isArray(existentes) && existentes.length > 0) {
-        emailInput.setCustomValidity('Este e-mail já está cadastrado.');
-        showFormFeedback(
+        campoEmail.setCustomValidity('Este e-mail já está cadastrado.');
+        exibirMensagem(
           'Já existe uma conta com este e-mail. Faça login ou use outro e-mail.',
           'warning'
         );
-        if (submitBtn) submitBtn.disabled = false;
+        if (botaoEnviar) botaoEnviar.disabled = false;
         return;
       }
 
       const criado = await cadastrarUsuario(novoUsuario);
       salvarPerfilLocal(criado);
 
-      showFormFeedback(
-        `Conta criada com sucesso para ${criado.nome}! Redirecionando...`,
-        'success'
-      );
-
+      exibirMensagem(`Conta criada com sucesso para ${criado.nome}! Redirecionando...`, 'success');
       window.location.assign('index.html');
-    } catch (err) {
-      showFormFeedback(err.message, 'danger');
-      if (submitBtn) submitBtn.disabled = false;
+    } catch (erro) {
+      exibirMensagem(erro.message, 'danger');
+      if (botaoEnviar) botaoEnviar.disabled = false;
     }
   });
 });

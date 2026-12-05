@@ -3,132 +3,116 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sonora FM - Entrar // Audio Terminal Authentication</title>
+  <title>Sonora FM - Entrar</title>
 
-  <!-- Google Fonts: Outfit, JetBrains Mono, Comfortaa -->
+  <!-- Fontes do Design System -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Google Material Symbols Outlined -->
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet">
 
-  <!-- Sonora FM: Bootstrap 5.3 customizado via Sass + Design System Digital Synth -->
+  <!-- CSS compilado via Sass -->
   <link rel="stylesheet" href="css/main.css">
 </head>
 <body class="grid-bg min-vh-100 d-flex flex-column justify-content-between position-relative">
 
-  <!-- Ambient Glows -->
-  <div class="ambient-glow-primary" style="top: -100px; left: -100px;"></div>
-  <div class="ambient-glow-yellow" style="bottom: 10%; right: -100px;"></div>
+  <!-- Brilhos Atmosféricos -->
+  <span class="ambient-glow-primary" style="top: -6rem; left: -6rem;" aria-hidden="true"></span>
+  <span class="ambient-glow-yellow" style="bottom: 10%; right: -6rem;" aria-hidden="true"></span>
 
-  <!-- Top Navigation Header -->
+  <!-- Cabeçalho -->
   <header class="w-100 border-bottom border-secondary-subtle bg-dark bg-opacity-75 py-3 position-relative z-2">
-    <div class="container d-flex justify-content-between align-items-center">
+    <section class="container d-flex justify-content-between align-items-center">
       <a href="index.html" class="d-flex align-items-center gap-2 text-decoration-none">
         <span class="brand-logo-dot"></span>
         <span class="font-title fs-5 text-white fw-bold tracking-tight">SONORA FM</span>
       </a>
 
-      <nav class="d-flex align-items-center gap-2 font-title small">
-        <a href="login.html" class="btn btn-sm btn-sonora-primary px-3">Sign In</a>
-        <a href="cadastro.html" class="btn btn-sm btn-outline-secondary px-3">Register</a>
-        <a href="index.html" class="text-secondary text-decoration-none ms-2 d-none d-sm-inline">App</a>
+      <nav class="d-flex align-items-center gap-2 font-title small" aria-label="Acesso">
+        <a href="login.html" class="btn btn-sm btn-sonora-primary px-3">Entrar</a>
+        <a href="cadastro.html" class="btn btn-sm btn-outline-secondary px-3">Criar conta</a>
+        <a href="index.html" class="text-secondary text-decoration-none ms-2 d-none d-sm-inline">Início</a>
       </nav>
-    </div>
+    </section>
   </header>
 
-  <!-- Main Login Card Container -->
+  <!-- Formulário de Login -->
   <main class="container my-auto py-5 position-relative z-1">
     <div class="row justify-content-center">
       <div class="col-12 col-md-8 col-lg-5">
-
-        <div class="card-sonora auth-card p-4 p-sm-5">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <div class="d-flex align-items-center gap-2">
+        <article class="card-sonora auth-card p-4 p-sm-5">
+          <header class="d-flex justify-content-between align-items-center mb-3">
+            <section class="d-flex align-items-center gap-2">
               <span class="spinner-grow spinner-grow-sm text-primary" role="status"></span>
-              <span class="font-title fs-5 text-white fw-bold">TERMINAL LOGIN</span>
-            </div>
-            <span class="badge bg-dark border border-warning text-warning font-mono" style="font-size: 10px;">SYS_AUTH v2.4</span>
-          </div>
+              <h1 class="font-title fs-5 text-white fw-bold mb-0">ACESSO À CONTA</h1>
+            </section>
+            <span class="badge bg-dark border border-warning text-warning font-mono" style="font-size: 0.625rem;">SONORA AUTH</span>
+          </header>
 
           <p class="font-mono text-secondary small mb-4">
-            Acesse sua biblioteca musical e sincronize suas plataformas no Sonora FM.
+            Entre com seu e-mail e senha para gerenciar sua biblioteca e conectar o Spotify.
           </p>
 
-          <div id="spotifyAuthAlert"></div>
-          <div id="loginFeedback"></div>
+          <section id="avisoAutenticacao" aria-live="polite"></section>
+          <section id="avisoLogin" aria-live="polite"></section>
 
-          <!-- Formulário com validação Bootstrap 5.3 + Regex (ID 11 & ID 12) -->
-          <form id="loginForm" class="needs-validation" novalidate>
-            <!-- Campo Identificador / Email -->
+          <form id="formLogin" class="needs-validation" novalidate>
             <div class="mb-3">
-              <label for="usernameInput" class="form-label font-label text-white small text-uppercase">Identificador / E-mail</label>
+              <label for="loginEmail" class="form-label font-label text-white small text-uppercase">E-mail</label>
               <div class="input-group">
                 <span class="input-group-text bg-dark border-secondary-subtle text-secondary">
                   <span class="material-symbols-outlined fs-6">alternate_email</span>
                 </span>
-                <input type="email" class="form-control form-control-sonora" id="usernameInput" placeholder="usuario@sonorafm.io" required>
+                <input type="email" class="form-control form-control-sonora" id="loginEmail" placeholder="voce@email.com" required>
                 <div class="invalid-feedback font-mono small">Informe um e-mail válido.</div>
               </div>
             </div>
 
-            <!-- Campo Senha -->
             <div class="mb-3">
-              <div class="d-flex justify-content-between align-items-center mb-1">
-                <label for="passwordInput" class="form-label font-label text-white small text-uppercase mb-0">Senha / Chave</label>
-              </div>
+              <label for="loginSenha" class="form-label font-label text-white small text-uppercase">Senha</label>
               <div class="input-group">
                 <span class="input-group-text bg-dark border-secondary-subtle text-secondary">
                   <span class="material-symbols-outlined fs-6">lock</span>
                 </span>
-                <input type="password" class="form-control form-control-sonora" id="passwordInput" placeholder="••••••••••••" required minlength="8">
-                <button class="btn btn-outline-secondary border-secondary-subtle" type="button" data-toggle-password="passwordInput">
-                  <span class="material-symbols-outlined fs-6" id="pwdIcon">visibility</span>
+                <input type="password" class="form-control form-control-sonora" id="loginSenha" placeholder="••••••••••••" required minlength="8">
+                <button class="btn btn-outline-secondary border-secondary-subtle" type="button" data-alternar-senha="loginSenha" aria-label="Mostrar senha">
+                  <span class="material-symbols-outlined fs-6">visibility</span>
                 </button>
-                <div class="invalid-feedback font-mono small">A senha é obrigatória.</div>
+                <div class="invalid-feedback font-mono small">A senha deve ter no mínimo 8 caracteres.</div>
               </div>
             </div>
 
-            <!-- Lembrar de mim / Esqueci a senha -->
-            <div class="d-flex justify-content-between align-items-center mb-4 font-mono small">
+            <section class="d-flex justify-content-between align-items-center mb-4 font-mono small">
               <div class="form-check">
-                <input class="form-check-input" type="checkbox" id="rememberMe" checked>
-                <label class="form-check-label text-secondary" for="rememberMe">Lembrar terminal</label>
+                <input class="form-check-input" type="checkbox" id="lembrarAcesso" checked>
+                <label class="form-check-label text-secondary" for="lembrarAcesso">Lembrar neste navegador</label>
               </div>
-              <a href="#" class="text-warning text-decoration-none">Esqueceu a senha?</a>
-            </div>
+            </section>
 
-            <!-- Botão Entrar -->
             <button type="submit" class="btn btn-sonora-primary w-100 py-2 d-flex align-items-center justify-content-center gap-2 mb-4">
               <span class="material-symbols-outlined fs-5">power_settings_new</span>
               <span class="fs-6">ENTRAR NO SISTEMA</span>
             </button>
           </form>
 
-          <!-- Aviso de conexão com Spotify -->
-          <div class="text-center font-mono text-secondary small mb-3">
+          <p class="text-center font-mono text-secondary small mb-3">
             Após entrar na sua conta Sonora FM, você poderá conectar o Spotify pela barra lateral.
-          </div>
+          </p>
 
-          <!-- Link para Cadastro -->
-          <div class="text-center font-mono small pt-2 border-top border-secondary-subtle">
+          <footer class="text-center font-mono small pt-2 border-top border-secondary-subtle">
             <span class="text-secondary">Não tem uma conta?</span>
             <a href="cadastro.html" class="text-primary fw-bold text-decoration-none ms-1">Criar conta gratuitamente</a>
-          </div>
-
-        </div>
-
+          </footer>
+        </article>
       </div>
     </div>
   </main>
 
-  <!-- Footer -->
   <footer class="text-center py-3 border-top border-secondary-subtle bg-dark bg-opacity-75 font-mono text-secondary small">
-    Sonora FM &copy; 2026 // Digital Synth Audio Architecture
+    Sonora FM &copy; 2026 // Diário Musical
   </footer>
 
-  <!-- Bibliotecas via CDN (compatível com GitHub Pages) -->
+  <!-- Bibliotecas via CDN -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
   <!-- Módulos da Aplicação -->
@@ -136,4 +120,3 @@
   <script type="module" src="js/pages/login.page.js"></script>
 </body>
 </html>
-

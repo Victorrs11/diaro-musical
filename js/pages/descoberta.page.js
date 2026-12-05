@@ -1,283 +1,275 @@
 /**
  * Sonora FM - Controlador da página Descoberta (descoberta.html)
- * Exibe músicas reais do Spotify e molda as recomendações conforme o usuário
- * cadastra/avalia novas músicas em sua biblioteca.
+ * Busca músicas e álbuns reais no Spotify e molda as recomendações ao histórico do usuário.
  */
 
 import { ItemBiblioteca } from '../model/avaliacao.model.js';
 import { listarItens, salvarItemBiblioteca } from '../service/api.service.js';
-import { SonoraSpotify } from '../service/spotify.service.js';
+import { SpotifyService } from '../service/spotify.service.js';
 import { carregarPerfilLocal } from '../service/storage.service.js';
-import { pickBestCover, showGlobalAlert } from '../main.js';
+import { escolherMelhorCapa, exibirAvisoGlobal } from '../main.js';
+import { REGEX_DATA, validarComRegex } from '../util/validators.util.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   const $ = window.jQuery;
-  const searchInput = document.getElementById('discoverySearchInput');
-  const searchForm = document.getElementById('discoverySearchForm');
-  const genreButtons = document.querySelectorAll('.sonora-genre-grid button');
-  const rateModalForm = document.getElementById('discoveryRateForm');
+  const campoBusca = document.getElementById('campoBuscaDescoberta');
+  const formBusca = document.getElementById('formBuscaDescoberta');
+  const botoesGenero = document.querySelectorAll('.sonora-genre-grid button');
+  const formAvaliacao = document.getElementById('formAvaliacaoDescoberta');
+  const campoDataEscuta = document.getElementById('descobertaDataEscuta');
 
-  let itemParaAvaliar = null;
-  let debounceTimer = null;
+  let itemSelecionado = null;
+  let temporizadorBusca = null;
 
-  function getUsuarioAtivo() {
-    return carregarPerfilLocal();
+  // ID 21: jQuery Mask Plugin no campo de data
+  if ($ && $.fn && $.fn.mask && campoDataEscuta) {
+    $('#descobertaDataEscuta').mask('00/00/0000');
   }
 
-  /**
-   * Analisa os itens cadastrados pelo usuário e escolhe a melhor consulta
-   * dinâmica para moldar as recomendações do Spotify ao gosto atual dele.
-   */
-  function calcularPerfilDeRecomendacao(itensBiblioteca, usuarioLocal) {
-    const urisJaSalvas = new Set(itensBiblioteca.map((i) => i.spotifyUri).filter(Boolean));
+  if (campoDataEscuta) {
+    campoDataEscuta.addEventListener('input', () => {
+      validarComRegex(
+        campoDataEscuta,
+        REGEX_DATA,
+        'Informe uma data válida no formato DD/MM/AAAA.'
+      );
+    });
+  }
 
-    if (itensBiblioteca.length === 0) {
-      const generoBase = (usuarioLocal && usuarioLocal.generoFavorito) || 'synthwave';
+  function calcularPerfilRecomendacao(itensUsuario) {
+    const urisSalvas = new Set(itensUsuario.map((i) => i.spotifyUri).filter(Boolean));
+
+    if (itensUsuario.length === 0) {
       return {
-        query: generoBase,
-        motivo: `Baseado no seu gênero inicial (${generoBase}). Avalie músicas para personalizar ainda mais!`,
-        urisJaSalvas
+        termo: 'synthwave',
+        motivo:
+          'Recomendações iniciais do Spotify. Avalie músicas para moldar esta lista ao seu gosto!',
+        urisSalvas
       };
     }
 
     const pesosArtistas = new Map();
-    const pesosGeneros = new Map();
-
-    itensBiblioteca.forEach((item, index) => {
-      // Itens avaliados com nota alta e itens mais recentes têm peso maior
+    itensUsuario.forEach((item, indice) => {
       const pesoNota = item.avaliado ? Number(item.nota) : 3;
-      const pesoRecencia = index >= itensBiblioteca.length - 3 ? 1.5 : 1;
-      const pesoTotal = pesoNota * pesoRecencia;
+      const pesoRecente = indice >= itensUsuario.length - 3 ? 1.5 : 1;
+      const pesoTotal = pesoNota * pesoRecente;
 
-      const primeiroArtista = (item.artista || '').split(',')[0].trim();
-      if (primeiroArtista) {
-        pesosArtistas.set(primeiroArtista, (pesosArtistas.get(primeiroArtista) || 0) + pesoTotal);
-      }
-
-      if (item.genero && item.genero !== 'OUTRO') {
-        pesosGeneros.set(item.genero, (pesosGeneros.get(item.genero) || 0) + pesoTotal);
+      const artistaPrincipal = (item.artista || '').split(',')[0].trim();
+      if (artistaPrincipal) {
+        pesosArtistas.set(artistaPrincipal, (pesosArtistas.get(artistaPrincipal) || 0) + pesoTotal);
       }
     });
 
-    const topArtista = [...pesosArtistas.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
-    const topGenero = [...pesosGeneros.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
+    const artistaFavorito = [...pesosArtistas.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
 
-    if (topArtista) {
-      const query = topGenero ? `artist:"${topArtista}" OR ${topGenero}` : `artist:"${topArtista}"`;
+    if (artistaFavorito) {
       return {
-        query,
-        motivo: `Moldado para você: inspirado em ${topArtista}${topGenero ? ` e no gênero ${topGenero}` : ''}.`,
-        urisJaSalvas
+        termo: `artist:"${artistaFavorito}"`,
+        motivo: `Moldado para você: inspirado em ${artistaFavorito} da sua biblioteca.`,
+        urisSalvas
       };
     }
 
     return {
-      query: topGenero || 'synthwave',
-      motivo: `Moldado para você com base no seu gênero principal (${topGenero || 'Synthwave'}).`,
-      urisJaSalvas
+      termo: 'synthwave',
+      motivo: 'Recomendações do catálogo Spotify.',
+      urisSalvas
     };
   }
 
-  async function carregarRecomendacoesPersonalizadas() {
-    const heroBox = document.getElementById('heroDiscoveryDeck');
-    const recGrid = document.getElementById('spotifyRecommendationsGrid');
-    const recReason = document.getElementById('recommendationsReasonLabel');
-    const user = getUsuarioAtivo();
+  async function carregarRecomendacoes() {
+    const caixaDestaque = document.getElementById('destaqueDescoberta');
+    const gradeRecs = document.getElementById('gradeRecomendacoes');
+    const textoMotivo = document.getElementById('motivoRecomendacoes');
+    const usuario = carregarPerfilLocal();
 
-    if (!user) {
-      if (recReason) {
-        recReason.textContent =
+    if (!usuario) {
+      if (textoMotivo) {
+        textoMotivo.textContent =
           'Faça login ou crie sua conta no Sonora FM para conectar o Spotify e receber recomendações.';
       }
-      if (heroBox) {
-        heroBox.innerHTML = `
-          <div class="text-center p-4">
+      if (caixaDestaque) {
+        caixaDestaque.innerHTML = `
+          <section class="text-center p-4">
             <p class="font-mono text-secondary small mb-3">Entre ou crie uma conta no Sonora FM primeiro para poder conectar o Spotify.</p>
             <a href="login.html" class="btn btn-sonora-primary btn-sm me-2">Entrar</a>
             <a href="cadastro.html" class="btn btn-outline-secondary btn-sm">Criar conta</a>
-          </div>
+          </section>
         `;
       }
-      if (recGrid) recGrid.textContent = '';
+      if (gradeRecs) gradeRecs.textContent = '';
       return;
     }
 
-    if (!SonoraSpotify.isAuthenticated()) {
-      if (recReason) {
-        recReason.textContent =
+    if (!SpotifyService.estaConectado()) {
+      if (textoMotivo) {
+        textoMotivo.textContent =
           'Conecte sua conta Spotify para gerar recomendações reais em tempo real.';
       }
-      if (heroBox) {
-        heroBox.innerHTML = `
-          <div class="text-center p-4">
+      if (caixaDestaque) {
+        caixaDestaque.innerHTML = `
+          <section class="text-center p-4">
             <p class="font-mono text-secondary small mb-3">Conecte sua conta Spotify para exibir músicas reais e recomendações personalizadas.</p>
-            <button type="button" data-spotify-login class="btn btn-sonora-primary btn-sm">Conectar Spotify</button>
-          </div>
+            <button type="button" data-conectar-spotify class="btn btn-sonora-primary btn-sm">Conectar Spotify</button>
+          </section>
         `;
-        heroBox.querySelector('[data-spotify-login]')?.addEventListener('click', () => {
-          SonoraSpotify.startLogin(window.location.href);
+        caixaDestaque.querySelector('[data-conectar-spotify]')?.addEventListener('click', () => {
+          SpotifyService.iniciarLogin(window.location.href);
         });
       }
-      if (recGrid) recGrid.textContent = '';
+      if (gradeRecs) gradeRecs.textContent = '';
       return;
     }
 
-    let itensUsuario = [];
-    if (user) {
-      try {
-        itensUsuario = await listarItens(user.email);
-      } catch {
-        itensUsuario = [];
-      }
+    let itensUsuario;
+    try {
+      itensUsuario = await listarItens(usuario.email);
+    } catch {
+      itensUsuario = [];
     }
 
-    const { query, motivo, urisJaSalvas } = calcularPerfilDeRecomendacao(itensUsuario, user);
-    if (recReason) recReason.textContent = motivo;
+    const { termo, motivo, urisSalvas } = calcularPerfilRecomendacao(itensUsuario);
+    if (textoMotivo) textoMotivo.textContent = motivo;
 
     try {
-      const data = await SonoraSpotify.searchCatalog(query, 'track', 10);
-      const todasFaixas = (data && data.tracks && data.tracks.items) || [];
-      const recomendadas = todasFaixas.filter((t) => !urisJaSalvas.has(t.uri));
-      const listaFinal = recomendadas.length > 0 ? recomendadas : todasFaixas;
+      const dados = await SpotifyService.buscarCatalogo(termo, 'track', 10);
+      const faixas = (dados && dados.tracks && dados.tracks.items) || [];
+      const novas = faixas.filter((f) => !urisSalvas.has(f.uri));
+      const listaFinal = novas.length > 0 ? novas : faixas;
 
       if (listaFinal.length === 0) {
-        if (heroBox) heroBox.textContent = 'Nenhuma recomendação encontrada no momento.';
-        if (recGrid) recGrid.textContent = '';
+        if (caixaDestaque) caixaDestaque.textContent = 'Nenhuma recomendação encontrada agora.';
+        if (gradeRecs) gradeRecs.textContent = '';
         return;
       }
 
-      renderHeroTrack(listaFinal[0], motivo);
-      renderRecommendationsGrid(listaFinal.slice(1, 7));
-    } catch (err) {
-      showGlobalAlert(err.message, 'danger', 'spotifyFeedbackArea');
+      renderizarDestaque(listaFinal[0], motivo);
+      renderizarGradeRecomendacoes(listaFinal.slice(1, 7));
+    } catch (erro) {
+      exibirAvisoGlobal(erro.message, 'danger', 'areaFeedbackSpotify');
     }
   }
 
-  function renderHeroTrack(track, motivo) {
-    const heroBox = document.getElementById('heroDiscoveryDeck');
-    if (!heroBox || !track) return;
+  function renderizarDestaque(faixa, motivo) {
+    const caixa = document.getElementById('destaqueDescoberta');
+    if (!caixa || !faixa) return;
 
-    const coverUrl = pickBestCover(track.album && track.album.images);
-    const artistsNames = (track.artists || []).map((a) => a.name).join(', ');
-    const albumName = track.album ? track.album.name : 'Single';
-    const spotifyUrl =
-      (track.external_urls && track.external_urls.spotify) || 'https://open.spotify.com';
+    const capaUrl = escolherMelhorCapa(faixa.album && faixa.album.images);
+    const nomesArtistas = (faixa.artists || []).map((a) => a.name).join(', ');
+    const nomeAlbum = faixa.album ? faixa.album.name : 'Single';
+    const urlSpotify =
+      (faixa.external_urls && faixa.external_urls.spotify) || 'https://open.spotify.com';
 
-    heroBox.textContent = '';
+    caixa.textContent = '';
 
-    const artCol = document.createElement('div');
-    artCol.className = 'text-center';
-    const artBox = document.createElement('div');
-    artBox.className = 'discovery-art-box';
+    const moldura = document.createElement('figure');
+    moldura.className = 'discovery-art-box mb-0';
     const img = document.createElement('img');
-    img.src = coverUrl;
-    img.alt = `Capa de ${track.name}`;
-    const badge = document.createElement('span');
-    badge.className =
+    img.src = capaUrl;
+    img.alt = `Capa de ${faixa.name}`;
+    const selo = document.createElement('span');
+    selo.className =
       'position-absolute top-0 start-0 m-2 badge bg-dark bg-opacity-75 text-primary border border-primary font-mono';
-    badge.style.fontSize = '0.625rem';
-    badge.textContent = 'SPOTIFY PICK';
-    artBox.append(img, badge);
-    artCol.appendChild(artBox);
+    selo.style.fontSize = '0.625rem';
+    selo.textContent = 'SPOTIFY PICK';
+    moldura.append(img, selo);
 
-    const infoCol = document.createElement('div');
-    const reason = document.createElement('p');
-    reason.className = 'font-mono text-warning small mb-1';
-    reason.textContent = motivo;
+    const colunaTexto = document.createElement('section');
+    const pMotivo = document.createElement('p');
+    pMotivo.className = 'font-mono text-warning small mb-1';
+    pMotivo.textContent = motivo;
 
-    const title = document.createElement('h3');
-    title.className = 'font-title sonora-hero-title text-white fw-bold mb-1';
-    title.textContent = track.name;
+    const titulo = document.createElement('h3');
+    titulo.className = 'font-title sonora-hero-title text-white fw-bold mb-1';
+    titulo.textContent = faixa.name;
 
     const sub = document.createElement('p');
     sub.className = 'font-mono text-secondary sonora-lead-text mb-3';
-    sub.textContent = `${artistsNames} // Álbum: ${albumName} (${SonoraSpotify.formatDuration(track.duration_ms)})`;
+    sub.textContent = `${nomesArtistas} // Álbum: ${nomeAlbum} (${SpotifyService.formatarDuracao(faixa.duration_ms)})`;
 
-    const btns = document.createElement('div');
-    btns.className = 'd-flex flex-wrap align-items-center gap-2';
+    const botoes = document.createElement('nav');
+    botoes.className = 'd-flex flex-wrap align-items-center gap-2';
 
-    const saveLibBtn = document.createElement('button');
-    saveLibBtn.type = 'button';
-    saveLibBtn.className = 'btn btn-sonora-pill btn-sm';
-    saveLibBtn.textContent = '+ Salvar na Biblioteca';
-    saveLibBtn.addEventListener('click', () =>
-      salvarSemAvaliacao(normalizarItemSpotify(track, 'track'))
+    const btnAvaliar = document.createElement('button');
+    btnAvaliar.type = 'button';
+    btnAvaliar.className = 'btn btn-sonora-primary btn-sm';
+    btnAvaliar.textContent = '★ Avaliar e Salvar';
+    btnAvaliar.addEventListener('click', () => abrirModalAvaliacao(normalizarItem(faixa, 'track')));
+
+    const btnBiblioteca = document.createElement('button');
+    btnBiblioteca.type = 'button';
+    btnBiblioteca.className = 'btn btn-sonora-pill btn-sm';
+    btnBiblioteca.textContent = '+ Salvar na Biblioteca';
+    btnBiblioteca.addEventListener('click', () =>
+      salvarSemAvaliacao(normalizarItem(faixa, 'track'))
     );
 
-    const rateBtn = document.createElement('button');
-    rateBtn.type = 'button';
-    rateBtn.className = 'btn btn-sonora-primary btn-sm';
-    rateBtn.textContent = '★ Avaliar e Salvar';
-    rateBtn.addEventListener('click', () =>
-      abrirModalAvaliacao(normalizarItemSpotify(track, 'track'))
-    );
+    const linkAbrir = document.createElement('a');
+    linkAbrir.href = urlSpotify;
+    linkAbrir.target = '_blank';
+    linkAbrir.rel = 'noopener noreferrer';
+    linkAbrir.className = 'spotify-attribution-pill';
+    linkAbrir.textContent = 'Ouvir no Spotify ↗';
 
-    const openLink = document.createElement('a');
-    openLink.href = spotifyUrl;
-    openLink.target = '_blank';
-    openLink.rel = 'noopener noreferrer';
-    openLink.className = 'spotify-attribution-pill';
-    openLink.textContent = 'Ouvir no Spotify ↗';
-
-    btns.append(rateBtn, saveLibBtn, openLink);
-    infoCol.append(reason, title, sub, btns);
-    heroBox.append(artCol, infoCol);
+    botoes.append(btnAvaliar, btnBiblioteca, linkAbrir);
+    colunaTexto.append(pMotivo, titulo, sub, botoes);
+    caixa.append(moldura, colunaTexto);
   }
 
-  function renderRecommendationsGrid(tracks) {
-    const recGrid = document.getElementById('spotifyRecommendationsGrid');
-    if (!recGrid || !$) return;
+  function renderizarGradeRecomendacoes(faixas) {
+    const grade = document.getElementById('gradeRecomendacoes');
+    if (!grade || !$) return;
 
-    const $grid = $(recGrid);
-    $grid.empty();
+    const $grade = $(grade);
+    $grade.empty();
 
-    tracks.forEach((track) => {
-      const normalized = normalizarItemSpotify(track, 'track');
-      const cardCol = buildTrackCardElement(normalized);
-      $(cardCol).hide().appendTo($grid).fadeIn(220);
+    faixas.forEach((faixa) => {
+      const card = criarCardMusica(normalizarItem(faixa, 'track'));
+      $(card).hide().appendTo($grade).fadeIn(220);
     });
   }
 
-  function normalizarItemSpotify(raw, tipo) {
+  function normalizarItem(bruto, tipo) {
     if (tipo === 'album') {
       return {
         tipo: 'album',
-        spotifyUri: raw.uri,
-        titulo: raw.name,
-        artista: (raw.artists || []).map((a) => a.name).join(', '),
-        albumNome: raw.name,
-        capaUrl: pickBestCover(raw.images),
-        duracao: `${raw.total_tracks || '?'} faixas`,
-        releaseYear: raw.release_date ? raw.release_date.slice(0, 4) : 'ÁLBUM',
-        spotifyUrl: (raw.external_urls && raw.external_urls.spotify) || 'https://open.spotify.com'
+        spotifyUri: bruto.uri,
+        titulo: bruto.name,
+        artista: (bruto.artists || []).map((a) => a.name).join(', '),
+        albumNome: bruto.name,
+        capaUrl: escolherMelhorCapa(bruto.images),
+        duracao: `${bruto.total_tracks || '?'} faixas`,
+        anoLancamento: bruto.release_date ? bruto.release_date.slice(0, 4) : 'ÁLBUM',
+        spotifyUrl:
+          (bruto.external_urls && bruto.external_urls.spotify) || 'https://open.spotify.com'
       };
     }
 
     return {
       tipo: 'track',
-      spotifyUri: raw.uri,
-      titulo: raw.name,
-      artista: (raw.artists || []).map((a) => a.name).join(', '),
-      albumNome: raw.album ? raw.album.name : 'Single',
-      capaUrl: pickBestCover(raw.album && raw.album.images),
-      duracao: SonoraSpotify.formatDuration(raw.duration_ms),
-      spotifyUrl: (raw.external_urls && raw.external_urls.spotify) || 'https://open.spotify.com'
+      spotifyUri: bruto.uri,
+      titulo: bruto.name,
+      artista: (bruto.artists || []).map((a) => a.name).join(', '),
+      albumNome: bruto.album ? bruto.album.name : 'Single',
+      capaUrl: escolherMelhorCapa(bruto.album && bruto.album.images),
+      duracao: SpotifyService.formatarDuracao(bruto.duration_ms),
+      spotifyUrl: (bruto.external_urls && bruto.external_urls.spotify) || 'https://open.spotify.com'
     };
   }
 
   async function salvarSemAvaliacao(itemNorm) {
-    const user = getUsuarioAtivo();
-    if (!user) {
-      showGlobalAlert(
+    const usuario = carregarPerfilLocal();
+    if (!usuario) {
+      exibirAvisoGlobal(
         'Crie uma conta na página Cadastro para salvar músicas na sua biblioteca.',
         'warning',
-        'spotifyFeedbackArea'
+        'areaFeedbackSpotify'
       );
       return;
     }
 
     const novoItem = new ItemBiblioteca({
-      usuarioEmail: user.email,
+      usuarioEmail: usuario.email,
       ...itemNorm,
       avaliado: false,
       nota: null
@@ -285,61 +277,72 @@ document.addEventListener('DOMContentLoaded', () => {
 
     try {
       await salvarItemBiblioteca(novoItem);
-      if (SonoraSpotify.isAuthenticated() && itemNorm.spotifyUri) {
+      if (SpotifyService.estaConectado() && itemNorm.spotifyUri) {
         try {
-          await SonoraSpotify.saveToLibrary(itemNorm.spotifyUri);
+          await SpotifyService.salvarNaBiblioteca(itemNorm.spotifyUri);
         } catch {
-          // Opcional no Spotify caso o token não permita escrita
+          // Segue mesmo se a escrita no Spotify falhar
         }
       }
-      showGlobalAlert(
-        `"${itemNorm.titulo}" salva na sua Biblioteca (sem avaliação — não aparece em Músicas Avaliadas).`,
+      exibirAvisoGlobal(
+        `"${itemNorm.titulo}" salva na Biblioteca (sem avaliação — aparece apenas na Biblioteca).`,
         'success',
-        'spotifyFeedbackArea'
+        'areaFeedbackSpotify'
       );
-      await carregarRecomendacoesPersonalizadas();
-    } catch (err) {
-      showGlobalAlert(err.message, 'danger', 'spotifyFeedbackArea');
+      await carregarRecomendacoes();
+    } catch (erro) {
+      exibirAvisoGlobal(erro.message, 'danger', 'areaFeedbackSpotify');
     }
   }
 
   function abrirModalAvaliacao(itemNorm) {
-    const user = getUsuarioAtivo();
-    if (!user) {
-      showGlobalAlert(
+    const usuario = carregarPerfilLocal();
+    if (!usuario) {
+      exibirAvisoGlobal(
         'Crie uma conta na página Cadastro antes de avaliar músicas.',
         'warning',
-        'spotifyFeedbackArea'
+        'areaFeedbackSpotify'
       );
       return;
     }
 
-    itemParaAvaliar = itemNorm;
-    const label = document.getElementById('discoveryRateItemLabel');
+    itemSelecionado = itemNorm;
+    const label = document.getElementById('descobertaTituloItem');
     if (label) label.textContent = `${itemNorm.titulo} — ${itemNorm.artista}`;
 
-    const modalEl = document.getElementById('discoveryRateModal');
+    const modalEl = document.getElementById('modalAvaliacaoDescoberta');
     if (modalEl && window.bootstrap && bootstrap.Modal) {
       bootstrap.Modal.getOrCreateInstance(modalEl).show();
     }
   }
 
-  if (rateModalForm) {
-    rateModalForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const user = getUsuarioAtivo();
-      if (!user || !itemParaAvaliar) return;
+  if (formAvaliacao) {
+    formAvaliacao.addEventListener('submit', async (evento) => {
+      evento.preventDefault();
+      evento.stopPropagation();
 
-      const nota = Number(document.getElementById('discoveryRateNota').value);
-      const genero = document.getElementById('discoveryRateGenero').value;
-      const favorita = document.getElementById('discoveryRateFav').checked;
-      const comentario = document.getElementById('discoveryRateComment').value.trim();
+      const usuario = carregarPerfilLocal();
+      if (!usuario || !itemSelecionado) return;
+
+      const dataValida = validarComRegex(
+        campoDataEscuta,
+        REGEX_DATA,
+        'Informe uma data válida no formato DD/MM/AAAA.'
+      );
+      formAvaliacao.classList.add('was-validated');
+      if (!dataValida || !formAvaliacao.checkValidity()) return;
+
+      const nota = Number(document.getElementById('descobertaNota').value);
+      const dataEscuta = campoDataEscuta ? campoDataEscuta.value.trim() : '';
+      const favorita = document.getElementById('descobertaFavorita').checked;
+      const comentario = document.getElementById('descobertaComentario').value.trim();
 
       const novoItem = new ItemBiblioteca({
-        usuarioEmail: user.email,
-        ...itemParaAvaliar,
-        genero,
+        usuarioEmail: usuario.email,
+        ...itemSelecionado,
+        genero: 'SPOTIFY',
         nota,
+        dataEscuta,
         favorita,
         comentario,
         avaliado: true
@@ -347,258 +350,254 @@ document.addEventListener('DOMContentLoaded', () => {
 
       try {
         await salvarItemBiblioteca(novoItem);
-        if (SonoraSpotify.isAuthenticated() && itemParaAvaliar.spotifyUri) {
+        if (SpotifyService.estaConectado() && itemSelecionado.spotifyUri) {
           try {
-            await SonoraSpotify.saveToLibrary(itemParaAvaliar.spotifyUri);
+            await SpotifyService.salvarNaBiblioteca(itemSelecionado.spotifyUri);
           } catch {
-            // Segue mesmo se a gravação no Spotify falhar
+            // Segue mesmo se a escrita no Spotify falhar
           }
         }
 
-        const modalEl = document.getElementById('discoveryRateModal');
-        const inst = window.bootstrap && bootstrap.Modal.getInstance(modalEl);
-        if (inst) inst.hide();
-        rateModalForm.reset();
+        const modalEl = document.getElementById('modalAvaliacaoDescoberta');
+        const instancia = window.bootstrap && bootstrap.Modal.getInstance(modalEl);
+        if (instancia) instancia.hide();
+        formAvaliacao.reset();
+        formAvaliacao.classList.remove('was-validated');
 
-        showGlobalAlert(
-          `"${novoItem.titulo}" avaliada! Suas recomendações foram atualizadas com base no novo gosto.`,
+        exibirAvisoGlobal(
+          `"${novoItem.titulo}" avaliada e salva na Biblioteca! Suas recomendações foram atualizadas.`,
           'success',
-          'spotifyFeedbackArea'
+          'areaFeedbackSpotify'
         );
-        await carregarRecomendacoesPersonalizadas();
-      } catch (err) {
-        showGlobalAlert(err.message, 'danger', 'spotifyFeedbackArea');
+        await carregarRecomendacoes();
+      } catch (erro) {
+        exibirAvisoGlobal(erro.message, 'danger', 'areaFeedbackSpotify');
       }
     });
   }
 
-  function buildTrackCardElement(itemNorm) {
-    const col = document.createElement('div');
-    col.className = 'col-12 col-md-6 col-lg-4';
+  function criarCardMusica(itemNorm) {
+    const coluna = document.createElement('div');
+    coluna.className = 'col-12 col-md-6 col-lg-4';
 
-    const card = document.createElement('div');
-    card.className = 'card-sonora h-100 d-flex flex-column justify-content-between';
+    const cartao = document.createElement('article');
+    cartao.className = 'card-sonora h-100 d-flex flex-column justify-content-between';
 
-    const topRow = document.createElement('div');
-    topRow.className = 'd-flex align-items-start gap-3 mb-3';
+    const cabecalho = document.createElement('header');
+    cabecalho.className = 'd-flex align-items-start gap-3 mb-3';
 
-    const cover = document.createElement('img');
-    cover.className = 'spotify-track-cover';
-    cover.src = itemNorm.capaUrl;
-    cover.alt = `Capa de ${itemNorm.titulo}`;
-    cover.loading = 'lazy';
+    const capa = document.createElement('img');
+    capa.className = 'spotify-track-cover';
+    capa.src = itemNorm.capaUrl;
+    capa.alt = `Capa de ${itemNorm.titulo}`;
+    capa.loading = 'lazy';
 
     const info = document.createElement('div');
     info.className = 'min-w-0 flex-grow-1';
 
-    const title = document.createElement('h4');
-    title.className = 'font-title fs-6 text-white mb-1 text-truncate';
-    title.textContent = itemNorm.titulo;
-    title.title = itemNorm.titulo;
+    const titulo = document.createElement('h4');
+    titulo.className = 'font-title fs-6 text-white mb-1 text-truncate';
+    titulo.textContent = itemNorm.titulo;
+    titulo.title = itemNorm.titulo;
 
-    const artistEl = document.createElement('p');
-    artistEl.className = 'font-mono text-primary small mb-1 text-truncate';
-    artistEl.textContent = itemNorm.artista;
-    artistEl.title = itemNorm.artista;
+    const artista = document.createElement('p');
+    artista.className = 'font-mono text-primary small mb-1 text-truncate';
+    artista.textContent = itemNorm.artista;
 
-    const metaEl = document.createElement('p');
-    metaEl.className = 'font-mono text-secondary mb-0 text-truncate';
-    metaEl.style.fontSize = '0.72rem';
-    metaEl.textContent = `${itemNorm.albumNome} • ${itemNorm.duracao}`;
+    const detalhes = document.createElement('p');
+    detalhes.className = 'font-mono text-secondary mb-0 text-truncate';
+    detalhes.style.fontSize = '0.72rem';
+    detalhes.textContent = `${itemNorm.albumNome} • ${itemNorm.duracao}`;
 
-    info.append(title, artistEl, metaEl);
-    topRow.append(cover, info);
+    info.append(titulo, artista, detalhes);
+    cabecalho.append(capa, info);
 
-    const footer = document.createElement('div');
-    footer.className =
+    const rodape = document.createElement('footer');
+    rodape.className =
       'd-flex flex-wrap align-items-center justify-content-between gap-2 pt-3 border-top border-secondary-subtle';
 
-    const btns = document.createElement('div');
-    btns.className = 'd-flex align-items-center gap-1';
+    const grupoBotoes = document.createElement('div');
+    grupoBotoes.className = 'd-flex align-items-center gap-1';
 
-    const rateBtn = document.createElement('button');
-    rateBtn.type = 'button';
-    rateBtn.className = 'btn btn-sm btn-sonora-primary font-mono py-1 px-2';
-    rateBtn.style.fontSize = '0.7rem';
-    rateBtn.textContent = '★ Avaliar';
-    rateBtn.addEventListener('click', () => abrirModalAvaliacao(itemNorm));
+    const btnAvaliar = document.createElement('button');
+    btnAvaliar.type = 'button';
+    btnAvaliar.className = 'btn btn-sm btn-sonora-primary font-mono py-1 px-2';
+    btnAvaliar.style.fontSize = '0.7rem';
+    btnAvaliar.textContent = '★ Avaliar';
+    btnAvaliar.addEventListener('click', () => abrirModalAvaliacao(itemNorm));
 
-    const libBtn = document.createElement('button');
-    libBtn.type = 'button';
-    libBtn.className = 'btn btn-sm btn-sonora-pill font-mono py-1 px-2';
-    libBtn.style.fontSize = '0.7rem';
-    libBtn.textContent = '+ Biblioteca';
-    libBtn.addEventListener('click', () => salvarSemAvaliacao(itemNorm));
+    const btnBib = document.createElement('button');
+    btnBib.type = 'button';
+    btnBib.className = 'btn btn-sm btn-sonora-pill font-mono py-1 px-2';
+    btnBib.style.fontSize = '0.7rem';
+    btnBib.textContent = '+ Biblioteca';
+    btnBib.addEventListener('click', () => salvarSemAvaliacao(itemNorm));
 
-    btns.append(rateBtn, libBtn);
+    grupoBotoes.append(btnAvaliar, btnBib);
 
-    const spotifyLink = document.createElement('a');
-    spotifyLink.className = 'spotify-attribution-pill';
-    spotifyLink.href = itemNorm.spotifyUrl;
-    spotifyLink.target = '_blank';
-    spotifyLink.rel = 'noopener noreferrer';
-    spotifyLink.textContent = 'Spotify ↗';
+    const linkSpotify = document.createElement('a');
+    linkSpotify.className = 'spotify-attribution-pill';
+    linkSpotify.href = itemNorm.spotifyUrl;
+    linkSpotify.target = '_blank';
+    linkSpotify.rel = 'noopener noreferrer';
+    linkSpotify.textContent = 'Spotify ↗';
 
-    footer.append(btns, spotifyLink);
-    card.append(topRow, footer);
-    col.appendChild(card);
-    return col;
+    rodape.append(grupoBotoes, linkSpotify);
+    cartao.append(cabecalho, rodape);
+    coluna.appendChild(cartao);
+    return coluna;
   }
 
-  function buildAlbumCardElement(itemNorm) {
-    const col = document.createElement('div');
-    col.className = 'col-12 col-sm-6 col-lg-3';
+  function criarCardAlbum(itemNorm) {
+    const coluna = document.createElement('div');
+    coluna.className = 'col-12 col-sm-6 col-lg-3';
 
-    const card = document.createElement('div');
-    card.className = 'card-sonora h-100 d-flex flex-column justify-content-between';
+    const cartao = document.createElement('article');
+    cartao.className = 'card-sonora h-100 d-flex flex-column justify-content-between';
 
-    const frame = document.createElement('div');
-    frame.className = 'album-cover-frame';
+    const moldura = document.createElement('figure');
+    moldura.className = 'album-cover-frame';
 
-    const cover = document.createElement('img');
-    cover.src = itemNorm.capaUrl;
-    cover.alt = `Capa do álbum ${itemNorm.titulo}`;
-    cover.loading = 'lazy';
+    const capa = document.createElement('img');
+    capa.src = itemNorm.capaUrl;
+    capa.alt = `Capa do álbum ${itemNorm.titulo}`;
+    capa.loading = 'lazy';
 
-    const yearBadge = document.createElement('span');
-    yearBadge.className =
+    const seloAno = document.createElement('span');
+    seloAno.className =
       'position-absolute top-0 start-0 m-2 badge bg-dark bg-opacity-75 text-primary border border-primary font-mono';
-    yearBadge.style.fontSize = '0.625rem';
-    yearBadge.textContent = itemNorm.releaseYear;
+    seloAno.style.fontSize = '0.625rem';
+    seloAno.textContent = itemNorm.anoLancamento;
 
-    frame.append(cover, yearBadge);
+    moldura.append(capa, seloAno);
 
-    const body = document.createElement('div');
-    const title = document.createElement('h4');
-    title.className = 'font-title fs-6 text-white mb-1 text-truncate';
-    title.textContent = itemNorm.titulo;
+    const corpo = document.createElement('section');
+    const titulo = document.createElement('h4');
+    titulo.className = 'font-title fs-6 text-white mb-1 text-truncate';
+    titulo.textContent = itemNorm.titulo;
 
-    const artist = document.createElement('p');
-    artist.className = 'font-mono text-secondary small mb-2 text-truncate';
-    artist.textContent = itemNorm.artista;
+    const artista = document.createElement('p');
+    artista.className = 'font-mono text-secondary small mb-2 text-truncate';
+    artista.textContent = itemNorm.artista;
 
-    const footer = document.createElement('div');
-    footer.className =
+    const rodape = document.createElement('footer');
+    rodape.className =
       'd-flex flex-wrap align-items-center justify-content-between gap-2 pt-2 border-top border-secondary-subtle';
 
-    const rateBtn = document.createElement('button');
-    rateBtn.type = 'button';
-    rateBtn.className = 'btn btn-sm btn-sonora-primary font-mono py-1 px-2';
-    rateBtn.style.fontSize = '0.7rem';
-    rateBtn.textContent = '★ Avaliar';
-    rateBtn.addEventListener('click', () => abrirModalAvaliacao(itemNorm));
+    const btnAvaliar = document.createElement('button');
+    btnAvaliar.type = 'button';
+    btnAvaliar.className = 'btn btn-sm btn-sonora-primary font-mono py-1 px-2';
+    btnAvaliar.style.fontSize = '0.7rem';
+    btnAvaliar.textContent = '★ Avaliar';
+    btnAvaliar.addEventListener('click', () => abrirModalAvaliacao(itemNorm));
 
-    const libBtn = document.createElement('button');
-    libBtn.type = 'button';
-    libBtn.className = 'btn btn-sm btn-sonora-pill font-mono py-1 px-2';
-    libBtn.style.fontSize = '0.7rem';
-    libBtn.textContent = '+ Biblioteca';
-    libBtn.addEventListener('click', () => salvarSemAvaliacao(itemNorm));
+    const btnBib = document.createElement('button');
+    btnBib.type = 'button';
+    btnBib.className = 'btn btn-sm btn-sonora-pill font-mono py-1 px-2';
+    btnBib.style.fontSize = '0.7rem';
+    btnBib.textContent = '+ Biblioteca';
+    btnBib.addEventListener('click', () => salvarSemAvaliacao(itemNorm));
 
-    const spotifyLink = document.createElement('a');
-    spotifyLink.className = 'spotify-attribution-pill';
-    spotifyLink.href = itemNorm.spotifyUrl;
-    spotifyLink.target = '_blank';
-    spotifyLink.rel = 'noopener noreferrer';
-    spotifyLink.textContent = 'Spotify ↗';
+    const linkSpotify = document.createElement('a');
+    linkSpotify.className = 'spotify-attribution-pill';
+    linkSpotify.href = itemNorm.spotifyUrl;
+    linkSpotify.target = '_blank';
+    linkSpotify.rel = 'noopener noreferrer';
+    linkSpotify.textContent = 'Spotify ↗';
 
-    footer.append(rateBtn, libBtn, spotifyLink);
-    body.append(title, artist, footer);
-    card.append(frame, body);
-    col.appendChild(card);
-    return col;
+    rodape.append(btnAvaliar, btnBib, linkSpotify);
+    corpo.append(titulo, artista, rodape);
+    cartao.append(moldura, corpo);
+    coluna.appendChild(cartao);
+    return coluna;
   }
 
-  async function executarBuscaSpotify(rawQuery) {
-    const query = (rawQuery || '').trim();
-    if (!query) return;
+  async function buscarNoSpotify(textoBruto) {
+    const termo = (textoBruto || '').trim();
+    if (!termo) return;
 
-    const feedbackArea = document.getElementById('spotifyFeedbackArea');
-    const resultsSection = document.getElementById('spotifyResultsSection');
-    const queryLabel = document.getElementById('spotifySearchQueryLabel');
-    const tracksGrid = document.getElementById('spotifyTracksGrid');
-    const albumsGrid = document.getElementById('spotifyAlbumsGrid');
+    const areaFeedback = document.getElementById('areaFeedbackSpotify');
+    const secaoResultados = document.getElementById('secaoResultadosSpotify');
+    const resumoBusca = document.getElementById('resumoBuscaSpotify');
+    const gradeFaixas = document.getElementById('gradeFaixasSpotify');
+    const gradeAlbuns = document.getElementById('gradeAlbunsSpotify');
 
-    if (!getUsuarioAtivo()) {
-      showGlobalAlert(
+    if (!carregarPerfilLocal()) {
+      exibirAvisoGlobal(
         'Faça login ou crie uma conta no Sonora FM antes de conectar e buscar no Spotify.',
         'warning',
-        'spotifyFeedbackArea'
+        'areaFeedbackSpotify'
       );
       return;
     }
 
-    if (!SonoraSpotify.isAuthenticated()) {
-      showGlobalAlert(
-        `Conecte sua conta Spotify para buscar "${query}" em tempo real.`,
+    if (!SpotifyService.estaConectado()) {
+      exibirAvisoGlobal(
+        `Conecte sua conta Spotify para buscar "${termo}" em tempo real.`,
         'warning',
-        'spotifyFeedbackArea'
+        'areaFeedbackSpotify'
       );
       return;
     }
 
-    if (feedbackArea) {
-      feedbackArea.innerHTML =
-        '<div class="font-mono small text-secondary mb-3">Buscando músicas e álbuns na Spotify Web API...</div>';
+    if (areaFeedback) {
+      areaFeedback.innerHTML =
+        '<p class="font-mono small text-secondary mb-3">Buscando músicas e álbuns na Spotify Web API...</p>';
     }
 
     try {
-      const data = await SonoraSpotify.searchCatalog(query, 'track,album', 8);
-      const tracks = (data.tracks && data.tracks.items) || [];
-      const albums = (data.albums && data.albums.items) || [];
+      const dados = await SpotifyService.buscarCatalogo(termo, 'track,album', 8);
+      const faixas = (dados.tracks && dados.tracks.items) || [];
+      const albuns = (dados.albums && dados.albums.items) || [];
 
-      if (feedbackArea) feedbackArea.textContent = '';
-      if (queryLabel) {
-        queryLabel.textContent = `"${query}" (${tracks.length} faixas • ${albums.length} álbuns)`;
+      if (areaFeedback) areaFeedback.textContent = '';
+      if (resumoBusca) {
+        resumoBusca.textContent = `"${termo}" (${faixas.length} faixas • ${albuns.length} álbuns)`;
       }
 
-      if (tracksGrid) {
-        tracksGrid.textContent = '';
-        tracks.forEach((t) =>
-          tracksGrid.appendChild(buildTrackCardElement(normalizarItemSpotify(t, 'track')))
-        );
+      if (gradeFaixas) {
+        gradeFaixas.textContent = '';
+        faixas.forEach((f) => gradeFaixas.appendChild(criarCardMusica(normalizarItem(f, 'track'))));
       }
 
-      if (albumsGrid) {
-        albumsGrid.textContent = '';
-        albums.forEach((a) =>
-          albumsGrid.appendChild(buildAlbumCardElement(normalizarItemSpotify(a, 'album')))
-        );
+      if (gradeAlbuns) {
+        gradeAlbuns.textContent = '';
+        albuns.forEach((a) => gradeAlbuns.appendChild(criarCardAlbum(normalizarItem(a, 'album'))));
       }
 
-      if (resultsSection) resultsSection.classList.remove('d-none');
-    } catch (err) {
-      showGlobalAlert(err.message, 'danger', 'spotifyFeedbackArea');
+      if (secaoResultados) secaoResultados.classList.remove('d-none');
+    } catch (erro) {
+      exibirAvisoGlobal(erro.message, 'danger', 'areaFeedbackSpotify');
     }
   }
 
-  if (searchForm) {
-    searchForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      executarBuscaSpotify(searchInput.value);
+  if (formBusca) {
+    formBusca.addEventListener('submit', (evento) => {
+      evento.preventDefault();
+      buscarNoSpotify(campoBusca.value);
     });
   }
 
-  if (searchInput) {
-    searchInput.addEventListener('input', () => {
-      clearTimeout(debounceTimer);
-      const val = searchInput.value.trim();
-      if (val.length >= 3 && SonoraSpotify.isAuthenticated()) {
-        debounceTimer = setTimeout(() => executarBuscaSpotify(val), 450);
+  if (campoBusca) {
+    campoBusca.addEventListener('input', () => {
+      clearTimeout(temporizadorBusca);
+      const valor = campoBusca.value.trim();
+      if (valor.length >= 3 && carregarPerfilLocal() && SpotifyService.estaConectado()) {
+        temporizadorBusca = setTimeout(() => buscarNoSpotify(valor), 450);
       }
     });
   }
 
-  genreButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      genreButtons.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      const genre = btn.textContent.trim();
-      if (searchInput) searchInput.value = genre;
-      executarBuscaSpotify(genre);
+  botoesGenero.forEach((botao) => {
+    botao.addEventListener('click', () => {
+      botoesGenero.forEach((b) => b.classList.remove('active'));
+      botao.classList.add('active');
+      const genero = botao.textContent.trim();
+      if (campoBusca) campoBusca.value = genero;
+      buscarNoSpotify(genero);
     });
   });
 
-  window.addEventListener('sonora:ready', carregarRecomendacoesPersonalizadas);
-  window.addEventListener('sonora:spotify-changed', carregarRecomendacoesPersonalizadas);
+  window.addEventListener('sonora:pronto', carregarRecomendacoes);
+  window.addEventListener('sonora:spotify-alterado', carregarRecomendacoes);
 });

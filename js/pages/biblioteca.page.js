@@ -1,7 +1,6 @@
 /**
  * Sonora FM - Controlador da página Perfil & Biblioteca (biblioteca.html)
- * Exibe dados do usuário ativo e TODOS os itens salvos na biblioteca (com e sem avaliação),
- * permitindo avaliar itens pendentes ou removê-los via JSON Server.
+ * Exibe os dados da conta ativa e todos os itens salvos na biblioteca (com e sem nota).
  */
 
 import {
@@ -10,66 +9,58 @@ import {
   removerItemBiblioteca
 } from '../service/api.service.js';
 import { carregarPerfilLocal } from '../service/storage.service.js';
-import { showGlobalAlert } from '../main.js';
+import { exibirAvisoGlobal } from '../main.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   const $ = window.jQuery;
-  const libraryGrid = document.getElementById('libraryItemsGrid');
-  const feedbackArea = document.getElementById('libraryFeedbackArea');
+  const gradeBiblioteca = document.getElementById('gradeBiblioteca');
+  const areaAvisos = document.getElementById('avisoBiblioteca');
 
-  let todosItens = [];
-  let filtroBiblioteca = 'all';
+  let itensBiblioteca = [];
+  let filtroAtual = 'all';
 
-  function getUsuarioAtivo() {
-    return carregarPerfilLocal();
-  }
+  function atualizarCabecalhoPerfil(perfilSpotify = null) {
+    const usuario = carregarPerfilLocal();
+    const nomeEl = document.getElementById('perfilNome');
+    const emailEl = document.getElementById('perfilEmail');
+    const bioEl = document.getElementById('perfilBio');
+    const seloPlataforma = document.getElementById('perfilPlataforma');
+    const dataCadastroEl = document.getElementById('perfilDataCadastro');
+    const fotoEl = document.getElementById('perfilFoto');
+    const linkSpotifyEl = document.getElementById('perfilLinkSpotify');
 
-  function renderPerfilCabecalho(spotifyProfile = null) {
-    const user = getUsuarioAtivo();
-    const profileName = document.getElementById('profileDisplayName');
-    const profileHandle = document.getElementById('profileHandle');
-    const profileBio = document.getElementById('profileBio');
-    const profilePlatformBadge = document.getElementById('profilePlatformBadge');
-    const profileMemberSince = document.getElementById('profileMemberSince');
-    const profileAvatar = document.getElementById('profileAvatarImg');
-    const profileSpotifyLink = document.getElementById('profileSpotifyLink');
-
-    if (user) {
-      if (profileName) profileName.textContent = user.nome;
-      if (profileHandle) profileHandle.textContent = `// ${user.email}`;
-      if (profilePlatformBadge) profilePlatformBadge.textContent = user.plataforma || 'Spotify';
-      if (profileBio) {
-        profileBio.textContent = `Conta ativa no Sonora FM sincronizada com ${user.plataforma || 'Spotify'}.`;
+    if (usuario) {
+      if (nomeEl) nomeEl.textContent = usuario.nome;
+      if (emailEl) emailEl.textContent = `// ${usuario.email}`;
+      if (seloPlataforma) seloPlataforma.textContent = usuario.plataforma || 'Spotify';
+      if (bioEl) {
+        bioEl.textContent = `Conta ativa no Sonora FM sincronizada com ${usuario.plataforma || 'Spotify'}.`;
       }
-      if (profileMemberSince && user.criadoEm) {
-        const dt = new Date(user.criadoEm);
-        profileMemberSince.textContent = `Membro desde ${dt.toLocaleDateString('pt-BR')}`;
+      if (dataCadastroEl && usuario.criadoEm) {
+        const data = new Date(usuario.criadoEm);
+        dataCadastroEl.textContent = `Membro desde ${data.toLocaleDateString('pt-BR')}`;
       }
     } else {
-      if (profileName) profileName.textContent = 'Visitante';
-      if (profileHandle) profileHandle.textContent = '// Sem conta conectada';
-      if (profileBio) {
-        profileBio.textContent =
+      if (nomeEl) nomeEl.textContent = 'Visitante';
+      if (emailEl) emailEl.textContent = '// Sem conta ativa';
+      if (bioEl) {
+        bioEl.textContent =
           'Crie sua conta do zero na página de Cadastro para montar sua biblioteca pessoal.';
       }
     }
 
-    if (spotifyProfile) {
-      const avatarUrl =
-        Array.isArray(spotifyProfile.images) && spotifyProfile.images.length > 0
-          ? spotifyProfile.images[0].url
+    if (perfilSpotify) {
+      const urlFoto =
+        Array.isArray(perfilSpotify.images) && perfilSpotify.images.length > 0
+          ? perfilSpotify.images[0].url
           : null;
-      if (profileAvatar && avatarUrl) {
-        profileAvatar.src = avatarUrl;
-        profileAvatar.removeAttribute('srcset');
+      if (fotoEl && urlFoto) {
+        fotoEl.src = urlFoto;
+        fotoEl.removeAttribute('srcset');
       }
-      if (
-        profileSpotifyLink &&
-        spotifyProfile.external_urls &&
-        spotifyProfile.external_urls.spotify
-      ) {
-        profileSpotifyLink.href = spotifyProfile.external_urls.spotify;
-        profileSpotifyLink.classList.remove('d-none');
+      if (linkSpotifyEl && perfilSpotify.external_urls && perfilSpotify.external_urls.spotify) {
+        linkSpotifyEl.href = perfilSpotify.external_urls.spotify;
+        linkSpotifyEl.classList.remove('d-none');
       }
     }
   }
@@ -78,50 +69,51 @@ document.addEventListener('DOMContentLoaded', () => {
     const totalEl = document.getElementById('statTotalItens');
     const avaliadosEl = document.getElementById('statTotalAvaliados');
     const mediaEl = document.getElementById('statMediaNotas');
-    const generoEl = document.getElementById('statGeneroPrincipal');
+    const artistaEl = document.getElementById('statArtistaPrincipal');
 
-    const avaliados = todosItens.filter((i) => Boolean(i.avaliado));
+    const avaliados = itensBiblioteca.filter((i) => Boolean(i.avaliado));
     const somaNotas = avaliados.reduce((acc, i) => acc + (Number(i.nota) || 0), 0);
     const media = avaliados.length > 0 ? (somaNotas / avaliados.length).toFixed(1) : '0.0';
 
-    const contagemGeneros = {};
-    todosItens.forEach((i) => {
-      const g = i.genero || 'OUTRO';
-      contagemGeneros[g] = (contagemGeneros[g] || 0) + 1;
+    const contagemArtistas = {};
+    itensBiblioteca.forEach((item) => {
+      const artistaPrincipal = (item.artista || '').split(',')[0].trim();
+      if (artistaPrincipal) {
+        contagemArtistas[artistaPrincipal] = (contagemArtistas[artistaPrincipal] || 0) + 1;
+      }
     });
-    const topGenero = Object.entries(contagemGeneros).sort((a, b) => b[1] - a[1])[0]?.[0] || '--';
+    const artistaMaisSalvo =
+      Object.entries(contagemArtistas).sort((a, b) => b[1] - a[1])[0]?.[0] || '--';
 
-    if (totalEl) totalEl.textContent = String(todosItens.length);
+    if (totalEl) totalEl.textContent = String(itensBiblioteca.length);
     if (avaliadosEl) avaliadosEl.textContent = String(avaliados.length);
     if (mediaEl) mediaEl.textContent = `${media}★`;
-    if (generoEl) generoEl.textContent = topGenero;
+    if (artistaEl) artistaEl.textContent = artistaMaisSalvo;
   }
 
-  function renderBiblioteca() {
-    if (!$ || !libraryGrid) return;
-    const $grid = $(libraryGrid);
-    $grid.empty();
+  function renderizarBiblioteca() {
+    if (!$ || !gradeBiblioteca) return;
+    const $grade = $(gradeBiblioteca);
+    $grade.empty();
 
-    const filtrados = todosItens.filter((item) => {
-      if (filtroBiblioteca === 'rated') return Boolean(item.avaliado);
-      if (filtroBiblioteca === 'unrated') return !item.avaliado;
+    const filtrados = itensBiblioteca.filter((item) => {
+      if (filtroAtual === 'rated') return Boolean(item.avaliado);
+      if (filtroAtual === 'unrated') return !item.avaliado;
       return true;
     });
 
     if (filtrados.length === 0) {
-      $grid.append(
+      $grade.append(
         $('<div>')
           .addClass('col-12')
           .append(
-            $('<div>')
+            $('<article>')
               .addClass('card-sonora text-center py-5 font-mono')
               .append($('<h4>').addClass('font-title text-white mb-2').text('Biblioteca vazia'))
               .append(
                 $('<p>')
                   .addClass('text-secondary small mb-3')
-                  .text(
-                    'Busque músicas e álbuns na aba Descoberta ou avalie em Músicas Avaliadas para preencher sua biblioteca.'
-                  )
+                  .text('Busque músicas e álbuns na aba Descoberta para salvar na sua biblioteca.')
               )
               .append(
                 $('<a>')
@@ -135,24 +127,24 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     filtrados.forEach((item) => {
-      const col = $('<div>').addClass('col-12 col-sm-6 col-lg-3');
-      const card = $('<div>').addClass(
+      const coluna = $('<div>').addClass('col-12 col-sm-6 col-lg-3');
+      const cartao = $('<article>').addClass(
         'card-sonora h-100 d-flex flex-column justify-content-between'
       );
 
-      const frame = $('<div>').addClass('album-cover-frame');
-      const img = $('<img>')
+      const moldura = $('<figure>').addClass('album-cover-frame');
+      const imagem = $('<img>')
         .attr('src', item.capaUrl || 'assets/img/album-neon-horizons-400w.webp')
         .attr('alt', `Capa de ${item.titulo}`);
 
-      const typeBadge = $('<span>')
+      const seloTipo = $('<span>')
         .addClass(
           'position-absolute top-0 start-0 m-2 badge bg-dark bg-opacity-75 text-primary border border-primary font-mono'
         )
         .css('font-size', '0.625rem')
         .text(item.tipo === 'album' ? 'ÁLBUM' : 'FAIXA');
 
-      const statusBadge = $('<span>')
+      const seloNota = $('<span>')
         .addClass(
           'position-absolute bottom-0 end-0 m-2 badge bg-dark bg-opacity-75 font-mono d-flex align-items-center gap-1'
         )
@@ -164,41 +156,37 @@ document.addEventListener('DOMContentLoaded', () => {
         )
         .text(item.avaliado ? `★ ${Number(item.nota).toFixed(1)}` : 'Sem nota');
 
-      frame.append(img, typeBadge, statusBadge);
+      moldura.append(imagem, seloTipo, seloNota);
 
-      const body = $('<div>');
-      const title = $('<h4>')
+      const corpo = $('<section>');
+      const titulo = $('<h4>')
         .addClass('font-title fs-6 text-white mb-1 text-truncate')
         .text(item.titulo)
         .attr('title', item.titulo);
-      const artist = $('<p>')
+      const artista = $('<p>')
         .addClass('font-mono text-secondary small mb-2 text-truncate')
         .text(item.artista)
         .attr('title', item.artista);
 
-      const actions = $('<div>').addClass(
+      const acoes = $('<footer>').addClass(
         'd-flex flex-wrap align-items-center justify-content-between gap-2 pt-2 border-top border-secondary-subtle'
       );
 
       if (!item.avaliado) {
-        const rateBtn = $('<button>')
+        const botaoAvaliar = $('<button>')
           .attr('type', 'button')
           .addClass('btn btn-sm btn-sonora-primary font-mono py-1 px-2')
           .css('font-size', '0.7rem')
           .text('★ Avaliar')
           .on('click', () => abrirModalAvaliacaoRapida(item));
-        actions.append(rateBtn);
+        acoes.append(botaoAvaliar);
       } else {
-        actions.append(
-          $('<span>')
-            .addClass('badge-synth')
-            .text(item.genero || 'AVALIADO')
-        );
+        acoes.append($('<span>').addClass('badge-synth').text('AVALIADO'));
       }
 
-      const rightBtns = $('<div>').addClass('d-flex align-items-center gap-1 ms-auto');
+      const botoesDireita = $('<div>').addClass('d-flex align-items-center gap-1 ms-auto');
       if (item.spotifyUrl) {
-        rightBtns.append(
+        botoesDireita.append(
           $('<a>')
             .addClass('spotify-attribution-pill')
             .attr('href', item.spotifyUrl)
@@ -207,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
             .text('Spotify ↗')
         );
       }
-      rightBtns.append(
+      botoesDireita.append(
         $('<button>')
           .attr('type', 'button')
           .addClass('btn btn-sm btn-outline-secondary py-0 px-1')
@@ -217,111 +205,109 @@ document.addEventListener('DOMContentLoaded', () => {
             try {
               await removerItemBiblioteca(item.id);
               await carregarBiblioteca();
-            } catch (err) {
-              showGlobalAlert(err.message, 'danger', 'libraryFeedbackArea');
+            } catch (erro) {
+              exibirAvisoGlobal(erro.message, 'danger', 'avisoBiblioteca');
             }
           })
       );
 
-      actions.append(rightBtns);
-      body.append(title, artist, actions);
-      card.append(frame, body);
-      col.append(card);
+      acoes.append(botoesDireita);
+      corpo.append(titulo, artista, acoes);
+      cartao.append(moldura, corpo);
+      coluna.append(cartao);
 
-      col.hide().appendTo($grid).fadeIn(220);
+      coluna.hide().appendTo($grade).fadeIn(220);
     });
   }
 
   function abrirModalAvaliacaoRapida(item) {
-    const modalEl = document.getElementById('quickRateModal');
-    const idInput = document.getElementById('quickRateItemId');
-    const titleLabel = document.getElementById('quickRateTrackTitle');
+    const modalEl = document.getElementById('modalAvaliacaoRapida');
+    const campoId = document.getElementById('rapidaIdItem');
+    const tituloItem = document.getElementById('rapidaTituloItem');
 
-    if (!modalEl || !idInput || !titleLabel) return;
-    idInput.value = item.id;
-    titleLabel.textContent = `${item.titulo} — ${item.artista}`;
+    if (!modalEl || !campoId || !tituloItem) return;
+    campoId.value = item.id;
+    tituloItem.textContent = `${item.titulo} — ${item.artista}`;
 
     if (window.bootstrap && bootstrap.Modal) {
       bootstrap.Modal.getOrCreateInstance(modalEl).show();
     }
   }
 
-  const quickRateForm = document.getElementById('quickRateForm');
-  if (quickRateForm) {
-    quickRateForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const id = document.getElementById('quickRateItemId').value;
-      const nota = Number(document.getElementById('quickRateNota').value);
-      const genero = document.getElementById('quickRateGenero').value;
-      const favorita = document.getElementById('quickRateFav').checked;
-      const comentario = document.getElementById('quickRateComment').value.trim();
+  const formRapido = document.getElementById('formAvaliacaoRapida');
+  if (formRapido) {
+    formRapido.addEventListener('submit', async (evento) => {
+      evento.preventDefault();
+      const id = document.getElementById('rapidaIdItem').value;
+      const nota = Number(document.getElementById('rapidaNota').value);
+      const favorita = document.getElementById('rapidaFavorita').checked;
+      const comentario = document.getElementById('rapidaComentario').value.trim();
 
       try {
         await atualizarItemBiblioteca(id, {
           nota,
-          genero,
           favorita,
           comentario,
           avaliado: true
         });
-        const modalEl = document.getElementById('quickRateModal');
-        const inst = window.bootstrap && bootstrap.Modal.getInstance(modalEl);
-        if (inst) inst.hide();
-        quickRateForm.reset();
-        showGlobalAlert(
+        const modalEl = document.getElementById('modalAvaliacaoRapida');
+        const instancia = window.bootstrap && bootstrap.Modal.getInstance(modalEl);
+        if (instancia) instancia.hide();
+        formRapido.reset();
+        exibirAvisoGlobal(
           'Avaliação salva! Agora este item também aparece em Músicas Avaliadas.',
           'success',
-          'libraryFeedbackArea'
+          'avisoBiblioteca'
         );
         await carregarBiblioteca();
-      } catch (err) {
-        showGlobalAlert(err.message, 'danger', 'libraryFeedbackArea');
+      } catch (erro) {
+        exibirAvisoGlobal(erro.message, 'danger', 'avisoBiblioteca');
       }
     });
   }
 
   async function carregarBiblioteca() {
-    const user = getUsuarioAtivo();
-    if (!user) {
-      todosItens = [];
+    const usuario = carregarPerfilLocal();
+    if (!usuario) {
+      itensBiblioteca = [];
       atualizarMetricas();
-      renderBiblioteca();
-      if (feedbackArea) {
-        showGlobalAlert(
+      renderizarBiblioteca();
+      if (areaAvisos) {
+        exibirAvisoGlobal(
           'Crie sua conta em Cadastro para salvar músicas na sua biblioteca pessoal.',
           'warning',
-          'libraryFeedbackArea'
+          'avisoBiblioteca'
         );
       }
       return;
     }
 
     try {
-      todosItens = await listarItens(user.email);
-      if (feedbackArea) feedbackArea.textContent = '';
+      itensBiblioteca = await listarItens(usuario.email);
+      if (areaAvisos) areaAvisos.textContent = '';
       atualizarMetricas();
-      renderBiblioteca();
-    } catch (err) {
-      todosItens = [];
+      renderizarBiblioteca();
+    } catch (erro) {
+      itensBiblioteca = [];
       atualizarMetricas();
-      renderBiblioteca();
-      showGlobalAlert(err.message, 'danger', 'libraryFeedbackArea');
+      renderizarBiblioteca();
+      exibirAvisoGlobal(erro.message, 'danger', 'avisoBiblioteca');
     }
   }
 
   if ($) {
-    $('[data-library-filter]').on('click', function () {
-      $('[data-library-filter]').removeClass('active');
+    $('[data-filtro-biblioteca]').on('click', function () {
+      $('[data-filtro-biblioteca]').removeClass('active');
       $(this).addClass('active');
-      filtroBiblioteca = $(this).attr('data-library-filter');
-      renderBiblioteca();
+      filtroAtual = $(this).attr('data-filtro-biblioteca');
+      renderizarBiblioteca();
     });
   }
 
-  window.addEventListener('sonora:ready', (e) => {
-    renderPerfilCabecalho(e.detail && e.detail.spotifyProfile);
+  window.addEventListener('sonora:pronto', (evento) => {
+    atualizarCabecalhoPerfil(evento.detail && evento.detail.perfilSpotify);
   });
 
-  renderPerfilCabecalho();
+  atualizarCabecalhoPerfil();
   carregarBiblioteca();
 });
