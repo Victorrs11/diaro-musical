@@ -223,4 +223,10 @@ async function iniciarAplicacao() {
   window.dispatchEvent(new CustomEvent('sonora:pronto', { detail: window.estadoSonora }));
 }
 
+window.addEventListener('sonora:api-offline', (evento) => {
+  if (evento.detail && evento.detail.mensagem) {
+    exibirAvisoGlobal(evento.detail.mensagem, 'info');
+  }
+});
+
 document.addEventListener('DOMContentLoaded', iniciarAplicacao);
