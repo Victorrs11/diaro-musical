@@ -56,8 +56,11 @@
             Acesse sua biblioteca musical e sincronize suas plataformas no Sonora FM.
           </p>
 
-          <!-- Formulário com validação Bootstrap 5.3 -->
-          <form class="needs-validation" novalidate onsubmit="event.preventDefault(); window.location.href = 'index.html';">
+          <div id="spotifyAuthAlert"></div>
+          <div id="loginFeedback"></div>
+
+          <!-- Formulário com validação Bootstrap 5.3 + Regex (ID 11 & ID 12) -->
+          <form id="loginForm" class="needs-validation" novalidate>
             <!-- Campo Identificador / Email -->
             <div class="mb-3">
               <label for="usernameInput" class="form-label font-label text-white small text-uppercase">Identificador / E-mail</label>
@@ -79,8 +82,8 @@
                 <span class="input-group-text bg-dark border-secondary-subtle text-secondary">
                   <span class="material-symbols-outlined fs-6">lock</span>
                 </span>
-                <input type="password" class="form-control form-control-sonora" id="passwordInput" placeholder="••••••••••••" required>
-                <button class="btn btn-outline-secondary border-secondary-subtle" type="button" onclick="togglePasswordVisibility('passwordInput', 'pwdIcon')">
+                <input type="password" class="form-control form-control-sonora" id="passwordInput" placeholder="••••••••••••" required minlength="8">
+                <button class="btn btn-outline-secondary border-secondary-subtle" type="button" data-toggle-password="passwordInput">
                   <span class="material-symbols-outlined fs-6" id="pwdIcon">visibility</span>
                 </button>
                 <div class="invalid-feedback font-mono small">A senha é obrigatória.</div>
@@ -103,37 +106,9 @@
             </button>
           </form>
 
-          <!-- Conexão Rápida com Streaming -->
-          <div class="position-relative text-center my-3">
-            <hr class="border-secondary-subtle">
-            <span class="position-absolute top-50 start-50 translate-middle px-3 bg-dark text-secondary font-mono" style="font-size: 11px;">OU VIA STREAMING</span>
-          </div>
-
-          <div class="row g-2 mb-4">
-            <div class="col-6 col-sm-3">
-              <button class="btn btn-outline-secondary w-100 font-mono small py-1 d-flex align-items-center justify-content-center gap-1">
-                <span class="material-symbols-outlined fs-6 text-success">graphic_eq</span>
-                <span>Spotify</span>
-              </button>
-            </div>
-            <div class="col-6 col-sm-3">
-              <button class="btn btn-outline-secondary w-100 font-mono small py-1 d-flex align-items-center justify-content-center gap-1">
-                <span class="material-symbols-outlined fs-6 text-danger">music_note</span>
-                <span>Apple</span>
-              </button>
-            </div>
-            <div class="col-6 col-sm-3">
-              <button class="btn btn-outline-secondary w-100 font-mono small py-1 d-flex align-items-center justify-content-center gap-1">
-                <span class="material-symbols-outlined fs-6 text-warning">cloud</span>
-                <span>SoundCloud</span>
-              </button>
-            </div>
-            <div class="col-6 col-sm-3">
-              <button class="btn btn-outline-secondary w-100 font-mono small py-1 d-flex align-items-center justify-content-center gap-1">
-                <span class="material-symbols-outlined fs-6 text-danger">play_arrow</span>
-                <span>YouTube</span>
-              </button>
-            </div>
+          <!-- Aviso de conexão com Spotify -->
+          <div class="text-center font-mono text-secondary small mb-3">
+            Após entrar na sua conta Sonora FM, você poderá conectar o Spotify pela barra lateral.
           </div>
 
           <!-- Link para Cadastro -->
@@ -153,10 +128,12 @@
     Sonora FM &copy; 2026 // Digital Synth Audio Architecture
   </footer>
 
-  <!-- Bootstrap 5.3 JS Bundle (via NPM) -->
-  <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-  <!-- Main Script -->
-  <script src="js/main.js"></script>
+  <!-- Bibliotecas via CDN (compatível com GitHub Pages) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <!-- Módulos da Aplicação -->
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/pages/login.page.js"></script>
 </body>
 </html>
 

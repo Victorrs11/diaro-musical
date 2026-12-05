@@ -11918,7 +11918,18 @@ body {
   }
 }
 
-h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6, .font-title {
+h1, .h1,
+h2,
+.h2,
+h3,
+.h3,
+h4,
+.h4,
+h5,
+.h5,
+h6,
+.h6,
+.font-title {
   font-family: "Outfit", sans-serif;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -12462,6 +12473,36 @@ h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6, .font-title {
   align-items: flex-end;
   justify-content: space-between;
   padding: 0 0.5rem;
+}
+
+.spotify-track-cover {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.375rem;
+  object-fit: cover;
+  border: 0.0625rem solid #484554;
+  flex-shrink: 0;
+  display: block;
+}
+
+.spotify-attribution-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background-color: rgba(29, 185, 84, 0.14);
+  color: #1ed760;
+  border: 0.0625rem solid rgba(29, 185, 84, 0.4);
+  font-family: "Comfortaa", cursive, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.25rem 0.7rem;
+  border-radius: 50rem;
+  text-decoration: none;
+}
+.spotify-attribution-pill:hover {
+  color: #ffffff;
+  border-color: #1ed760;
 }
 
 /*# sourceMappingURL=main.css.map */

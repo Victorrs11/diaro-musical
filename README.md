@@ -21,13 +21,13 @@ O **Sonora FM** é uma aplicação web responsiva projetada para amantes de mús
 * **Estilização:** Bootstrap 5.3 + Sass (SCSS)
 * **Lógica / DOM:** JavaScript Vanilla (ES6+)
 * **Bibliotecas JS:** jQuery (com plugin de máscara/interatividade)
-* **API Pública:** API REST do Last.fm (Justificativa:A escolha da API pública do Last.fm justifica-se por oferecer acesso gratuito a um acervo completo de metadados de músicas, álbuns e artistas em formato JSON. Ela permite consultar faixas populares em tempo real, realizar buscas instantâneas e explorar gêneros musicais, viabilizando o consumo assíncrono via fetch/async-await para enriquecer a experiência do Sonora FM e manter o backlog dinâmico sem requerer autenticação complexa (OAuth).)  (`chart.gettoptracks`, `track.search`, `tag.gettoptracks`) 
-* **API Fake / Persistência:** JSON Server & Web Storage (`localStorage`)
+* **API Pública:** Spotify Web API (OAuth 2.0 PKCE: `/v1/me`, `/v1/search`, `/v1/me/library`, `/v1/me/library/contains`)
+* **API Fake / Persistência:** JSON Server (`db.json` na porta `3000`) & Web Storage (`localStorage`)
 
 ---
 
 ## 🚀 Link para o Site em Produção
-* **GitHub Pages:** a partir da Entrega 3
+* **GitHub Pages:** https://victorrs11.github.io/diaro-musical/
 
 ---
 
@@ -47,8 +47,12 @@ O **Sonora FM** é uma aplicação web responsiva projetada para amantes de mús
    ```bash
    npm install
    ```
-3. **Executar a aplicação:**
-   * Abra a pasta `diaro-musical` no VS Code e inicie o `index.html` com o **Live Server**.
+3. **Iniciar a API Fake (JSON Server na porta 3000):**
+   ```bash
+   npm run api
+   ```
+4. **Executar a aplicação:**
+   * Em outro terminal ou no VS Code, abra o `index.html` com o **Live Server** usando **`http://127.0.0.1:5500/...`** (o Spotify exige `127.0.0.1` em vez de `localhost`).
    * *(Opcional)* Caso edite algum arquivo em `scss/`, recompile o CSS com `npm run build:css`.
 
 ---
@@ -84,26 +88,26 @@ O **Sonora FM** é uma aplicação web responsiva projetada para amantes de mús
 
 #### RA2 - Realizar tratamento de formulários e aplicar validações customizadas no lado cliente.
 
-- [ ] ID 11 - Implementa validação HTML nativa (campos obrigatórios, tipos, limites de caracteres) com mensagens de erro/sucesso no lado cliente.
-- [ ] ID 12 - Aplica expressões regulares (REGEX) para validações customizadas (e-mail, telefone, datas, etc.)
-- [ ] ID 13 - Utiliza elementos de seleção em formulários (checkbox, radio, select) para coleta de dados.
-- [ ] ID 14 - Implementa leitura e escrita no Web Storage (localStorage/sessionStorage) para persistir dados localmente.
+- [x] ID 11 - Implementa validação HTML nativa (campos obrigatórios, tipos, limites de caracteres) com mensagens de erro/sucesso no lado cliente.
+- [x] ID 12 - Aplica expressões regulares (REGEX) para validações customizadas (e-mail, telefone, datas, etc.)
+- [x] ID 13 - Utiliza elementos de seleção em formulários (checkbox, radio, select) para coleta de dados.
+- [x] ID 14 - Implementa leitura e escrita no Web Storage (localStorage/sessionStorage) para persistir dados localmente.
 
 #### RA3 - Aplicar ferramentas para otimização do processo de desenvolvimento web.
 
 - [x] ID 15 - Configura ambiente com Node.js e NPM para gerenciamento de pacotes e dependências.
 - [x] ID 16 - Utiliza boas práticas de versionamento no Git/GitHub (branch main ou branches específicos, uso de .gitignore).
-- [ ] ID 17 - Mantém um README.md padronizado, conforme template da disciplina, com checklist preenchido.
-- [ ] ID 18 - Organiza arquivos do projeto de forma modular, seguindo padrão de exemplo fornecido.
-- [ ] ID 19 - Configura linters e formatadores (ESLint, Prettier) para manter qualidade e padronização do código.
+- [x] ID 17 - Mantém um README.md padronizado, conforme template da disciplina, com checklist preenchido.
+- [x] ID 18 - Organiza arquivos do projeto de forma modular, seguindo padrão de exemplo fornecido.
+- [x] ID 19 - Configura linters e formatadores (ESLint, Prettier) para manter qualidade e padronização do código.
 
 #### RA4 - Aplicar bibliotecas de funções e componentes em JavaScript para aprimorar a interatividade de páginas web.
 
-- [ ] ID 20 - Utiliza jQuery para manipulação do DOM e interatividade (eventos, animações, manipulação de elementos)
-- [ ] ID 21 - Integra e configura um plugin jQuery relevante (ex.: jQuery Mask Plugin).
+- [x] ID 20 - Utiliza jQuery para manipulação do DOM e interatividade (eventos, animações, manipulação de elementos)
+- [x] ID 21 - Integra e configura um plugin jQuery relevante (ex.: jQuery Mask Plugin).
 
 #### RA5 - Efetuar requisições assíncronas para uma API fake e APIs públicas, permitindo a obtenção e manipulação de dados dinamicamente.
 
-- [ ] ID 22 - Realiza requisições assíncronas para uma API fake (ex.: JSON Server) para persistir dados de um formulário.
-- [ ] ID 23 - Realiza requisições assíncronas para uma API fake para exibir dados na página.
-- [ ] ID 24 - Realiza requisições assíncronas para APIs públicas reais (OpenWeather, ViaCEP etc.), exibindo os dados e tratando erros.
+- [x] ID 22 - Realiza requisições assíncronas para uma API fake (ex.: JSON Server) para persistir dados de um formulário.
+- [x] ID 23 - Realiza requisições assíncronas para uma API fake para exibir dados na página.
+- [x] ID 24 - Realiza requisições assíncronas para APIs públicas reais (OpenWeather, ViaCEP etc.), exibindo os dados e tratando erros.

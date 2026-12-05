@@ -68,14 +68,26 @@
       </a>
     </nav>
 
+    <!-- Conexão Spotify -->
+    <div class="mb-3">
+      <button type="button" id="sidebarSpotifyConnectBtn" data-spotify-login class="btn btn-sm btn-sonora-primary w-100 d-flex align-items-center justify-content-center gap-2 font-mono">
+        <span class="material-symbols-outlined fs-6">graphic_eq</span>
+        <span>Conectar Spotify</span>
+      </button>
+      <button type="button" id="sidebarSpotifyLogoutBtn" data-spotify-logout class="btn btn-sm btn-outline-secondary w-100 d-none align-items-center justify-content-center gap-2 font-mono">
+        <span class="material-symbols-outlined fs-6">link_off</span>
+        <span>Desconectar Spotify</span>
+      </button>
+    </div>
+
     <!-- Perfil do Usuário na Sidebar -->
     <div class="d-flex align-items-center gap-3 pt-3 border-top border-secondary-subtle">
-      <img src="assets/img/avatar-alex-400w.webp" srcset="assets/img/avatar-alex-400w.webp 400w, assets/img/avatar-alex-800w.webp 800w" sizes="2.5rem" alt="Avatar de Alex Rivera" class="sidebar-avatar-img" width="40" height="40">
-      <div class="d-flex flex-column">
-        <span class="font-title text-white fw-bold small">Alex Rivera</span>
-        <span class="font-mono text-secondary" style="font-size: 0.6875rem;">PRO ARCHIVIST</span>
+      <img id="sidebarUserAvatar" src="assets/img/avatar-alex-400w.webp" srcset="assets/img/avatar-alex-400w.webp 400w, assets/img/avatar-alex-800w.webp 800w" sizes="2.5rem" alt="Avatar do usuário" class="sidebar-avatar-img" width="40" height="40">
+      <div class="d-flex flex-column min-w-0">
+        <span id="sidebarUserName" class="font-title text-white fw-bold small text-truncate">Visitante</span>
+        <span id="sidebarUserHandle" class="font-mono text-secondary text-truncate" style="font-size: 0.6875rem;">Crie sua conta</span>
       </div>
-      <a href="login.html" class="ms-auto text-secondary hover-text-white" data-bs-toggle="tooltip" data-bs-placement="top" title="Sair / Trocar de conta">
+      <a id="sidebarAccountAction" href="login.html" class="ms-auto text-secondary hover-text-white" data-bs-toggle="tooltip" data-bs-placement="top" title="Entrar / Sair">
         <span class="material-symbols-outlined fs-5">logout</span>
       </a>
     </div>
@@ -85,50 +97,53 @@
   <main class="main-content-layout pt-lg-4 pt-5">
     <div class="container-fluid px-0">
 
-      <!-- Header do Perfil (Alex Rivera) -->
+      <!-- Header do Perfil (Dinâmico conforme conta ativa) -->
       <section class="card-sonora p-4 p-md-5 mb-4 position-relative overflow-hidden bg-opacity-75">
         <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-4">
           <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-4">
             <div class="profile-avatar-box">
-              <img src="assets/img/avatar-alex-400w.webp" srcset="assets/img/avatar-alex-400w.webp 400w, assets/img/avatar-alex-800w.webp 800w" sizes="(max-width: 767px) 6rem, 8rem" alt="Alex Rivera" class="profile-avatar-img">
-              <span class="lvl-badge">LVL 42</span>
+              <img id="profileAvatarImg" src="assets/img/avatar-alex-400w.webp" srcset="assets/img/avatar-alex-400w.webp 400w, assets/img/avatar-alex-800w.webp 800w" sizes="(max-width: 767px) 6rem, 8rem" alt="Foto de perfil" class="profile-avatar-img">
+              <span class="lvl-badge">SONORA</span>
             </div>
             <div>
               <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-                <h2 class="font-title sonora-hero-title text-white fw-bold mb-0">Alex Rivera</h2>
-                <span class="font-mono text-secondary small">// @alex_synth</span>
-                <span class="badge bg-primary-subtle text-primary border border-primary font-mono small">SOUND ARCHIVIST</span>
+                <h2 id="profileDisplayName" class="font-title sonora-hero-title text-white fw-bold mb-0">Visitante</h2>
+                <span id="profileHandle" class="font-mono text-secondary small">// Sem conta ativa</span>
+                <span id="profilePlatformBadge" class="badge bg-primary-subtle text-primary border border-primary font-mono small">CONTA LOCAL</span>
+                <a id="profileSpotifyLink" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="spotify-attribution-pill d-none">Perfil no Spotify ↗</a>
               </div>
-              <p class="font-mono text-secondary sonora-lead-text mb-2 max-w-650">
-                Entusiasta de synthwave analógico, chiptune 8-bit e restauração de áudio em altíssima fidelidade. Arquivista ativo do ecossistema Sonora FM.
+              <p id="profileBio" class="font-mono text-secondary sonora-lead-text mb-2 max-w-650">
+                Crie sua conta do zero para salvar e avaliar músicas e álbuns do Spotify na sua biblioteca.
               </p>
               <div class="d-flex flex-wrap align-items-center gap-3 font-mono small text-secondary">
                 <span class="text-primary d-flex align-items-center gap-1">
                   <span class="spinner-grow spinner-grow-sm text-primary" role="status"></span>
-                  Online // DS-LINK 01
+                  Sonora FM // Biblioteca Pessoal
                 </span>
                 <span>•</span>
                 <span class="d-flex align-items-center gap-1">
                   <span class="material-symbols-outlined fs-6 text-warning">calendar_today</span>
-                  Membro desde Outubro 2022
+                  <span id="profileMemberSince">Novo perfil</span>
                 </span>
               </div>
             </div>
           </div>
           <div class="d-flex gap-2 align-self-start align-self-md-center">
-            <button class="btn btn-sonora-primary d-inline-flex align-items-center gap-2">
-              <span class="material-symbols-outlined fs-6">edit</span>
-              <span>Editar Perfil</span>
-            </button>
-            <button class="btn btn-outline-secondary d-inline-flex align-items-center gap-2">
-              <span class="material-symbols-outlined fs-6">share</span>
-              <span>Compartilhar</span>
-            </button>
+            <a href="cadastro.html" class="btn btn-sonora-primary d-inline-flex align-items-center gap-2">
+              <span class="material-symbols-outlined fs-6">person_add</span>
+              <span>Nova Conta</span>
+            </a>
+            <a href="descoberta.html" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2">
+              <span class="material-symbols-outlined fs-6">explore</span>
+              <span>Descobrir</span>
+            </a>
           </div>
         </div>
       </section>
 
-      <!-- Seção 2: Estatísticas Táteis // Sound Registry (Bootstrap 5.3 Grid) -->
+      <div id="libraryFeedbackArea"></div>
+
+      <!-- Seção 2: Estatísticas Dinâmicas da Biblioteca -->
       <section class="mb-5">
         <h3 class="font-title fs-5 text-white mb-3 d-flex align-items-center gap-2">
           <span class="material-symbols-outlined text-primary">monitoring</span>
@@ -136,49 +151,45 @@
         </h3>
 
         <div class="row g-3">
-          <!-- Métrica 1 -->
           <div class="col-12 col-sm-6 col-lg-3">
             <div class="card-sonora h-100 d-flex flex-column justify-content-between p-3">
               <div class="d-flex justify-content-between align-items-center mb-2">
-                <span class="font-label text-secondary small text-uppercase">Álbuns Salvos</span>
+                <span class="font-label text-secondary small text-uppercase">Na Biblioteca</span>
                 <span class="material-symbols-outlined text-primary">album</span>
               </div>
               <div class="d-flex align-items-baseline gap-2">
-                <span class="font-title fs-2 text-white fw-bold">48</span>
-                <span class="font-mono text-warning" style="font-size: 11px;">+6 este mês</span>
+                <span id="statTotalItens" class="font-title fs-2 text-white fw-bold">0</span>
+                <span class="font-mono text-secondary" style="font-size: 0.7rem;">salvos</span>
               </div>
             </div>
           </div>
 
-          <!-- Métrica 2 -->
           <div class="col-12 col-sm-6 col-lg-3">
             <div class="card-sonora h-100 d-flex flex-column justify-content-between p-3">
               <div class="d-flex justify-content-between align-items-center mb-2">
-                <span class="font-label text-secondary small text-uppercase">Faixas Avaliadas</span>
+                <span class="font-label text-secondary small text-uppercase">Avaliados</span>
                 <span class="material-symbols-outlined text-warning">grade</span>
               </div>
               <div class="d-flex align-items-baseline gap-2">
-                <span class="font-title fs-2 text-white fw-bold">128</span>
-                <span class="font-mono text-warning" style="font-size: 11px;">Média 4.6★</span>
+                <span id="statTotalAvaliados" class="font-title fs-2 text-white fw-bold">0</span>
+                <span class="font-mono text-warning" style="font-size: 0.7rem;">com nota</span>
               </div>
             </div>
           </div>
 
-          <!-- Métrica 3 -->
           <div class="col-12 col-sm-6 col-lg-3">
             <div class="card-sonora h-100 d-flex flex-column justify-content-between p-3">
               <div class="d-flex justify-content-between align-items-center mb-2">
-                <span class="font-label text-secondary small text-uppercase">Horas Ouvidas</span>
-                <span class="material-symbols-outlined text-info">schedule</span>
+                <span class="font-label text-secondary small text-uppercase">Média das Notas</span>
+                <span class="material-symbols-outlined text-info">star</span>
               </div>
               <div class="d-flex align-items-baseline gap-2">
-                <span class="font-title fs-2 text-white fw-bold">340h</span>
-                <span class="font-mono text-primary" style="font-size: 11px;">DS-Audio Log</span>
+                <span id="statMediaNotas" class="font-title fs-2 text-white fw-bold">0.0★</span>
+                <span class="font-mono text-primary" style="font-size: 0.7rem;">média geral</span>
               </div>
             </div>
           </div>
 
-          <!-- Métrica 4 -->
           <div class="col-12 col-sm-6 col-lg-3">
             <div class="card-sonora h-100 d-flex flex-column justify-content-between p-3">
               <div class="d-flex justify-content-between align-items-center mb-2">
@@ -186,110 +197,28 @@
                 <span class="material-symbols-outlined text-primary">graphic_eq</span>
               </div>
               <div class="d-flex align-items-baseline gap-2">
-                <span class="font-title fs-2 text-primary fw-bold">Synthwave</span>
-                <span class="font-mono text-secondary" style="font-size: 11px;">64%</span>
+                <span id="statGeneroPrincipal" class="font-title fs-3 text-primary fw-bold text-truncate">--</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Seção 3: Álbuns Favoritos // Curadoria Pessoal (Bootstrap 5.3 Grid) -->
+      <!-- Seção 3: Minha Biblioteca (Músicas e Álbuns salvos com capas do Spotify) -->
       <section class="mb-5">
-        <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
           <h3 class="font-title fs-5 text-white mb-0 d-flex align-items-center gap-2">
-            <span class="material-symbols-outlined text-danger fill">favorite</span>
-            Álbuns Favoritos // Curadoria Pessoal
+            <span class="material-symbols-outlined text-danger fill">library_music</span>
+            Minha Biblioteca // Músicas e Álbuns
           </h3>
-          <span class="font-label text-warning small text-decoration-none cursor-pointer">Ver Todos (16)</span>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-sm btn-sonora-pill active" data-library-filter="all">Todos</button>
+            <button type="button" class="btn btn-sm btn-sonora-pill" data-library-filter="rated">Avaliados</button>
+            <button type="button" class="btn btn-sm btn-sonora-pill" data-library-filter="unrated">Sem Avaliação</button>
+          </div>
         </div>
 
-        <div class="row g-4">
-          <!-- Álbum 1: Digital Horizon EP -->
-          <div class="col-12 col-sm-6 col-lg-3">
-            <div class="card-sonora h-100 d-flex flex-column justify-content-between">
-              <div class="album-cover-frame">
-                <img src="assets/img/album-digital-horizon-400w.webp" srcset="assets/img/album-digital-horizon-400w.webp 400w, assets/img/album-digital-horizon-800w.webp 800w" sizes="(max-width: 575px) 92vw, (max-width: 991px) 44vw, 20vw" alt="Digital Horizon EP">
-                <span class="position-absolute top-0 start-0 m-2 badge bg-dark bg-opacity-75 text-primary border border-primary font-mono" style="font-size: 0.625rem;">2023</span>
-                <span class="position-absolute bottom-0 end-0 m-2 badge bg-dark bg-opacity-75 text-warning border border-warning font-mono d-flex align-items-center gap-1" style="font-size: 0.625rem;">
-                  <span class="material-symbols-outlined fill fs-6">star</span> 5.0
-                </span>
-              </div>
-              <div>
-                <h4 class="font-title fs-6 text-white mb-1">Digital Horizon EP</h4>
-                <p class="font-mono text-secondary small mb-2">The Synthweavers</p>
-                <div class="d-flex justify-content-between pt-2 border-top border-secondary-subtle font-mono" style="font-size: 11px;">
-                  <span class="text-secondary">Synthwave</span>
-                  <span class="text-primary">FLAC 96kHz</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Álbum 2: Void Coordinates -->
-          <div class="col-12 col-sm-6 col-lg-3">
-            <div class="card-sonora h-100 d-flex flex-column justify-content-between">
-              <div class="album-cover-frame">
-                <img src="assets/img/album-void-coordinates-400w.webp" srcset="assets/img/album-void-coordinates-400w.webp 400w, assets/img/album-void-coordinates-800w.webp 800w" sizes="(max-width: 575px) 92vw, (max-width: 991px) 44vw, 20vw" alt="Void Coordinates">
-                <span class="position-absolute top-0 start-0 m-2 badge bg-dark bg-opacity-75 text-info border border-info font-mono" style="font-size: 0.625rem;">2024</span>
-                <span class="position-absolute bottom-0 end-0 m-2 badge bg-dark bg-opacity-75 text-warning border border-warning font-mono d-flex align-items-center gap-1" style="font-size: 0.625rem;">
-                  <span class="material-symbols-outlined fill fs-6">star</span> 4.8
-                </span>
-              </div>
-              <div>
-                <h4 class="font-title fs-6 text-white mb-1">Void Coordinates</h4>
-                <p class="font-mono text-secondary small mb-2">DataStream</p>
-                <div class="d-flex justify-content-between pt-2 border-top border-secondary-subtle font-mono" style="font-size: 11px;">
-                  <span class="text-secondary">Chiptune</span>
-                  <span class="text-primary">8-Channel SPC</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Álbum 3: Analog Pulse Resonance -->
-          <div class="col-12 col-sm-6 col-lg-3">
-            <div class="card-sonora h-100 d-flex flex-column justify-content-between">
-              <div class="album-cover-frame">
-                <img src="assets/img/album-analog-pulse-400w.webp" srcset="assets/img/album-analog-pulse-400w.webp 400w, assets/img/album-analog-pulse-800w.webp 800w" sizes="(max-width: 575px) 92vw, (max-width: 991px) 44vw, 20vw" alt="Analog Pulse Resonance">
-                <span class="position-absolute top-0 start-0 m-2 badge bg-dark bg-opacity-75 text-primary border border-primary font-mono" style="font-size: 0.625rem;">2022</span>
-                <span class="position-absolute bottom-0 end-0 m-2 badge bg-dark bg-opacity-75 text-warning border border-warning font-mono d-flex align-items-center gap-1" style="font-size: 0.625rem;">
-                  <span class="material-symbols-outlined fill fs-6">star</span> 4.9
-                </span>
-              </div>
-              <div>
-                <h4 class="font-title fs-6 text-white mb-1">Analog Pulse</h4>
-                <p class="font-mono text-secondary small mb-2">The Synthweavers</p>
-                <div class="d-flex justify-content-between pt-2 border-top border-secondary-subtle font-mono" style="font-size: 11px;">
-                  <span class="text-secondary">Ambient</span>
-                  <span class="text-primary">Tape Master</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Álbum 4: Kernel Panic -->
-          <div class="col-12 col-sm-6 col-lg-3">
-            <div class="card-sonora h-100 d-flex flex-column justify-content-between">
-              <div class="album-cover-frame">
-                <img src="assets/img/album-kernel-panic-400w.webp" srcset="assets/img/album-kernel-panic-400w.webp 400w, assets/img/album-kernel-panic-800w.webp 800w" sizes="(max-width: 575px) 92vw, (max-width: 991px) 44vw, 20vw" alt="Kernel Panic">
-                <span class="position-absolute top-0 start-0 m-2 badge bg-dark bg-opacity-75 text-warning border border-warning font-mono" style="font-size: 0.625rem;">2023</span>
-                <span class="position-absolute bottom-0 end-0 m-2 badge bg-dark bg-opacity-75 text-warning border border-warning font-mono d-flex align-items-center gap-1" style="font-size: 0.625rem;">
-                  <span class="material-symbols-outlined fill fs-6">star</span> 4.7
-                </span>
-              </div>
-              <div>
-                <h4 class="font-title fs-6 text-white mb-1">Kernel Panic</h4>
-                <p class="font-mono text-secondary small mb-2">System Override</p>
-                <div class="d-flex justify-content-between pt-2 border-top border-secondary-subtle font-mono" style="font-size: 11px;">
-                  <span class="text-secondary">Cyberpunk</span>
-                  <span class="text-primary">Direct Output</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
+        <div id="libraryItemsGrid" class="row g-4"></div>
       </section>
 
       <!-- Seção 4: Conquistas & Insígnias de Som (Bootstrap 5.3 Grid) -->
@@ -362,10 +291,65 @@
     </a>
   </nav>
 
-  <!-- Bootstrap 5.3 JS Bundle (via NPM) -->
-  <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-  <!-- Main Script -->
-  <script src="js/main.js"></script>
+  <!-- Modal: Avaliar item salvo na biblioteca -->
+  <div class="modal fade" id="quickRateModal" tabindex="-1" aria-labelledby="quickRateModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content card-sonora border-primary">
+        <div class="modal-header border-secondary-subtle">
+          <h2 class="modal-title fs-5 font-title text-white" id="quickRateModalLabel">Avaliar item da Biblioteca</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <form id="quickRateForm">
+          <div class="modal-body font-mono">
+            <input type="hidden" id="quickRateItemId">
+            <p id="quickRateTrackTitle" class="text-primary small fw-bold mb-3"></p>
+            <div class="mb-3">
+              <label for="quickRateNota" class="form-label small text-secondary">Nota (1 a 5)</label>
+              <select id="quickRateNota" class="form-select form-control-sonora" required>
+                <option value="5" selected>★★★★★ - 5.0</option>
+                <option value="4">★★★★☆ - 4.0</option>
+                <option value="3">★★★☆☆ - 3.0</option>
+                <option value="2">★★☆☆☆ - 2.0</option>
+                <option value="1">★☆☆☆☆ - 1.0</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="quickRateGenero" class="form-label small text-secondary">Gênero</label>
+              <select id="quickRateGenero" class="form-select form-control-sonora" required>
+                <option value="SYNTHWAVE">Synthwave</option>
+                <option value="POP">Pop</option>
+                <option value="ROCK">Rock</option>
+                <option value="HIP-HOP">Hip-Hop</option>
+                <option value="ELETRÔNICA">Eletrônica</option>
+                <option value="LO-FI">Lo-Fi</option>
+                <option value="INDIE">Indie</option>
+                <option value="MPB">MPB</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="quickRateComment" class="form-label small text-secondary">Comentário</label>
+              <textarea id="quickRateComment" class="form-control form-control-sonora" rows="3"></textarea>
+            </div>
+            <div class="form-check small">
+              <input id="quickRateFav" class="form-check-input" type="checkbox">
+              <label class="form-check-label text-secondary" for="quickRateFav">Marcar como favorita</label>
+            </div>
+          </div>
+          <div class="modal-footer border-secondary-subtle">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-sonora-primary">Salvar Avaliação</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bibliotecas via CDN (compatível com GitHub Pages) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <!-- Módulos da Aplicação -->
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/pages/biblioteca.page.js"></script>
 </body>
 </html>
 

@@ -45,7 +45,13 @@ body {
 }
 
 // Tipografia Fluida com clamp() (ID 08)
-h1, h2, h3, h4, h5, h6, .font-title {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-title {
   font-family: $sf-font-title;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -98,7 +104,11 @@ h1, h2, h3, h4, h5, h6, .font-title {
   position: absolute;
   width: 28rem;
   height: 28rem;
-  background: radial-gradient(circle, sf-alpha($sf-primary, 0.15) 0%, sf-alpha($sf-bg-canvas, 0) 70%);
+  background: radial-gradient(
+    circle,
+    sf-alpha($sf-primary, 0.15) 0%,
+    sf-alpha($sf-bg-canvas, 0) 70%
+  );
   filter: blur(3.75rem);
   pointer-events: none;
   z-index: 0;
@@ -108,7 +118,11 @@ h1, h2, h3, h4, h5, h6, .font-title {
   position: absolute;
   width: 25rem;
   height: 25rem;
-  background: radial-gradient(circle, sf-alpha($sf-tertiary, 0.08) 0%, sf-alpha($sf-bg-canvas, 0) 70%);
+  background: radial-gradient(
+    circle,
+    sf-alpha($sf-tertiary, 0.08) 0%,
+    sf-alpha($sf-bg-canvas, 0) 70%
+  );
   filter: blur(3.75rem);
   pointer-events: none;
   z-index: 0;

@@ -8,11 +8,7 @@
 }
 
 .auth-card {
-  @include sonora-surface(
-    $sf-surface,
-    $sf-radius-xl,
-    0 1rem 2.5rem rgba(0, 0, 0, 0.7)
-  );
+  @include sonora-surface($sf-surface, $sf-radius-xl, 0 1rem 2.5rem rgba(0, 0, 0, 0.7));
 }
 
 .terminal-status-bar {
@@ -111,4 +107,33 @@
   align-items: flex-end;
   justify-content: space-between;
   padding: 0 sf-space(1);
+}
+
+// 4. Cards de Resultado da Spotify Web API (Capas e Atribuição)
+.spotify-track-cover {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: $sf-radius-sm;
+  object-fit: cover;
+  border: 0.0625rem solid $sf-outline-variant;
+  flex-shrink: 0;
+  display: block;
+}
+
+.spotify-attribution-pill {
+  @include flex-center(0.4rem);
+  background-color: rgba(29, 185, 84, 0.14);
+  color: #1ed760;
+  border: 0.0625rem solid rgba(29, 185, 84, 0.4);
+  font-family: $sf-font-label;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: sf-space(0.5) sf-space(1.4);
+  border-radius: $sf-radius-pill;
+  text-decoration: none;
+
+  &:hover {
+    color: #ffffff;
+    border-color: #1ed760;
+  }
 }
