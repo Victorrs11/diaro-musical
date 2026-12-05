@@ -224,6 +224,7 @@ async function iniciarAplicacao() {
 }
 
 window.addEventListener('sonora:api-offline', (evento) => {
+  if (document.getElementById('formLogin')) return;
   if (evento.detail && evento.detail.mensagem) {
     exibirAvisoGlobal(evento.detail.mensagem, 'info');
   }

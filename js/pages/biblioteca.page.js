@@ -28,6 +28,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const dataCadastroEl = document.getElementById('perfilDataCadastro');
     const fotoEl = document.getElementById('perfilFoto');
     const linkSpotifyEl = document.getElementById('perfilLinkSpotify');
+    const btnNovaConta = document.getElementById('btnNovaContaPerfil');
+
+    if (btnNovaConta) {
+      btnNovaConta.classList.toggle('d-none', Boolean(usuario));
+    }
 
     if (usuario) {
       if (nomeEl) nomeEl.textContent = usuario.nome;
